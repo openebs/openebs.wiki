@@ -1,3 +1,19 @@
+Our Milestones are determined by the feedback received from community via [Slack](slack.openebs.io), [Meetup](https://www.meetup.com/OpenEBS-Bangalore-Meetup/), [Github Issues](https://github.com/openebs/openebs/issues). 
+
+This page will focus on the immediate milestone at hand! And will record the progress of the previous milestones. 
+
+---
+
+## Milestone 0.3 ( Status : In-progress - Due : June 2017 )
+
+### Scope
+- OpenEBS Hyper-converged with Kubernetes
+- Usage documentation needs to be improved to provide a great user-experience.
+- Support for adding additional disks as block-data-stores
+- Support for running on Fedora
+- Implement CI for running automated storage high-availability tests. 
+- Provide usage examples for running Percona/MySQL and ElastiSearch Apps on OpenEBS Storage
+
 ---
 
 ## Milestone 0.2 ( Status : Completed - Apr 8th 2017)
