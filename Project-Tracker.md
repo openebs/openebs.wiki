@@ -1,3 +1,31 @@
+---
+
+## Milestone 0.2 ( Status : Completed - Apr 8th 2017)
+
+### Scope
+- Ability to consume OpenEBS storage from Kubernetes via Volume Plugin 
+- Provide an easy option for users to deploy and use OpenEBS with Kuberentes
+- (jiva) Enhance the storage capabilities - Snapshots, Backup/Restore to Amazon S3
+- (maya) Enhance the maya cli with capabilities to monitor VSM status 
+
+### Limitations
+- For the Storage Containers, currently only host network option is enabled
+- The storage has been tested only on Ubuntu at the time of release.
+- Only dedicated OpenEBS deployment mode has been tested 
+
+### Implementation Notes
+
+A Kubernetes FlexVolume driver for OpenEBS [openebs/openebs~iscsi](https://github.com/openebs/openebs/tree/master/k8s/lib/plugin/flexvolume) has been implemented, which will allow the DevOps personnel to consume the storage by specifying the storage intent along side the application intent (example - pod yaml). The FlexVolume driver has to be installed on the Kubernetes Minion Nodes. 
+
+A new service Maya-API-Server(m-apiserver), is implemented that will receive the requests from FlexVolume Plugin for -  getting already provisioned VSM details or to provision a new VSM. This is maintained in a separate repository [openebs/m-apiserver](https://github.com/openebs/mayaserver). The DevOps personnel setting up the OpenEBS cluster, can customize the VSM options like - network cidr for storage containers, directory persisting block data etc., 
+
+To help with easily getting started with OpenEBS, Kubernetes 1.5.5 and OpenEBS 0.2 vagrant boxes (currently for virtualbox) have been created. The Kubernetes boxes come with kubeadm and k8s components installed along with the OpenEBS FlexVolume driver and some sample pods specs. The steps to deploy using vagrant are listed [here](https://github.com/openebs/openebs/blob/master/k8s/dedicated/tutorial-ubuntu1604-vagrant.md).
+
+(jiva), the data protection capabilities like incremental snapshots and backup/restore to Amazon S3 have been verified to be available in the containerized storage controller. The storage controller also provides an enhanced API to manage snapshots and backups. In the future releases, these will be made available through the maya cli or through the application intent/spec file. There have been some enhancements to make the storage controller resilient against the node failures and storage container restarts.
+
+(maya cli) has been enhanced to manage m-apiserver installation and configuration on the maya-master nodes. A new capability (maya vsm-stats) has been implemented to monitor the status of the VSM. 
+
+In addition to the above, we have a started a new project [openebs/test-storage](https://github.com/openebs/test-storage), that enabled us to implement the initial cut of the CI for the storage container changes. This project currently supports basic templates read/write tests with vdbench and fio. 
 
 ---
 
