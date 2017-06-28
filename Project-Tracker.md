@@ -4,19 +4,52 @@ This page will focus on the immediate milestone at hand! And will record the pro
 
 ---
 
-## Milestone 0.3 ( Status : In-progress - Due : June 2017 )
+## Milestone 0.3 ( Status : In-Progress : Due June 29th 2017 )
 
 ### Scope
 - OpenEBS Hyper-converged with Kubernetes
 - Usage documentation needs to be improved to provide a great user-experience.
-- Support for adding additional disks as block-data-stores
-- Support for running on Fedora
 - Implement CI for running automated storage high-availability tests. 
 - Provide usage examples for running Percona/MySQL and ElastiSearch Apps on OpenEBS Storage
 
----
+### Missed Items / Limitations
+- Support for adding additional disks as block-data-stores
+- Support for running on Fedora
+- Example for running ElasticSearch on OpenEBS
 
-## Milestone 0.2 ( Status : Completed - Apr 8th 2017)
+
+### Implementation Notes
+
+0.3 Release was focused around providing deeper integration between OpenEBS and Kubernetes CO (Container Orchestrator) and delivering milestones that align with the feedback coming directly from DevOps community in domains like Data Scientists, IT Infra Admins in Large Enterprises who deal with Persistent Workloads day-in and day out. 
+
+Notable changes have been done in the following repositories:
+
+[openebs/openebs](https://github.com/openebs/openebs) continues to keep its commitment to make it easier for DevOps community to use OpenEBS as well as to contribute confidently to the code. 
+- K8s Operator yaml files for enabling OpenEBS with existing or new K8s clusters
+- Ansible playbooks have been included to deploy and run different workloads
+- Vagrant images for providing K8s 1.6 with Hyper-Converged and Dedicated OpenEBS deployment modes
+- Include examples for running (customized) Jupyter Notebooks, Percona DB, Crunchy PostgreSQL 
+
+
+[openebs/m-apiserver](https://github.com/openebs/mayaserver) in now aligned and integrated with concepts like PV, PVC, Storage Classes, RBAC that make is easy to use OpenEBS with K8s. 
+- maya-apiserver has been containerized and can run as a service within the K8s Cluster. 
+- k8s has been added as an Orchestration Provider (in addition to Nomad from Previous Release)
+- maya-apiserver can launch VSMs using Pods and Pod Networking from K8s Cluster, using In-Cluster K8s Client. 
+- K8s concepts like ClusterIP, Deployments and Replication controllers are used to provide highly available VSMs
+
+[openebs/jiva](https://github.com/openebs/jiva)
+- Enhance the storage controller capabilities w.r.t capacity and metadata management. 
+- Enhance the usage statistics exposed by the controller
+- High Availability now includes capabilities to use Qorum replica for maintaining data consistency and resiliency
+- The code has been migrated to Jiva repository - from openebs/longhorn
+
+[openebs/maya](https://github.com/openebs/maya) Maya CLI containerzied to be able to run from within a container. Also included in the m-apiserver pod. Includes enhancements to use vsm-create, vsm-stats commands. 
+
+[openebs/openebs-k8s-provisioner](https://github.com/openebs/openebs-k8s-provisioner) A K8s Dynamic provisioner that is intended to be later merged into the kubernetes-incubator project, implements the dynamic Provision and Delete API for OpenEBS volumes. 
+
+[openebs/test-storage](https://github.com/openebs/test-storage) continued to see increase in the test work-loads like jupyter, iometer and k8s-client pods. 
+
+## Milestone 0.2 ( Status : Completed : Apr 8th 2017 )
 
 ### Scope
 - Ability to consume OpenEBS storage from Kubernetes via Volume Plugin 
@@ -25,9 +58,9 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - (maya) Enhance the maya cli with capabilities to monitor VSM status 
 
 ### Limitations
-- For the Storage Containers, currently only host network option is enabled
+- For the Storage Containers, currently only host network option is enabled (Fixed in 0.3)
 - The storage has been tested only on Ubuntu at the time of release.
-- Only dedicated OpenEBS deployment mode has been tested 
+- Only dedicated OpenEBS deployment mode has been tested (Fixed in 0.3)
 
 ### Implementation Notes
 
