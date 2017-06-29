@@ -13,7 +13,7 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - Backlogs from earlier release w.r.t code refactoring/ci/ut coverage
 
 
-## Milestone 0.3 ( Status : In-Progress : Due June 29th 2017 )
+## Milestone 0.3 ( Status : Completed : June 29th 2017 )
 
 ### Scope
 - OpenEBS Hyper-converged with Kubernetes
