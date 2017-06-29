@@ -3,6 +3,15 @@ Our Milestones are determined by the feedback received from community via [Slack
 This page will focus on the immediate milestone at hand! And will record the progress of the previous milestones. 
 
 ---
+## Milestone 0.4 ( Status : Planning : Due TBD )
+
+### Scope
+- Integrate OpenEBS with Monitoring Tools 
+- Support for Smart Sanpshots and Capacity Management
+- Provide a Docker Provisioner 
+- Add OpenEBS to Rancher Catelog (hyperconverged with Kubernetes)
+- Backlogs from earlier release w.r.t code refactoring/ci/ut coverage
+
 
 ## Milestone 0.3 ( Status : In-Progress : Due June 29th 2017 )
 
