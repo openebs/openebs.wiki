@@ -3,14 +3,46 @@ Our Milestones are determined by the feedback received from community via [Slack
 This page will focus on the immediate milestone at hand! And will record the progress of the previous milestones. 
 
 ---
-## Milestone 0.4 ( Status : Planning : Due TBD )
+## Milestone 0.5 ( Status : In-progress : DUE : TBD )
 
 ### Scope
-- Integrate OpenEBS with Monitoring Tools 
-- Support for Smart Sanpshots and Capacity Management
-- Provide a Docker Provisioner 
-- Add OpenEBS to Rancher Catelog (hyperconverged with Kubernetes)
+- Integrate OpenEBS with Prometheus, FluentD, Grafana
+- Support for Capacity Management 
+- Support for Backup/Restore from S3
 - Backlogs from earlier release w.r.t code refactoring/ci/ut coverage
+
+---
+## Milestone 0.4 ( Status : Completed : Sept 28th 2017 )
+
+### Scope
+- Maya CLI Support for managing snapshots for OpenEBS Volumes
+- Maya CLI Support for obtaining the capacity usage statistics from OpenEBS Volumes
+- OpenEBS Volume - Dynamic Provisioner is merged into kubernetes-incubator/external-storage project. 
+- OpenEBS Maya API Server uses the Kubernetes scheduler logic to place OpenEBS Volume Replicas on different nodes. 
+- OpenEBS Maya API Server can be customized by providing ENV options through K8s YAML file for default replica count and jiva image to be used. 
+- OpenEBS User Documentation is made avilable at http://openebs.readthedocs.io/en/latest/
+- OpenEBS now supports deployment on AWS, along with previously supported Google Cloud and On-premise setups
+- OpenEBS Vagrant boxes are upgraded to support Kubernetes version 1.7.5
+- OpenEBS can now be deployed within a minikube setup
+
+### CI Updates
+- Support for on-premise Jenkins CI  for performing e2e tests
+- iSCSI compliance tests are run as part of the CI
+- CI can now be extended using a framework developer for running storage benchmark tests with vdbench or fio. 
+- CI has been extended to run Percona Bench-marking tests on Kubernetes. 
+
+### Missed Items / Limitations
+- Support for integrating into Docker Swarm, Mesos
+- Support for (non-hyper-converged) OpenEBS deployment. The maya cli options *(setup-omm, setup-osh, omm-status, osh-status)* to setup and manage dedicated OpenEBS setup have been removed.
+
+### Notes for Contributors
+- OpenEBS user documentation is being moved into openebs/openebs/documentation
+- OpenEBS developer documentation is being added to openebs/openebs/contribute
+- The deployment and e2e functionality will continue to be located in openebs/k8s and openebs/e2e respectively. 
+- openebs/maya will act as a single repository for hosting differnt OpenEBS Storage Control plane (orchestration) components.
+- New /metrics handlers are getting added to OpenEBS components to allow integration into tools like Prometheus.
+- openebs/maya/cmd/maya-agent which will be deployed as a deamon-set running along-side kubelet is being developed. maya-agent will augument the kubelet with storage management functionality. 
+- Another noteable change with this release is that the term VSM has been replaced with OpenEBS Volumes. 
 
 
 ## Milestone 0.3 ( Status : Completed : June 29th 2017 )
