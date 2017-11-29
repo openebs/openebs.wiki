@@ -3,13 +3,23 @@ Our Milestones are determined by the feedback received from community via [Slack
 This page will focus on the immediate milestone at hand! And will record the progress of the previous milestones. 
 
 ---
-## Milestone 0.5 ( Status : In-progress : DUE : TBD )
+## Milestone 0.5 ( Status : In-progress : DUE : Nov 29th 2017 )
 
-### Scope
-- Integrate OpenEBS with Prometheus, FluentD, Grafana
-- Support for Capacity Management 
-- Support for Backup/Restore from S3
-- Backlogs from earlier release w.r.t code refactoring/ci/ut coverage
+### New Capabilities
+- Storage Policy Enforcement Framework that allows DevOps teams to deploy a customized storage. Some policies supported are: 
+  - Storage Policy - for using a custom Storage Engine like Jiva, 
+  - Storage Policy - for exposing volume metrics in Prometheus format using a side-car to volume controller
+  - Storage Policy - for defining Capacity
+  - Storage Policy - for defining the persistent storage location like /var/openebs (default) or a directory mounted on EBS or GPD etc., 
+- Extend OpenEBS API Server to expose volume snapshot api
+- Support for deploying OpenEBS via helm charts
+- Sample Prometheus configuration for collecting OpenEBS Volume Metrics
+- Sample Grafana OpenEBS Volume Dashboard - using the prometheus Metrics
+- Sample Deployment YAMLs and corresponding Storage Classes for different types of applications (_see below for detailed list_)
+- Sample Deployment YAMLs for launching Kubernetes Dashboard for a preview of the changes done by OpenEBS Team to Kubernetes Dashboard (_see below for the PRs raised and merged_)
+- Sample Deployment YAMLs for Prometheus and Grafana - in case they are not already part of your deployment. 
+- Several Documentation and Code Re-factoring Changes for improving code quality
+
 
 ### Example Deployments YAMLs using OpenEBS
 - MongoDB (openebs/openebs [#488](https://github.com/openebs/openebs/pull/488))
@@ -36,7 +46,6 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - Include feature test to verify basic high-availability workflow (openebs/openebs [#868](https://github.com/openebs/openebs/pull/868))
 - Include feature test to verify snapshot workflow for percona-mysql application (openebs/openebs [#885](https://github.com/openebs/openebs/pull/885))
 - MySQL Test Containers with automated replication cluster setup (openebs/test-storage [#21](https://github.com/openebs/test-storage/pull/21) [#22](https://github.com/openebs/test-storage/pull/22) openebs/openebs [#543](https://github.com/openebs/openebs/pull/543))
-
 - Sysbench Test Container (openebs/test-storage [#25](https://github.com/openebs/test-storage/pull/25))
 - Mechanism to avoid running deployment CI when commits are made to documentation (openebs/openebs [#889](https://github.com/openebs/openebs/pull/889))
 - Improve the slack notifications based on Jenkins CI status (openebs/openebs [#603](https://github.com/openebs/openebs/pull/603))
@@ -44,7 +53,10 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - Make the contain tag on which CI should be run - configurable for Ansible playbook (openebs/openebs [#739](https://github.com/openebs/openebs/pull/739) [#905](https://github.com/openebs/openebs/pull/905))
 - Few other incremental enhancement/bugfixes (openebs/openebs [#481](https://github.com/openebs/openebs/pull/481) [#598](https://github.com/openebs/openebs/pull/598) [#522](https://github.com/openebs/openebs/pull/522) [#623](https://github.com/openebs/openebs/pull/623) [#627](https://github.com/openebs/openebs/pull/627) [#629](https://github.com/openebs/openebs/pull/629) [#912](https://github.com/openebs/openebs/pull/912))
 
-
+### Missed Items / Limitations
+- Integration with FluentD, Sysdig, Jaegaer etc., for better managebility
+- API for Backup/Restore from S3
+- Running in Azure K8s Clusters (not verified)
 
 ---
 ## Milestone 0.4 ( Status : Completed : Sept 28th 2017 )
