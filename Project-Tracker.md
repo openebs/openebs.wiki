@@ -20,6 +20,18 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - Sample Deployment YAMLs for Prometheus and Grafana - in case they are not already part of your deployment. 
 - Several Documentation and Code Re-factoring Changes for improving code quality
 
+### Enhancements
+- Include additional metrics along with IOPS, Throughput, Latency, Block Size:
+  - VolName, Uptime (openebs/jiva [#30](https://github.com/openebs/jiva/pull/30))
+  - Total Capacity, Used Capacity (openebs/jiva [#29](https://github.com/openebs/jiva/pull/29))
+- Added /metrics endpoint to OpenEBS Volume - controller and replica volumes, to gather volume control api stats (openebs/jiva [#17](https://github.com/openebs/jiva/pull/17))  
+- Optimize the container images for size (openebs/jiva [#24](https://github.com/openebs/jiva/pull/24))  
+
+
+### Bugs Fixed
+- OpenEBS volume fails to attach when the Capacity is provided as Gi (openebs/jiva [#32](https://github.com/openebs/jiva/pull/32))
+- Jiva iSCSI target returns a negative "target portal group tag" upon discovery (openebs/jiva [#28](https://github.com/openebs/jiva/pull/28))
+
 
 ### Example Deployments YAMLs using OpenEBS
 - MongoDB (openebs/openebs [#488](https://github.com/openebs/openebs/pull/488))
@@ -35,7 +47,7 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - Crunchy Postgress (openebs/openebs [#895](https://github.com/openebs/openebs/pull/895))
 - Couchbase (openebs/openebs [#901](https://github.com/openebs/openebs/pull/901)) 
 
-### Kubernetes Dashboard Updates
+### Kubernetes Dashboard/UI Updates
 - Show PersistentVolumes created for a given StorageClass (kubernetes/dashboard [#2495](https://github.com/kubernetes/dashboard/pull/2495))
 - Show PersistentVolumeClaims used by a Pod (kubernetes/dashboard [#2515](https://github.com/kubernetes/dashboard/pull/2515)) 
 - Make the PVC, PV, StorageClass clickable from PVC and PV page ( kubernetes/dashboard [#2520](https://github.com/kubernetes/dashboard/pull/2520) [#2560](https://github.com/kubernetes/dashboard/pull/2560))
