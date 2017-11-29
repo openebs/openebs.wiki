@@ -21,14 +21,18 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - Several Documentation and Code Re-factoring Changes for improving code quality
 
 ### Enhancements
-- Support for defining storage policies as parameters on StorageClass (openebs/external-storage [#6](https://github.com/openebs/external-storage/pull/6))
+- Support for defining storage policies as parameters on StorageClass (openebs/maya [#136](https://github.com/openebs/maya/pull/136) [#180](https://github.com/openebs/maya/pull/180) openebs/external-storage [#6](https://github.com/openebs/external-storage/pull/6))
+- OpenEBS Volume Exporter (m-exporter) container is introduced that can be launched as a sidecar to the OpenEBS Volume Controller. (openebs/maya [#186](https://github.com/openebs/maya/pull/186) [#200](https://github.com/openebs/maya/pull/200))
+- Support for storagepool policy, to allow users to specify the location (directory) to store the data (openebs/maya [192](https://github.com/openebs/maya/pull/192))
 - Include additional metrics along with IOPS, Throughput, Latency, Block Size:
   - VolName, Uptime (openebs/jiva [#30](https://github.com/openebs/jiva/pull/30))
   - Total Capacity, Used Capacity (openebs/jiva [#29](https://github.com/openebs/jiva/pull/29))
 - Added /metrics endpoint to OpenEBS Volume - controller and replica volumes, to gather volume control api stats (openebs/jiva [#17](https://github.com/openebs/jiva/pull/17))
+- Extend openebs apiserver api to manage snapshots (openebs/maya [#164](https://github.com/openebs/maya/pull/164))
 - openebs-provisioner to connect with m-apiserver via non-default namespace. (openebs/external-storage [#12](https://github.com/openebs/external-storage/pull/12))
-- Optimize the container images for size (openebs/jiva [#24](https://github.com/openebs/jiva/pull/24))  
+- Optimize the container images for size (openebs/jiva [#24](https://github.com/openebs/jiva/pull/24) openebs/maya [#119](https://github.com/openebs/maya/pull/119))  
 - Improve the logging mechanism for openebs-provisioner (openebs/external-storage [#10](https://github.com/openebs/external-storage/pull/10))
+- OpenEBS Volume Controller and Replicas can be made to be scheduled on specific nodes using taints (openebs/maya [#106](https://github.com/openebs/maya/pull/106))
 
 ### Bugs Fixed
 - OpenEBS volume fails to attach when the Capacity is provided as Gi (openebs/jiva [#32](https://github.com/openebs/jiva/pull/32))
@@ -60,6 +64,7 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - Include feature test to verify snapshot create-revert workflow (openebs/openebs [#859](https://github.com/openebs/openebs/pull/859))
 - Include feature test to verify basic high-availability workflow (openebs/openebs [#868](https://github.com/openebs/openebs/pull/868))
 - Include feature test to verify snapshot workflow for percona-mysql application (openebs/openebs [#885](https://github.com/openebs/openebs/pull/885))
+- Run volume provisioning tests using minikube on openebs/maya code commits (openebs/maya [#142](https://github.com/openebs/maya/pull/142))
 - MySQL Test Containers with automated replication cluster setup (openebs/test-storage [#21](https://github.com/openebs/test-storage/pull/21) [#22](https://github.com/openebs/test-storage/pull/22) openebs/openebs [#543](https://github.com/openebs/openebs/pull/543))
 - Sysbench Test Container (openebs/test-storage [#25](https://github.com/openebs/test-storage/pull/25))
 - Mechanism to avoid running deployment CI when commits are made to documentation (openebs/openebs [#889](https://github.com/openebs/openebs/pull/889))
@@ -67,6 +72,14 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - Improvise on the CI run time (openebs/openebs [#626](https://github.com/openebs/openebs/pull/626) [#779](https://github.com/openebs/openebs/pull/779))
 - Make the contain tag on which CI should be run - configurable for Ansible playbook (openebs/openebs [#739](https://github.com/openebs/openebs/pull/739) [#905](https://github.com/openebs/openebs/pull/905))
 - Few other incremental enhancement/bugfixes (openebs/openebs [#481](https://github.com/openebs/openebs/pull/481) [#598](https://github.com/openebs/openebs/pull/598) [#522](https://github.com/openebs/openebs/pull/522) [#623](https://github.com/openebs/openebs/pull/623) [#627](https://github.com/openebs/openebs/pull/627) [#629](https://github.com/openebs/openebs/pull/629) [#912](https://github.com/openebs/openebs/pull/912))
+
+### Notes for contributors
+- openebs/mayaserver has been deprecated and code migrated to openebs/maya (openebs/maya [#95](https://github.com/openebs/maya/pull/95))
+- openebs/maya repository now hosts all the openebs native control plane components like m-apiserver, mayactl, m-exporter. The build and directory structures are accordingly modified. Please start look into `openebs/maya/cmd/<component-name>` for a starting point.
+- openebs/maya now uses go as build tool and dep for dependency management (openebs/maya [#96](https://github.com/openebs/maya/pull/96) )
+- CLI is moving toward COBRA. All the new components use COBRA, mayactl except for the volume stats command, others now support COBRA CLI. In the next release, we look forward to move the remaining command to COBRA CLI and converge on a single cli framework. (openebs/maya [#388](https://github.com/openebs/openebs/issues/388))
+- The openebs control plane components are designed to be plugged into different COs. The components/framework is being refactored to make it easy to support additional COs in the future release. Some of these framework changes are warranting to remove the code dependent on the deprecated usage (primarily used by nomad) is being removed. 
+- `openebs/maya/cmd/maya-agent` was introduced to manage and automate the local storage functionality. This component is being renamed to `openebs/maya/cmd/maya-nodebot` and is primarily intended to augment the functionality already provided by k8s local storage manager and node-exporter. (openebs/openebs [#194](https://github.com/openebs/openebs/issues/194))
 
 ### Missed Items / Limitations
 - Integration with FluentD, Sysdig, Jaegaer etc., for better managebility
