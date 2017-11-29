@@ -11,6 +11,16 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - Support for Backup/Restore from S3
 - Backlogs from earlier release w.r.t code refactoring/ci/ut coverage
 
+### CI Extenions
+- MySQL Test Containers with automated replication cluster setup. 
+- Sysbench Test Container
+- Run load testing on MySQL and Mongo-DB 
+
+_The changes are gathered from the following:_
+_https://github.com/openebs/test-storage/_
+
+
+
 ---
 ## Milestone 0.4 ( Status : Completed : Sept 28th 2017 )
 
