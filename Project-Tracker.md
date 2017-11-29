@@ -21,16 +21,19 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - Several Documentation and Code Re-factoring Changes for improving code quality
 
 ### Enhancements
+- Support for defining storage policies as parameters on StorageClass (openebs/external-storage [#6](https://github.com/openebs/external-storage/pull/6))
 - Include additional metrics along with IOPS, Throughput, Latency, Block Size:
   - VolName, Uptime (openebs/jiva [#30](https://github.com/openebs/jiva/pull/30))
   - Total Capacity, Used Capacity (openebs/jiva [#29](https://github.com/openebs/jiva/pull/29))
-- Added /metrics endpoint to OpenEBS Volume - controller and replica volumes, to gather volume control api stats (openebs/jiva [#17](https://github.com/openebs/jiva/pull/17))  
+- Added /metrics endpoint to OpenEBS Volume - controller and replica volumes, to gather volume control api stats (openebs/jiva [#17](https://github.com/openebs/jiva/pull/17))
+- openebs-provisioner to connect with m-apiserver via non-default namespace. (openebs/external-storage [#12](https://github.com/openebs/external-storage/pull/12))
 - Optimize the container images for size (openebs/jiva [#24](https://github.com/openebs/jiva/pull/24))  
-
+- Improve the logging mechanism for openebs-provisioner (openebs/external-storage [#10](https://github.com/openebs/external-storage/pull/10))
 
 ### Bugs Fixed
 - OpenEBS volume fails to attach when the Capacity is provided as Gi (openebs/jiva [#32](https://github.com/openebs/jiva/pull/32))
 - Jiva iSCSI target returns a negative "target portal group tag" upon discovery (openebs/jiva [#28](https://github.com/openebs/jiva/pull/28))
+- Add resiliency to openebs-provisioner to handle intermittent issues with apiserver (openebs/external-storage [#7](https://github.com/openebs/external-storage/pull/7))
 
 
 ### Example Deployments YAMLs using OpenEBS
