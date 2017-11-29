@@ -11,7 +11,15 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - Support for Backup/Restore from S3
 - Backlogs from earlier release w.r.t code refactoring/ci/ut coverage
 
-### CI Extenions
+### Kubernetes Dashboard Updates
+- Show PersistentVolumes created for a given StorageClass (https://github.com/kubernetes/dashboard/pull/2495)
+- Show PersistentVolumeClaims used by a Pod (https://github.com/kubernetes/dashboard/pull/2515)
+- Make the PVC, PV, StorageClass clickable from PVC and PV page ( https://github.com/kubernetes/dashboard/pull/2520 and https://github.com/kubernetes/dashboard/pull/2560 )
+
+_The changes are gathered from the following:_
+_https://github.com/kubernetes/dashboard/pulls/harisanker1780/_
+
+### CI Updates
 - MySQL Test Containers with automated replication cluster setup. 
 - Sysbench Test Container
 - Run load testing on MySQL and Mongo-DB 
