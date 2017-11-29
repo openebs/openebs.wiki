@@ -12,20 +12,24 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - Backlogs from earlier release w.r.t code refactoring/ci/ut coverage
 
 ### Kubernetes Dashboard Updates
-- Show PersistentVolumes created for a given StorageClass (https://github.com/kubernetes/dashboard/pull/2495)
-- Show PersistentVolumeClaims used by a Pod (https://github.com/kubernetes/dashboard/pull/2515)
-- Make the PVC, PV, StorageClass clickable from PVC and PV page ( https://github.com/kubernetes/dashboard/pull/2520 and https://github.com/kubernetes/dashboard/pull/2560 )
+- Show PersistentVolumes created for a given StorageClass (kubernetes/dashboard [#2495](https://github.com/kubernetes/dashboard/pull/2495))
+- Show PersistentVolumeClaims used by a Pod (kubernetes/dashboard [#2515](https://github.com/kubernetes/dashboard/pull/2515)) 
+- Make the PVC, PV, StorageClass clickable from PVC and PV page ( kubernetes/dashboard [#2520](https://github.com/kubernetes/dashboard/pull/2520) [#2560](https://github.com/kubernetes/dashboard/pull/2560))
 
-_The changes are gathered from the following:_
-_https://github.com/kubernetes/dashboard/pulls/harisanker1780/_
 
 ### CI Updates
-- MySQL Test Containers with automated replication cluster setup. 
-- Sysbench Test Container
-- Run load testing on MySQL and Mongo-DB 
+- Include feature test to verify snapshot create-revert workflow (openebs/openebs [#859](https://github.com/openebs/openebs/pull/859))
+- Include feature test to verify basic high-availability workflow (openebs/openebs [#868](https://github.com/openebs/openebs/pull/868))
+- Include feature test to verify snapshot workflow for percona-mysql application (openebs/openebs [#885](https://github.com/openebs/openebs/pull/885))
 
-_The changes are gathered from the following:_
-_https://github.com/openebs/test-storage/_
+- MySQL Test Containers with automated replication cluster setup (openebs/test-storage [#21](https://github.com/openebs/test-storage/pull/21) [#22](https://github.com/openebs/test-storage/pull/22) openebs/openebs [#543](https://github.com/openebs/openebs/pull/543))
+- Sysbench Test Container (openebs/test-storage [#25](https://github.com/openebs/test-storage/pull/25))
+- Run load testing on MySQL and Mongo-DB 
+- Mechanism to avoid running deployment CI when commits are made to documentation (openebs/openebs [#889](https://github.com/openebs/openebs/pull/889))
+- Improve the slack notifications based on Jenkins CI status (openebs/openebs [#603](https://github.com/openebs/openebs/pull/603))
+- Improvise on the CI run time (openebs/openebs [#626](https://github.com/openebs/openebs/pull/626) [#779](https://github.com/openebs/openebs/pull/779))
+- Make the contain tag on which CI should be run - configurable for Ansible playbook (openebs/openebs [#739](https://github.com/openebs/openebs/pull/739) [#905](https://github.com/openebs/openebs/pull/905))
+- Few other incremental enhancement/bugfixes (openebs/openebs [#481](https://github.com/openebs/openebs/pull/481) [#598](https://github.com/openebs/openebs/pull/598) [#522](https://github.com/openebs/openebs/pull/522) [623](https://github.com/openebs/openebs/pull/623) [#627](https://github.com/openebs/openebs/pull/627) [#629](https://github.com/openebs/openebs/pull/629) [#912](https://github.com/openebs/openebs/pull/912))
 
 
 
