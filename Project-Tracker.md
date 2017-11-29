@@ -11,6 +11,20 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - Support for Backup/Restore from S3
 - Backlogs from earlier release w.r.t code refactoring/ci/ut coverage
 
+### Example Deployments YAMLs using OpenEBS
+- MongoDB (openebs/openebs [#488](https://github.com/openebs/openebs/pull/488))
+- Cassandra (openebs/openebs [#504](https://github.com/openebs/openebs/pull/504))
+- MySQL Replication Cluster (openebs/openebs [#543](https://github.com/openebs/openebs/pull/543))
+- Redis (openebs/openebs [#561](https://github.com/openebs/openebs/pull/561))
+- Kafka (openebs/openebs [#610](https://github.com/openebs/openebs/pull/610))
+- RabbitMQ (openebs/openebs [#662](https://github.com/openebs/openebs/pull/662))
+- EFK (openebs/openebs [#682](https://github.com/openebs/openebs/pull/682))
+- CockroachDB (openebs/openebs [#682](https://github.com/openebs/openebs/pull/682))
+- Jenkins (openebs/openebs [#741](https://github.com/openebs/openebs/pull/741))
+- MySQL Syncrhonous Replication Cluster using Galera (openebs/openebs [#803](https://github.com/openebs/openebs/pull/803))
+- Crunchy Postgress (openebs/openebs [#895](https://github.com/openebs/openebs/pull/895))
+- Couchbase (openebs/openebs [#901](https://github.com/openebs/openebs/pull/901)) 
+
 ### Kubernetes Dashboard Updates
 - Show PersistentVolumes created for a given StorageClass (kubernetes/dashboard [#2495](https://github.com/kubernetes/dashboard/pull/2495))
 - Show PersistentVolumeClaims used by a Pod (kubernetes/dashboard [#2515](https://github.com/kubernetes/dashboard/pull/2515)) 
@@ -21,15 +35,14 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - Include feature test to verify snapshot create-revert workflow (openebs/openebs [#859](https://github.com/openebs/openebs/pull/859))
 - Include feature test to verify basic high-availability workflow (openebs/openebs [#868](https://github.com/openebs/openebs/pull/868))
 - Include feature test to verify snapshot workflow for percona-mysql application (openebs/openebs [#885](https://github.com/openebs/openebs/pull/885))
-
 - MySQL Test Containers with automated replication cluster setup (openebs/test-storage [#21](https://github.com/openebs/test-storage/pull/21) [#22](https://github.com/openebs/test-storage/pull/22) openebs/openebs [#543](https://github.com/openebs/openebs/pull/543))
+
 - Sysbench Test Container (openebs/test-storage [#25](https://github.com/openebs/test-storage/pull/25))
-- Run load testing on MySQL and Mongo-DB 
 - Mechanism to avoid running deployment CI when commits are made to documentation (openebs/openebs [#889](https://github.com/openebs/openebs/pull/889))
 - Improve the slack notifications based on Jenkins CI status (openebs/openebs [#603](https://github.com/openebs/openebs/pull/603))
 - Improvise on the CI run time (openebs/openebs [#626](https://github.com/openebs/openebs/pull/626) [#779](https://github.com/openebs/openebs/pull/779))
 - Make the contain tag on which CI should be run - configurable for Ansible playbook (openebs/openebs [#739](https://github.com/openebs/openebs/pull/739) [#905](https://github.com/openebs/openebs/pull/905))
-- Few other incremental enhancement/bugfixes (openebs/openebs [#481](https://github.com/openebs/openebs/pull/481) [#598](https://github.com/openebs/openebs/pull/598) [#522](https://github.com/openebs/openebs/pull/522) [623](https://github.com/openebs/openebs/pull/623) [#627](https://github.com/openebs/openebs/pull/627) [#629](https://github.com/openebs/openebs/pull/629) [#912](https://github.com/openebs/openebs/pull/912))
+- Few other incremental enhancement/bugfixes (openebs/openebs [#481](https://github.com/openebs/openebs/pull/481) [#598](https://github.com/openebs/openebs/pull/598) [#522](https://github.com/openebs/openebs/pull/522) [#623](https://github.com/openebs/openebs/pull/623) [#627](https://github.com/openebs/openebs/pull/627) [#629](https://github.com/openebs/openebs/pull/629) [#912](https://github.com/openebs/openebs/pull/912))
 
 
 
