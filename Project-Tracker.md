@@ -1,4 +1,4 @@
-Our Milestones are determined by the feedback received from community via [Slack](slack.openebs.io), [Meetup](https://www.meetup.com/OpenEBS-Bangalore-Meetup/), [Github Issues](https://github.com/openebs/openebs/issues). 
+Our Milestones are determined by the feedback received from community via [Slack](https://slack.openebs.io), [Meetup](https://www.meetup.com/OpenEBS-Bangalore-Meetup/), [Github Issues](https://github.com/openebs/openebs/issues). 
 
 This page will focus on the immediate milestone at hand! And will record the progress of the previous milestones. 
 
