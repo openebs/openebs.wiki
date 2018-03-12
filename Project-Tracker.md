@@ -95,7 +95,7 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - OpenEBS Volume - Dynamic Provisioner is merged into kubernetes-incubator/external-storage project. 
 - OpenEBS Maya API Server uses the Kubernetes scheduler logic to place OpenEBS Volume Replicas on different nodes. 
 - OpenEBS Maya API Server can be customized by providing ENV options through K8s YAML file for default replica count and jiva image to be used. 
-- OpenEBS User Documentation is made avilable at http://openebs.readthedocs.io/en/latest/
+- OpenEBS User Documentation is made avilable at https://docs.openebs.io/
 - OpenEBS now supports deployment on AWS, along with previously supported Google Cloud and On-premise setups
 - OpenEBS Vagrant boxes are upgraded to support Kubernetes version 1.7.5
 - OpenEBS can now be deployed within a minikube setup
