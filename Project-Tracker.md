@@ -3,7 +3,22 @@ Our Milestones are determined by the feedback received from community via [Slack
 This page will focus on the immediate milestone at hand! And will record the progress of the previous milestones. 
 
 ---
-## Milestone 0.5 ( Status : In-progress : DUE : Nov 29th 2017 )
+## Milestone 0.7 ( Status : Due : July 2018 )
+
+### New Capabilities
+- cStor Storage Engine
+
+## Milestone 0.6 ( Status : Due : June 2018 )
+
+### New Capabilities / Enhancements
+- Snapshots and Clone support using Kubernetes Snapshot provisioner
+- Enhance maya-apiserver to use CAS Templates for orchestrating new Storage Engines
+- Support for deploying OpenEBS via kubernetes stable helm charts
+- Enhance e2e tests to simulate chaos at different layers like - CPU, RAM, Disk, Network, Node
+
+### Issues Fixed
+
+## Milestone 0.5 ( Status : Completed : Nov 29th 2017 )
 
 ### New Capabilities
 - Storage Policy Enforcement Framework that allows DevOps teams to deploy a customized storage. Some policies supported are: 
