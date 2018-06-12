@@ -13,13 +13,16 @@ This page will focus on the immediate milestone at hand! And will record the pro
 ### New Capabilities / Enhancements
 - Snapshots and Clone support using Kubernetes Snapshot provisioner
 - Enhance maya-apiserver to use CAS Templates for orchestrating new Storage Engines
+- Enhance mayactl (renamed from maya), to provide additional details of volume like - replica status, node details where replicas are running. 
 - Support for deploying OpenEBS via kubernetes stable helm charts
 - Enhance e2e tests to simulate chaos at different layers like - CPU, RAM, Disk, Network, Node
 
 ### Issues Fixed
-- Fixed an issue where intermittent connectivity errors between controller and replica caused iSCSI initiator to mark the volume as read-only. The fix involved sending a signal to the iSCSI initiator to retry the IO. [openebs/gotgt#15](https://github.com/openebs/gotgt/pull/15)
-- Fixed an issue where intermittent connectivity errors where causing the controller to silently drop the replicas and mark the Volumes as read-only. The replicas dropped in this way were not getting re-added to the Controller. This is fixed by making the Replica re-register itself with the controller. [openebs/jiva#45](https://github.com/openebs/jiva/pull/45) 
-
+- Fixed a issue where intermittent connectivity errors between controller and replica caused iSCSI initiator to mark the volume as read-only. [openebs/gotgt#15](https://github.com/openebs/gotgt/pull/15)
+- Fixed a issue where intermittent connectivity errors where causing the controller to silently drop the replicas and mark the Volumes as read-only. The replicas dropped in this way were not getting re-added to the Controller. [openebs/jiva#45](https://github.com/openebs/jiva/pull/45)
+- Fixed a issue where volume would be marked as read-only if one of the three replicas returned error to IO. [openebs/jiva#56](https://github.com/openebs/jiva/pull/56)
+- Fixed a issue where replica fails to register back with controller if attempt to register happens before the controller cleared the replica's previous state. [openebs/jiva#56](https://github.com/openebs/jiva/pull/56)
+- Fixed a issue where volume with single replica would get stuck in read-only once the replica is restarted. [openebs/jiva#45](https://github.com/openebs/jiva/pull/45)
 
 ## Milestone 0.5 ( Status : Completed : Nov 29th 2017 )
 
