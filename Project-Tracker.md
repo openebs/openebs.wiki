@@ -17,6 +17,8 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - Enhance e2e tests to simulate chaos at different layers like - CPU, RAM, Disk, Network, Node
 
 ### Issues Fixed
+- When there are READ/WRITE errors due to intermittent connectivity errors between controller and replica, return BUSY response to iSCSI Initiator. Responding with error was causing iSCSI Initiator to mark the volume as Read-only. [openebs/gotgt#15](https://github.com/openebs/gotgt/pull/15)
+
 
 ## Milestone 0.5 ( Status : Completed : Nov 29th 2017 )
 
