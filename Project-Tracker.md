@@ -31,7 +31,7 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - [OpenEBS helm charts](https://github.com/openebs/openebs/tree/master/k8s/charts/openebs) are maintained only as a backup and will be deprecated in the future release. 
 - Documentation content is now moved from [openebs/openebs](https://github.com/openebs/openebs) to [openebs/openebs-docs](https://github.com/openebs/openebs-docs)
 - Disk management related functionality is moved from [openebs/maya](https://github.com/openebs/maya/tree/master/cmd/maya-agent) to [openebs/node-disk-manager](https://github.com/openebs/node-disk-manager)
-- In the future, some of the Application e2e tests will be moved from [openebs/openebs](https://github.com/openebs/openebs) to [openebs/litmus](https://github.com/openebs/litmus)
+- In future, some of the Application e2e tests will be moved from [openebs/openebs](https://github.com/openebs/openebs) to [openebs/litmus](https://github.com/openebs/litmus)
 
 
 ## Milestone 0.5 ( Status : Completed : Nov 29th 2017 )
