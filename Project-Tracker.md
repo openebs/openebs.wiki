@@ -13,16 +13,26 @@ This page will focus on the immediate milestone at hand! And will record the pro
 ### New Capabilities / Enhancements
 - Snapshots and Clone support using Kubernetes Snapshot provisioner
 - Enhance maya-apiserver to use CAS Templates for orchestrating new Storage Engines
-- Enhance mayactl (renamed from maya), to provide additional details of volume like - replica status, node details where replicas are running. 
+- Enhance mayactl to provide additional details about volume like - replica status, node details where replicas are running. 
 - Support for deploying OpenEBS via kubernetes stable helm charts
 - Enhance e2e tests to simulate chaos at different layers like - CPU, RAM, Disk, Network, Node
 
-### Issues Fixed
+### Major Issues Fixed
 - Fixed a issue where intermittent connectivity errors between controller and replica caused iSCSI initiator to mark the volume as read-only. [openebs/gotgt#15](https://github.com/openebs/gotgt/pull/15)
 - Fixed a issue where intermittent connectivity errors where causing the controller to silently drop the replicas and mark the Volumes as read-only. The replicas dropped in this way were not getting re-added to the Controller. [openebs/jiva#45](https://github.com/openebs/jiva/pull/45)
 - Fixed a issue where volume would be marked as read-only if one of the three replicas returned error to IO. [openebs/jiva#56](https://github.com/openebs/jiva/pull/56)
 - Fixed a issue where replica fails to register back with controller if attempt to register happens before the controller cleared the replica's previous state. [openebs/jiva#56](https://github.com/openebs/jiva/pull/56)
 - Fixed a issue where volume with single replica would get stuck in read-only once the replica is restarted. [openebs/jiva#45](https://github.com/openebs/jiva/pull/45)
+
+### Notes for Contributors
+- The code has been refactored to use the COBRA CLI
+- The CLI - maya has been renamed to mayactl
+- Snapshot functionality is implemented by extending the [kubernetes/external-storage](https://github.com/kubernetes-incubator/external-storage/tree/master/snapshot) snapshot provisioner and controller. This functionality is deployed via snapshot-operator pod deployed during openebs installation. 
+- [openebs helm charts](https://github.com/openebs/openebs/tree/master/k8s/charts/openebs) are maintained only as a backup and will be deprecated in the future release. 
+- Documentation content has been moved from [openebs/openebs](https://github.com/openebs/openebs) to [openebs/openebs-docs](https://github.com/openebs/openebs-docs)
+- The disk management related functionality is being moved from [openebs/maya](https://github.com/openebs/maya/tree/master/cmd/maya-agent) to [openebs/node-disk-manager](https://github.com/openebs/node-disk-manager)
+- In the coming days, some of the Application e2e tests will be moved from [openebs/openebs](https://github.com/openebs/openebs) to [openebs/litmus](https://github.com/openebs/litmus)
+
 
 ## Milestone 0.5 ( Status : Completed : Nov 29th 2017 )
 
