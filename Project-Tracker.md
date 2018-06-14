@@ -13,25 +13,25 @@ This page will focus on the immediate milestone at hand! And will record the pro
 ### New Capabilities / Enhancements
 - Snapshots and Clone support using Kubernetes Snapshot provisioner
 - Enhance maya-apiserver to use CAS Templates for orchestrating new Storage Engines
-- Enhance mayactl to provide additional details about volume like - replica status, node details where replicas are running. 
-- Support for deploying OpenEBS via kubernetes stable helm charts
-- Enhance e2e tests to simulate chaos at different layers like - CPU, RAM, Disk, Network, Node
+- Enhance mayactl to provide additional details about volume such as - replica status, node details where replicas are running. 
+- Support for deploying OpenEBS via Kubernetes stable helm charts
+- Enhance e2e tests to simulate chaos at different layers like - CPU, RAM, Disk, Network, and Node
 
 ### Major Issues Fixed
-- Fixed a issue where intermittent connectivity errors between controller and replica caused iSCSI initiator to mark the volume as read-only. [openebs/gotgt#15](https://github.com/openebs/gotgt/pull/15)
-- Fixed a issue where intermittent connectivity errors where causing the controller to silently drop the replicas and mark the Volumes as read-only. The replicas dropped in this way were not getting re-added to the Controller. [openebs/jiva#45](https://github.com/openebs/jiva/pull/45)
-- Fixed a issue where volume would be marked as read-only if one of the three replicas returned error to IO. [openebs/jiva#56](https://github.com/openebs/jiva/pull/56)
-- Fixed a issue where replica fails to register back with controller if attempt to register happens before the controller cleared the replica's previous state. [openebs/jiva#56](https://github.com/openebs/jiva/pull/56)
-- Fixed a issue where volume with single replica would get stuck in read-only once the replica is restarted. [openebs/jiva#45](https://github.com/openebs/jiva/pull/45)
+- Fixed an issue where intermittent connectivity errors between controller and replica caused iSCSI initiator to mark the volume as read-only. [openebs/gotgt#15](https://github.com/openebs/gotgt/pull/15)
+- Fixed an issue where intermittent connectivity errors were causing the controller to silently drop the replicas and mark the Volumes as read-only. The replicas dropped in this way were not getting re-added to the Controller. [openebs/jiva#45](https://github.com/openebs/jiva/pull/45)
+- Fixed an issue where volume would be marked as read-only if one of the three replicas returned error to IO. [openebs/jiva#56](https://github.com/openebs/jiva/pull/56)
+- Fixed an issue where replica fails to register back with controller if attempt to register occurred before the controller cleared the replica's previous state. [openebs/jiva#56](https://github.com/openebs/jiva/pull/56)
+- Fixed an issue where a volume with single replica would get stuck in read-only state once the replica was restarted. [openebs/jiva#45](https://github.com/openebs/jiva/pull/45)
 
 ### Notes for Contributors
-- The code has been refactored to use the COBRA CLI
-- The CLI - maya has been renamed to mayactl
-- Snapshot functionality is implemented by extending the [kubernetes/external-storage](https://github.com/kubernetes-incubator/external-storage/tree/master/snapshot) snapshot provisioner and controller. This functionality is deployed via snapshot-operator pod deployed during openebs installation. 
-- [openebs helm charts](https://github.com/openebs/openebs/tree/master/k8s/charts/openebs) are maintained only as a backup and will be deprecated in the future release. 
-- Documentation content has been moved from [openebs/openebs](https://github.com/openebs/openebs) to [openebs/openebs-docs](https://github.com/openebs/openebs-docs)
-- The disk management related functionality is being moved from [openebs/maya](https://github.com/openebs/maya/tree/master/cmd/maya-agent) to [openebs/node-disk-manager](https://github.com/openebs/node-disk-manager)
-- In the coming days, some of the Application e2e tests will be moved from [openebs/openebs](https://github.com/openebs/openebs) to [openebs/litmus](https://github.com/openebs/litmus)
+- The code is now refactored to use the COBRA CLI
+- The CLI - maya is now renamed to mayactl
+- Snapshot functionality is implemented by extending the [kubernetes/external-storage](https://github.com/kubernetes-incubator/external-storage/tree/master/snapshot) snapshot provisioner and controller. This functionality is deployed via snapshot-operator pod deployed during OpenEBS installation. 
+- [OpenEBS helm charts](https://github.com/openebs/openebs/tree/master/k8s/charts/openebs) are maintained only as a backup and will be deprecated in the future release. 
+- Documentation content is now moved from [openebs/openebs](https://github.com/openebs/openebs) to [openebs/openebs-docs](https://github.com/openebs/openebs-docs)
+- Disk management related functionality is moved from [openebs/maya](https://github.com/openebs/maya/tree/master/cmd/maya-agent) to [openebs/node-disk-manager](https://github.com/openebs/node-disk-manager)
+- In the future, some of the Application e2e tests will be moved from [openebs/openebs](https://github.com/openebs/openebs) to [openebs/litmus](https://github.com/openebs/litmus)
 
 
 ## Milestone 0.5 ( Status : Completed : Nov 29th 2017 )
@@ -48,7 +48,7 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - Sample Grafana OpenEBS Volume Dashboard - using the prometheus Metrics
 - Sample Deployment YAMLs and corresponding Storage Classes for different types of applications (_see below for detailed list_)
 - Sample Deployment YAMLs for launching Kubernetes Dashboard for a preview of the changes done by OpenEBS Team to Kubernetes Dashboard (_see below for the PRs raised and merged_)
-- Sample Deployment YAMLs for Prometheus and Grafana - in case they are not already part of your deployment. 
+- Sample Deployment YAMLs for Prometheus and Grafana if they are not already part of your deployment
 - Several Documentation and Code Re-factoring Changes for improving code quality
 
 ### Enhancements
@@ -63,7 +63,7 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - openebs-provisioner to connect with m-apiserver via non-default namespace. (openebs/external-storage [#12](https://github.com/openebs/external-storage/pull/12))
 - Optimize the container images for size (openebs/jiva [#24](https://github.com/openebs/jiva/pull/24) openebs/maya [#119](https://github.com/openebs/maya/pull/119))  
 - Improve the logging mechanism for openebs-provisioner (openebs/external-storage [#10](https://github.com/openebs/external-storage/pull/10))
-- OpenEBS Volume Controller and Replicas can be made to be scheduled on specific nodes using taints (openebs/maya [#106](https://github.com/openebs/maya/pull/106))
+- OpenEBS Volume Controller and Replicas can scheduled on specific nodes using taints (openebs/maya [#106](https://github.com/openebs/maya/pull/106))
 
 ### Bugs Fixed
 - OpenEBS volume fails to attach when the Capacity is provided as Gi (openebs/jiva [#32](https://github.com/openebs/jiva/pull/32))
@@ -101,16 +101,16 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - Mechanism to avoid running deployment CI when commits are made to documentation (openebs/openebs [#889](https://github.com/openebs/openebs/pull/889))
 - Improve the slack notifications based on Jenkins CI status (openebs/openebs [#603](https://github.com/openebs/openebs/pull/603))
 - Improvise on the CI run time (openebs/openebs [#626](https://github.com/openebs/openebs/pull/626) [#779](https://github.com/openebs/openebs/pull/779))
-- Make the contain tag on which CI should be run - configurable for Ansible playbook (openebs/openebs [#739](https://github.com/openebs/openebs/pull/739) [#905](https://github.com/openebs/openebs/pull/905))
+- Make the contain tag on which CI must run configurable for Ansible playbook (openebs/openebs [#739](https://github.com/openebs/openebs/pull/739) [#905](https://github.com/openebs/openebs/pull/905))
 - Few other incremental enhancement/bugfixes (openebs/openebs [#481](https://github.com/openebs/openebs/pull/481) [#598](https://github.com/openebs/openebs/pull/598) [#522](https://github.com/openebs/openebs/pull/522) [#623](https://github.com/openebs/openebs/pull/623) [#627](https://github.com/openebs/openebs/pull/627) [#629](https://github.com/openebs/openebs/pull/629) [#912](https://github.com/openebs/openebs/pull/912))
 
 ### Notes for contributors
 - openebs/mayaserver has been deprecated and code migrated to openebs/maya (openebs/maya [#95](https://github.com/openebs/maya/pull/95))
-- openebs/maya repository now hosts all the openebs native control plane components like m-apiserver, mayactl, m-exporter. The build and directory structures are accordingly modified. Please start look into `openebs/maya/cmd/<component-name>` for a starting point.
-- openebs/maya now uses go as build tool and dep for dependency management (openebs/maya [#96](https://github.com/openebs/maya/pull/96) )
-- CLI is moving toward COBRA. All the new components use COBRA, mayactl except for the volume stats command, others now support COBRA CLI. In the next release, we look forward to move the remaining command to COBRA CLI and converge on a single cli framework. (openebs/maya [#388](https://github.com/openebs/openebs/issues/388))
-- The openebs control plane components are designed to be plugged into different COs. The components/framework is being refactored to make it easy to support additional COs in the future release. Some of these framework changes are warranting to remove the code dependent on the deprecated usage (primarily used by nomad) is being removed. 
-- `openebs/maya/cmd/maya-agent` was introduced to manage and automate the local storage functionality. This component is being renamed to `openebs/maya/cmd/maya-nodebot` and is primarily intended to augment the functionality already provided by k8s local storage manager and node-exporter. (openebs/openebs [#194](https://github.com/openebs/openebs/issues/194))
+- openebs/maya repository now hosts all the openebs native control plane components like m-apiserver, mayactl, m-exporter. The build and directory structures are accordingly modified. Please take a look at `openebs/maya/cmd/<component-name>` path for a starting point.
+- openebs/maya now uses GO as build tool and dep for dependency management (openebs/maya [#96](https://github.com/openebs/maya/pull/96) )
+- CLI is moving towards COBRA. All the new components use COBRA, mayactl except for the volume stats command, others now support COBRA CLI. In the next release, we look forward to move the remaining commands to COBRA CLI and converge on a single CLI framework. (openebs/maya [#388](https://github.com/openebs/openebs/issues/388))
+- The OpenEBS control plane components are designed to be plugged into different COs. The components/framework is being refactored to make it easy to support additional COs in the future release. Some of these framework changes are warranting to remove the code dependent on the deprecated usage (primarily used by nomad). 
+- `openebs/maya/cmd/maya-agent` was introduced to manage and automate the local storage functionality. This component is renamed to `openebs/maya/cmd/maya-nodebot` and is primarily intended to augment the functionality already provided by k8s local storage manager and node-exporter. (openebs/openebs [#194](https://github.com/openebs/openebs/issues/194))
 
 ### Missed Items / Limitations
 - Integration with FluentD, Sysdig, Jaegaer etc., for better managebility
