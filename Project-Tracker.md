@@ -14,6 +14,8 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - Snapshots and Clone support using Kubernetes Snapshot provisioner
 - Enhance maya-apiserver to use CAS Templates for orchestrating new Storage Engines
 - Enhance mayactl to provide additional details about volume such as - replica status, node details where replicas are running. 
+- Enhance maya-apiserver to schedule Replica Pods on specific nodes using nodeSelector
+- Enhance provisioner and maya-apiserver to allow specifying cross AZ scheduling of Replica Pods. 
 - Support for deploying OpenEBS via Kubernetes stable helm charts
 - Enhance e2e tests to simulate chaos at different layers like - CPU, RAM, Disk, Network, and Node
 
@@ -23,6 +25,9 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - Fixed an issue where volume would be marked as read-only if one of the three replicas returned error to IO. [openebs/jiva#56](https://github.com/openebs/jiva/pull/56)
 - Fixed an issue where replica fails to register back with controller if attempt to register occurred before the controller cleared the replica's previous state. [openebs/jiva#56](https://github.com/openebs/jiva/pull/56)
 - Fixed an issue where a volume with single replica would get stuck in read-only state once the replica was restarted. [openebs/jiva#45](https://github.com/openebs/jiva/pull/45)
+
+### Limitations
+- For OpenEBS volumes configured with more than 1 replica, at least more than half of replica's should be online for the Volume to allow Read and Write. In the upcoming releases, with cStor data engine, Volumes can be allow Read/Write when there is atleast one replica in ready state. 
 
 ### Notes for Contributors
 - The code is now refactored to use the COBRA CLI
