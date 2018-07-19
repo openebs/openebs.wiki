@@ -3,15 +3,15 @@ Our Milestones are determined by the feedback received from community via [Slack
 This page will focus on the immediate milestone at hand! And will record the progress of the previous milestones. 
 
 ---
-## Milestone 0.7 ( Status : Due : July 2018 )
+## Milestone 0.7 ( Status : Due : Aug 2018 )
 
 ### New Capabilities
 - cStor Storage Engine
 
-## Milestone 0.6 ( Status : Due : June 2018 )
+## Milestone 0.6 ( Status : Due : July 2018 )
 
 ### New Capabilities / Enhancements
-- Snapshots and Clone support using Kubernetes Snapshot provisioner
+- Integrate the Volume Snapshots capabilities with Kubernetes Snapshot provisioner
 - Enhance maya-apiserver to use CAS Templates for orchestrating new Storage Engines
 - Enhance mayactl to provide additional details about volume such as - replica status, node details where replicas are running. 
 - Enhance maya-apiserver to schedule Replica Pods on specific nodes using nodeSelector
@@ -27,7 +27,8 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - Fixed an issue where a volume with single replica would get stuck in read-only state once the replica was restarted. [openebs/jiva#45](https://github.com/openebs/jiva/pull/45)
 
 ### Limitations
-- For OpenEBS volumes configured with more than 1 replica, at least more than half of replica's should be online for the Volume to allow Read and Write. In the upcoming releases, with cStor data engine, Volumes can be allow Read/Write when there is atleast one replica in ready state. 
+- For OpenEBS volumes configured with more than 1 replica, at least more than half of replica's should be online for the Volume to allow Read and Write. In the upcoming releases, with cStor data engine, Volumes can be allow Read/Write when there is at least one replica in ready state.
+- This release contains a preview support for cloning a OpenEBS Volume from a snapshot. This feature only supports single replica for a cloned volume, which is intended to be used for temporarily spinning up a new application pod for recovering lost data from previous snapshot. 
 
 ### Notes for Contributors
 - The code is now refactored to use the COBRA CLI
