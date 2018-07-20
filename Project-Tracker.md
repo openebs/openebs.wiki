@@ -11,7 +11,7 @@ This page will focus on the immediate milestone at hand! And will record the pro
 ## Milestone 0.6 ( Status : Due : July 2018 )
 
 ### New Capabilities / Enhancements
-- Integrate the Volume Snapshots capabilities with Kubernetes Snapshot provisioner
+- Integrate the Volume Snapshots capabilities with Kubernetes Snapshot controller
 - Enhance maya-apiserver to use CAS Templates for orchestrating new Storage Engines
 - Enhance mayactl to provide additional details about volume such as - replica status, node details where replicas are running. 
 - Enhance maya-apiserver to schedule Replica Pods on specific nodes using nodeSelector
