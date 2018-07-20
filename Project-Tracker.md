@@ -17,6 +17,7 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - Enhance maya-apiserver to schedule Replica Pods on specific nodes using nodeSelector
 - Enhance provisioner and maya-apiserver to allow specifying cross AZ scheduling of Replica Pods. 
 - Support for deploying OpenEBS via Kubernetes stable helm charts
+- openebs-operator.yaml is modified to run openebs pods in its own namespace `openebs`
 - Enhance e2e tests to simulate chaos at different layers like - CPU, RAM, Disk, Network, and Node
 
 ### Major Issues Fixed
@@ -30,7 +31,7 @@ This page will focus on the immediate milestone at hand! And will record the pro
 - For OpenEBS volumes configured with more than 1 replica, at least more than half of replica's should be online for the Volume to allow Read and Write. In the upcoming releases, with cStor data engine, Volumes can be allow Read/Write when there is at least one replica in ready state.
 - This release contains a preview support for cloning a OpenEBS Volume from a snapshot. This feature only supports single replica for a cloned volume, which is intended to be used for temporarily spinning up a new application pod for recovering lost data from previous snapshot.
 - In the course of testing for different platforms, with a three node/replica openebs volume and shutting down of one of the three nodes, there was a intermittent case where one of the 2 remaining replica also had restarted.
-- The openebs target (controller) pod depends on the Kubrnetes node tolerations to reschedule the pod in the event of a node failure condition. On some platforms it was observed that node tolerations settings were not always taking effect. In such scenario, the volume will get into read-only state and a manual intervention is required to make the volume as read-write.
+- The openebs target (controller) pod depends on the Kubernetes node tolerations to reschedule the pod in the event of a node failure condition. For this feature to work, TaintNodesByCondition alpha feature should be enabled in the Kubernetes.   In scenario where openebs target(controller) is not rescheduled or is back to running with 120 seconds, the volume will get into read-only state and a manual intervention is required to make the volume as read-write.
 - The current version of the OpenEBS volumes are not optimized for performance sensitive applications
 
 ### Notes for Contributors
