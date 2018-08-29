@@ -5,10 +5,11 @@ This page will focus on the immediate milestone at hand! And will record the pro
 ---
 ## Milestone 0.7 ( Status : Due : Aug 2018 )
 
-### New Capabilities
+### New Capabilities / Enhancements
 - cStor Storage Engine
 
-## Milestone 0.6 ( Status : Due : July 2018 )
+
+## Milestone 0.6 ( Status : Completed: 20 July 2018 )
 
 ### New Capabilities / Enhancements
 - Integrate the Volume Snapshots capabilities with Kubernetes Snapshot controller
