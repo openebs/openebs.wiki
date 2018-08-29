@@ -13,15 +13,27 @@ This page will focus on the immediate milestone at hand! And will record the pro
 ### Backwards Incompatibilities
 
 ### Enhancements
+- OpenEBS Provisioner will now create a Unique PV name that will include pvc and its namespace, instead of a UUID.
+- Jiva supports a new API that can be used to purge its data files. In the coming releases, this will be integrated into the delete PVC workflow. 
 
 ### Bugs Fixed
+- Fixed a issue where stale PVs can get created if provisioner restarts before completing a volume creation request. Before initiating a create request, provisioner will try to re-use a volume if it was already created.
+- Fixed a issue where PV and corresponding Jiva controller and replica pods were not getting deleted, if the provisioner had moved to a different node.
+- Fixed a memory leak issue in Jiva caused due to monitoring clients requesting for metrics on non-metrics ports. 
+- Fixed a issue when was causing Jiva Replica to create new threads whenever a close event was received from peer or its target controller.
+- Fixed a issue where a Jiva target will never connect with its Replica's if the first replica that tried to re-register gets restarted.
+- Fixed a issue that could cause a delay in Jiva replica from syncing from its peers. 
 
 ### Notes to Upgrade
 
 ### Limitations / Known Issues
+- Jiva Controller to Replica message protocol has been enhanced to handle the write errors. This change in the data exchanges causes the older replicas to be incompatible with the newer controller and vice versa. Since the upgrade has to require controller and 2 replicas to be online, there could be chances of volumes getting into read-only during upgrade. A manual intervention will be required to recover the volume. 
 
 ### Notes for Contributors
-
+- maya-apiserver has enhanced its REST API for volume provisioning. A new Spec called CASVolume is used. Provisioner and mayactl have been updated to use this new API.
+- jiva - now has several log messages re-visited and modifie to provide additional information that can help during support. 
+- jiva - added locks around all the data strcutures used during the REST API processing. For instance - metrics API and the IO were access the same data structures. 
+- jiva - design and implementation are underway to reduce the capacity overhead incurred by the Jiva volumes when there are replica restarts. 
 
 ## Milestone 0.6 ( Status : Completed: 20 July 2018 )
 
