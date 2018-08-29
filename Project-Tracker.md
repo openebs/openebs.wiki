@@ -5,8 +5,22 @@ This page will focus on the immediate milestone at hand! And will record the pro
 ---
 ## Milestone 0.7 ( Status : Due : Aug 2018 )
 
-### New Capabilities / Enhancements
+### New Capabilities
 - cStor Storage Engine
+- OpenEBS Control Plane - CAS Templates
+- Node Disk Manager
+
+### Backwards Incompatibilities
+
+### Enhancements
+
+### Bugs Fixed
+
+### Notes to Upgrade
+
+### Limitations / Known Issues
+
+### Notes for Contributors
 
 
 ## Milestone 0.6 ( Status : Completed: 20 July 2018 )
