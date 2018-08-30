@@ -5,35 +5,72 @@ This page will focus on the immediate milestone at hand! And will record the pro
 ---
 ## Milestone 0.7 ( Status : Due : Aug 2018 )
 
-### New Capabilities
-- cStor Storage Engine
-- OpenEBS Control Plane - CAS Templates
-- Node Disk Manager
-
 ### Backwards Incompatibilities
+* _(Deprecated)_ Configuration of Volume Policies in the StorageClass :parameter and as ENV parameters in maya-apiserver deployment are not supported any more. All the volume policies will have to be specified under StorageClass annotation called `openebs.io/config`. For more details please refer to this document. (TODO: Link to the section on upgrading volume policies)
+* _(Changed)_ Volume monitoring metrics exposed by the Jiva Target for Reads, Writes, ReadBytes and WriteBytes will return a cumulative value. If you are using these metrics from Prometheus, you will need to use the `Increase` on the values to get the IOPS or Bandwidth of a OpenEBS Volume.
+
+
+### New Capabilities
+* **_OpenEBS Control Plane (maya-apiserver) now supports a pluggable provisioning engine_**, that can be used to easily translate the Volume Policies specified in the StorageClass into corresponding OpenEBS Volume - Kubernetes objects like Deployments, Services, Custom Resources etc. This feature involved two aspects:
+  - A set of custom resources - that can be used to define a template using which the Kubernetes objects should be deployed. (Called - CAS Templates and RunTasks )
+  - A engine component that converts the above templates into actual objects by using the provided configuration via StorageClass. (Called - CAS Engine)
+  
+
+  This feature moved from *alpha* to **beta** in this release. 
+  
+  This feature introduced a non-backward compatible change in the way Volume Policies are defined in StorageClass. The upgrade procedure can help with migrating the volume policies to the new format.
+
+* **_OpenEBS is integrated with Node Disk Manager (NDM)_** Release 0.1 (alpha). NDM is installed as DaemonSet. NDM will discover the block devices attached to your Kubernetes Nodes and add them as Kubernetes Custom Resources called Disks. NDM can be configured as follows:
+  - Creation of sparse disks and size. (Default enabled. Location: `/var/openebs/sparse`, size: `10GB`). Sparse disk feature is provided for you to try out the functionality exposed via NDM and also make use of the disks for trying out cStor Volumes.
+  - Specify the nodes on which NDM should be running using the standard Kubernetes node-selector or taints/toleration feature. (Default - installed on all kubernetes nodes). 
+
+
+  Check the release notes for NDM v0.1 [here](https://github.com/openebs/node-disk-manager/releases)
+
+* **_OpenEBS added support for a new type of CAS storage engine called cStor_** To use this storage, the StorageClass should add a new annotation specifying type as “openebs.io/cas-type: cstor”. cStor Storage is built using the same construct like - a target container that exposes iSCSI block volumes and a set of containers to which data will be replicated. The containers that store the data are called cStor Pool containers since, these can accommodate data from more than one OpenEBS Volume. Some interesting features of cStor OpenEBS Volumes:
+  - The number of containers per volume are reduced. 
+  - cStor Pool container can save the data directly onto the underlying block disks. 
+  - cStor Pool containers are much more efficient in managing the storage in terms of providing capabilities like thin-provisioning, checksums, compression as the core engine has been forked out of OpenZFS technology. 
+  - cStor Pool are represented by a Custom Resource called cStor Storage Pool (csp). cStor Pool is provided with the list of block devices, on which the cStor Pool should be created. 
+  - A new operator called StoragePoolClaim (SPC) watcher has been introduced, that allows the users to define a SPC with the desired type of disks to be used and number of pools to be created. The spc-watcher will query the Kubernetes to check for Disk that match the requested type and creates the cStor Storage Pools, by spreading them out on the different nodes. 
+cStor Pools can also be created by specific a particular set of Disks in the SPCs.
+  - User can pick the set of cStor Storage Pools where the Volume data has to be replicated by specifying the volume policy:
+     ```
+        cas.openebs.io/config: |
+          - name: StoragePoolClaim
+            value: "cstor-sparse-pool"
+     ```
+
+  The feature status for OpenEBS cStor Volume is **_alpha_**. Please use this for exploring the way cStor volumes work and please provide us the feedback. Some known limitations are:
+  - Volumes are not equally distributed among the pools yet. Say, there are 4 pools matching a given SPC, the volumes marked for that SPC will be provisioned only on the first 3 pools. 
+  - cStor Pools support over provisioning. So it is possible that more volumes are provisioned than can be supported when usage reaches maximum capacity. Alerts for over provisioning are not implemented yet. 
+  - Once pools are provisioned, changing the configuration of the Volume or cStor Pools are not implemented yet. 
+  - Though Snapshot and Clones are already supported by the underlying cStor engine, the workflow for using them via the kubectl snapshot commands is not implemented yet.
 
 ### Enhancements
-- OpenEBS Provisioner will now create a Unique PV name that will include pvc and its namespace, instead of a UUID.
-- Jiva supports a new API that can be used to purge its data files. In the coming releases, this will be integrated into the delete PVC workflow. 
-
+- OpenEBS Provisioner will now create a Unique PV name that will include PVC name and its namespace, instead of a UUID.
+- Jiva supports a new API that can be used to purge its data files. In the coming releases, this will be integrated into the delete PVC workflow.
+ 
 ### Bugs Fixed
-- Fixed a issue where stale PVs can get created if provisioner restarts before completing a volume creation request. Before initiating a create request, provisioner will try to re-use a volume if it was already created.
-- Fixed a issue where PV and corresponding Jiva controller and replica pods were not getting deleted, if the provisioner had moved to a different node.
-- Fixed a memory leak issue in Jiva caused due to monitoring clients requesting for metrics on non-metrics ports. 
-- Fixed a issue when was causing Jiva Replica to create new threads whenever a close event was received from peer or its target controller.
-- Fixed a issue where a Jiva target will never connect with its Replica's if the first replica that tried to re-register gets restarted.
-- Fixed a issue that could cause a delay in Jiva replica from syncing from its peers. 
-
-### Notes to Upgrade
+- Fixed an issue where stale PVs can get created if provisioner restarts before completing a volume creation request. Before initiating a create request, provisioner will try to re-use a volume if it was already created.
+- Fixed an issue where PV and corresponding Jiva controller and replica pods were not getting deleted, if the provisioner had moved to a different node.
+- Fixed an memory leak issue in Jiva caused due to monitoring clients requesting for metrics on non-metrics ports.
+- Fixed an issue where a restarted Jiva target will never connect with its Replicas if the first Replica that tried to re-register gets restarted, and comes up with different IP
+- Fixed an issue that could cause a delay in Jiva replica from syncing from its peers.
 
 ### Limitations / Known Issues
-- Jiva Controller to Replica message protocol has been enhanced to handle the write errors. This change in the data exchanges causes the older replicas to be incompatible with the newer controller and vice versa. Since the upgrade has to require controller and 2 replicas to be online, there could be chances of volumes getting into read-only during upgrade. A manual intervention will be required to recover the volume. 
+- Jiva target to Replica message protocol has been enhanced to handle the write errors. This change in the data exchanges causes the older replicas to be incompatible with the newer target and vice versa. Since the upgrade has to require target and 2 replicas to be online, there could be chances of volumes getting into read-only during upgrade. A manual intervention will be required to recover the volume. 
+
+### Notes to Upgrade
+TODO
 
 ### Notes for Contributors
 - maya-apiserver has enhanced its REST API for volume provisioning. A new Spec called CASVolume is used. Provisioner and mayactl have been updated to use this new API.
-- jiva - now has several log messages re-visited and modifie to provide additional information that can help during support. 
-- jiva - added locks around all the data strcutures used during the REST API processing. For instance - metrics API and the IO were access the same data structures. 
-- jiva - design and implementation are underway to reduce the capacity overhead incurred by the Jiva volumes when there are replica restarts. 
+- jiva - now has several log messages revisited and modified to provide additional information that can help during support.
+- jiva - added locks around all the data structures used during the REST API processing. For instance - metrics API and the IO were accessing the same data structures.
+- jiva - design and implementation are underway to reduce the capacity overhead incurred by the Jiva volumes when there are replica restarts.
+- maya-apiserver still has the code for older way of provisioning that needs to be cleared up. The pluggable storage engine code has been added with new set of requests. Follow the code for CAS Volume types.
+
 
 ## Milestone 0.6 ( Status : Completed: 20 July 2018 )
 
