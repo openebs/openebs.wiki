@@ -6,8 +6,8 @@ This page will focus on the immediate milestone at hand! And will record the pro
 ## Milestone 0.7 ( Status : Due : Aug 2018 )
 
 ### Backwards Incompatibilities
-* _(Deprecated)_ Configuration of Volume Policies in the StorageClass :parameter and as ENV parameters in maya-apiserver deployment are not supported any more. All the volume policies will have to be specified under StorageClass annotation called `openebs.io/config`. For more details please refer to this document. (TODO: Link to the section on upgrading volume policies)
-* _(Changed)_ Volume monitoring metrics exposed by the Jiva Target for Reads, Writes, ReadBytes and WriteBytes will return a cumulative value. If you are using these metrics from Prometheus, you will need to use the `Increase` on the values to get the IOPS or Bandwidth of a OpenEBS Volume.
+* _(Changed)_ Volume Policies should be specified in StorageClass annotations, as opposed to specifying under StorageClass parameters. From this release on wards, Volume Policies should be specified using `openebs.io/config` annotation. For more details please refer to this document. (TODO: Link to the section on upgrading volume policies)
+* _(Changed)_ Volume monitoring metrics exposed by the Jiva Target for Reads, Writes, ReadBytes and WriteBytes will return a cumulative value. If you are using these metrics from Prometheus, you will need to use the `Increase` on values to get the IOPS or Bandwidth of a OpenEBS Volume.
 
 
 ### New Capabilities
