@@ -6,7 +6,7 @@ This page will focus on the immediate milestone at hand! And will record the pro
 ## Milestone 0.7 ( Status : Due : Aug 2018 )
 
 ### Backwards Incompatibilities
-* _(Changed)_ Volume Policies should be specified in StorageClass annotations, as opposed to specifying under StorageClass parameters or as environment variables for maya-apiserver. From this release on wards, Volume Policies should be specified using `openebs.io/config` annotation. For more details please refer to this [document](https://docs.openebs.io/docs/next/upgrade.html).
+* _(Changed)_ Volume Policies should be specified in StorageClass annotations, as opposed to specifying under StorageClass parameters or as environment variables for maya-apiserver. From this release on wards, Volume Policies should be specified using `openebs.io/config` annotation. For more details please refer to this [document](https://docs.openebs.io/docs/next/storagepolicies.html).
 * _(Changed)_ Volume monitoring metrics exposed by the Jiva Target for Reads, Writes, ReadBytes and WriteBytes will return a cumulative value. If you are using these metrics from Prometheus, you will need to use the `Increase` on values to get the IOPS or Bandwidth of a OpenEBS Volume.
 * _(Changed)_ OpenEBS control plane (specifically m-apiserver) when upgraded/installed to 0.7 will create a default Jiva Storage Pool named `default`. The path will be specified as `/var/openebs`. In case of upgrade from older releases and if there is an existing Storage Pool named, default - it will have to be renamed or re-applied with the desired path.
 
