@@ -6,7 +6,7 @@ This page will focus on the immediate milestone at hand! And will record the pro
 ## Milestone 0.7 ( Status : Due : Aug 2018 )
 
 ### Backwards Incompatibilities
-* _(Changed)_ Volume Policies should be specified in StorageClass annotations, as opposed to specifying under StorageClass parameters or as environment variables for maya-apiserver. From this release on wards, Volume Policies should be specified using `openebs.io/config` annotation. For more details please refer to this document. (TODO: Link to the section on upgrading volume policies). 
+* _(Changed)_ Volume Policies should be specified in StorageClass annotations, as opposed to specifying under StorageClass parameters or as environment variables for maya-apiserver. From this release on wards, Volume Policies should be specified using `openebs.io/config` annotation. For more details please refer to this [document](https://docs.openebs.io/docs/next/upgrade.html).
 * _(Changed)_ Volume monitoring metrics exposed by the Jiva Target for Reads, Writes, ReadBytes and WriteBytes will return a cumulative value. If you are using these metrics from Prometheus, you will need to use the `Increase` on values to get the IOPS or Bandwidth of a OpenEBS Volume.
 * _(Changed)_ OpenEBS control plane (specifically m-apiserver) when upgraded/installed to 0.7 will create a default Jiva Storage Pool named `default`. The path will be specified as `/var/openebs`. In case of upgrade from older releases and if there is an existing Storage Pool named, default - it will have to be renamed or re-applied with the desired path.
 
@@ -71,7 +71,13 @@ cStor Pools can also be created by specific a particular set of Disks in the SPC
 - The current version of the OpenEBS volumes are not optimized for performance sensitive applications
 
 ### Notes to Upgrade
-TODO
+The upgrade is supported from 0.6.0 and follow a similar approach like earlier releases.
+- Upgrade OpenEBS Control Plane components and run the following additional steps:
+ * patch the StorageClasses with the changed volume policy annotations. 
+ * verify that `default` Jiva StoragePool is as per your cluster requirements
+- Upgrade one PV at a time to 0.7.0
+
+The scripts and detailed instructions for upgrade are available [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades).
 
 ### Notes to Uninstall 
 - The recommended steps to uninstall are:
