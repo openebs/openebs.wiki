@@ -73,6 +73,26 @@ cStor Pools can also be created by specific a particular set of Disks in the SPC
 ### Notes to Upgrade
 TODO
 
+### Notes to Uninstall 
+- The recommended steps to uninstall are:
+  * delete all the OpenEBS PVCs that were created
+  * delete all the SPCs (in case of cStor) 
+  * ensure that no volume or pool pods are pending in terminating state `kubectl get pods -n <openebs namespace>`
+  * delete the openebs either via helm purge or `kubectl delete`
+- Uninstalling the OpenEBS doesn't automatically delete the CRDs that were created. If you would like to complete remove the CRDs and the associated objects, run the following commands:
+  ```
+  kubectl delete crd castemplates.openebs.io
+  kubectl delete crd cstorpools.openebs.io
+  kubectl delete crd cstorvolumereplicas.openebs.io
+  kubectl delete crd cstorvolumes.openebs.io
+  kubectl delete crd runtasks.openebs.io
+  kubectl delete crd storagepoolclaims.openebs.io
+  kubectl delete crd storagepools.openebs.io
+  kubectl delete crd volumesnapshotdatas.volumesnapshot.external-storage.k8s.io
+  kubectl delete crd volumesnapshots.volumesnapshot.external-storage.k8s.io
+  ```
+  
+
 ### Notes for Contributors
 - maya-apiserver has enhanced its REST API for volume provisioning. A new Spec called CASVolume is used. Provisioner and mayactl have been updated to use this new API.
 - jiva - now has several log messages revisited and modified to provide additional information that can help during support.
