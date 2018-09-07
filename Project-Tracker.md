@@ -8,18 +8,18 @@ This page will focus on the immediate milestone at hand! And will record the pro
 ### Backwards Incompatibilities
 * _(Changed)_ Volume Policies should be specified in StorageClass annotations, as opposed to specifying under StorageClass parameters or as environment variables for maya-apiserver. From this release on wards, Volume Policies should be specified using `openebs.io/config` annotation. For more details please refer to this [document](https://docs.openebs.io/docs/next/storagepolicies.html).
 * _(Changed)_ Volume monitoring metrics exposed by the Jiva Target for Reads, Writes, ReadBytes and WriteBytes will return a cumulative value. If you are using these metrics from Prometheus, you will need to use the `Increase` on values to get the IOPS or Bandwidth of a OpenEBS Volume.
-* _(Changed)_ OpenEBS control plane (specifically m-apiserver) when upgraded/installed to 0.7 will create a default Jiva Storage Pool named `default`. The path will be specified as `/var/openebs`. In case of upgrade from older releases and if there is an existing Storage Pool named, default - it will have to be renamed or re-applied with the desired path.
+* _(Changed)_ OpenEBS control plane (specifically m-apiserver) when upgraded/installed to 0.7 will create a default Jiva Storage Pool named `default`. The path of this default pool will be specified as `/var/openebs`. In case of upgrade from older releases and if there is an existing Storage Pool named `default` - its path will get overwritten as `/var/openebs`. We recommend you to rename your customized StoragePool (which might involve updating your StorageClass) with any other name than `default`.
 
 
 ### New Capabilities
-* **_OpenEBS Control Plane (maya-apiserver) now supports a pluggable provisioning engine_**, that can be used to easily translate the Volume Policies specified in the StorageClass into corresponding OpenEBS Volume - Kubernetes objects like Deployments, Services, Custom Resources etc. This feature involved two aspects:
-  - A set of custom resources - that can be used to define a template using which the Kubernetes objects should be deployed. (Called - CAS Templates and RunTasks )
-  - A engine component that converts the above templates into actual objects by using the provided configuration via StorageClass. (Called - CAS Engine)
+* **_OpenEBS Control Plane (maya-apiserver) now supports a pluggable provisioning engine_**, that can be used to easily translate the Volume Policies specified in the StorageClass into corresponding OpenEBS Volume - Kubernetes objects like Deployments, Services, Custom Resources etc. This feature involves two aspects:
+  - A set of custom resources - that can be used to define a template using which the Kubernetes objects will be deployed. (Called - CAS Templates and RunTasks )
+  - An engine component that converts the above templates into actual objects by using the provided configuration via StorageClass. (Called - CAS Engine)
   
 
-  This feature moved from *alpha* to **beta** in this release. 
+  This feature is moved from *alpha* to **beta** in this release. 
   
-  This feature introduced a non-backward compatible change in the way Volume Policies are defined in StorageClass. The upgrade procedure can help with migrating the volume policies to the new format.
+  _Note: This feature introduced a non-backward compatible change in the way volume policies were defined in 0.6 in a StorageClass. The upgrade procedure can help with migrating the volume policies to the new format._
 
 * **_OpenEBS is integrated with Node Disk Manager (NDM)_** Release 0.1 (alpha). NDM is installed as DaemonSet. NDM will discover the block devices attached to your Kubernetes Nodes and add them as Kubernetes Custom Resources called Disks. NDM can be configured as follows:
   - Creation of sparse disks and size. (Default enabled. Location: `/var/openebs/sparse`, size: `10GB`). Sparse disk feature is provided for you to try out the functionality exposed via NDM and also make use of the disks for trying out cStor Volumes.
@@ -31,18 +31,18 @@ This page will focus on the immediate milestone at hand! And will record the pro
 * **_OpenEBS added support for a new type of CAS storage engine called cStor_** To use this storage, the StorageClass should add a new annotation specifying type as “openebs.io/cas-type: cstor”. cStor Storage is built using the same construct like - a target container that exposes iSCSI block volumes and a set of containers to which data will be replicated. The containers that store the data are called cStor Pool containers since, these can accommodate data from more than one OpenEBS Volume. Some interesting features of cStor OpenEBS Volumes:
   - The number of containers per volume are reduced. 
   - cStor Pool container can save the data directly onto the underlying block disks. 
-  - cStor Pool containers are much more efficient in managing the storage in terms of providing capabilities like thin-provisioning, checksums, compression as the core engine has been forked out of OpenZFS technology. 
+  - cStor Pool containers are much more efficient in managing the storage in terms of providing capabilities like thin-provisioning, checksums, compression, etc. as the core engine has been forked out of OpenZFS technology. 
   - cStor Pool are represented by a Custom Resource called cStor Storage Pool (csp). cStor Pool is provided with the list of block devices, on which the cStor Pool should be created. 
-  - A new operator called StoragePoolClaim (SPC) watcher has been introduced, that allows the users to define a SPC with the desired type of disks to be used and number of pools to be created. The spc-watcher will query the Kubernetes to check for Disk that match the requested type and creates the cStor Storage Pools, by spreading them out on the different nodes. 
-cStor Pools can also be created by specific a particular set of Disks in the SPCs.
-  - User can pick the set of cStor Storage Pools where the Volume data has to be replicated by specifying the volume policy:
+  - A new operator called StoragePoolClaim (SPC) watcher has been introduced, that allows the users to define an SPC with the desired type of disks to be used and number of pools to be created. The spc-watcher will query the Kubernetes to check for Disk that matches the requested type and creates the cStor Storage Pools, by spreading them out on the different nodes. 
+  - cStor Pools can also be created by specifying a particular set of Disks in the SPCs.
+  - User can specify set of cStor Storage Pools where the Volume data should be located by specifying the SPC as a volume policy:
      ```
         cas.openebs.io/config: |
           - name: StoragePoolClaim
             value: "cstor-sparse-pool"
      ```
 
-  The feature status for OpenEBS cStor Volume is **_alpha_**. Please use this for exploring the way cStor volumes work and please provide us the feedback. Some known limitations are:
+  The feature status for OpenEBS cStor Volume is **_alpha_**. Please use this for exploring the way cStor volumes work and provide us the feedback. Some known limitations are:
   - Volumes are not equally distributed among the pools yet. Say, there are 4 pools matching a given SPC, the volumes marked for that SPC will be provisioned only on the first 3 pools. 
   - cStor Pools support over provisioning. So it is possible that more volumes are provisioned than can be supported when usage reaches maximum capacity. Alerts for over provisioning are not implemented yet. 
   - Once pools are provisioned, changing the configuration of the Volume or cStor Pools are not implemented yet. 
