@@ -6,8 +6,9 @@ This page will focus on the immediate milestone at hand! And will record the pro
 ## Milestone 0.7 ( Status : Due : Aug 2018 )
 
 ### Backwards Incompatibilities
-* _(Changed)_ Volume Policies should be specified in StorageClass annotations, as opposed to specifying under StorageClass parameters. From this release on wards, Volume Policies should be specified using `openebs.io/config` annotation. For more details please refer to this document. (TODO: Link to the section on upgrading volume policies)
+* _(Changed)_ Volume Policies should be specified in StorageClass annotations, as opposed to specifying under StorageClass parameters or as environment variables for maya-apiserver. From this release on wards, Volume Policies should be specified using `openebs.io/config` annotation. For more details please refer to this document. (TODO: Link to the section on upgrading volume policies). 
 * _(Changed)_ Volume monitoring metrics exposed by the Jiva Target for Reads, Writes, ReadBytes and WriteBytes will return a cumulative value. If you are using these metrics from Prometheus, you will need to use the `Increase` on values to get the IOPS or Bandwidth of a OpenEBS Volume.
+* _(Changed)_ OpenEBS control plane (specifically m-apiserver) when upgraded/installed to 0.7 will create a default Jiva Storage Pool named `default`. The path will be specified as `/var/openebs`. In case of upgrade from older releases and if there is an existing Storage Pool named, default - it will have to be renamed or re-applied with the desired path.
 
 
 ### New Capabilities
@@ -48,6 +49,8 @@ cStor Pools can also be created by specific a particular set of Disks in the SPC
   - Though Snapshot and Clones are already supported by the underlying cStor engine, the workflow for using them via the kubectl snapshot commands is not implemented yet.
 
 ### Enhancements
+- OpenEBS Maya API Server includes an installer framework that can be used to load Kubernetes objects on startup. Some of the objects like CRDs that were installed via the operator/helm charts are now loaded by Maya API Server
+- OpenEBS Maya API Server when installed will automatically create a Jiva and cStor Default Storage Pools and Storage Classes
 - OpenEBS Provisioner will now create a Unique PV name that will include PVC name and its namespace, instead of a UUID.
 - Jiva supports a new API that can be used to purge its data files. In the coming releases, this will be integrated into the delete PVC workflow.
  
@@ -59,7 +62,13 @@ cStor Pools can also be created by specific a particular set of Disks in the SPC
 - Fixed an issue that could cause a delay in Jiva replica from syncing from its peers.
 
 ### Limitations / Known Issues
+- cStor Target or Pool pods can at times be stuck in a Terminating state. They will need to be manually cleaned up using kubectl delete with 0 sec grace period. 
 - Jiva target to Replica message protocol has been enhanced to handle the write errors. This change in the data exchanges causes the older replicas to be incompatible with the newer target and vice versa. Since the upgrade has to require target and 2 replicas to be online, there could be chances of volumes getting into read-only during upgrade. A manual intervention will be required to recover the volume. 
+- For OpenEBS volumes configured with more than 1 replica, at least more than half of replica's should be online for the Volume to allow Read and Write. In the upcoming releases, with cStor data engine, Volumes can be allow Read/Write when there is at least one replica in ready state.
+- This release contains a preview support for cloning a OpenEBS Volume from a snapshot. This feature only supports single replica for a cloned volume, which is intended to be used for temporarily spinning up a new application pod for recovering lost data from previous snapshot.
+- In the course of testing for different platforms, with a three node/replica openebs volume and shutting down of one of the three nodes, there was a intermittent case where one of the 2 remaining replica also had restarted.
+- The openebs target (controller) pod depends on the Kubernetes node tolerations to reschedule the pod in the event of a node failure condition. For this feature to work, TaintNodesByCondition alpha feature should be enabled in the Kubernetes.   In scenario where openebs target(controller) is not rescheduled or is back to running with 120 seconds, the volume will get into read-only state and a manual intervention is required to make the volume as read-write.
+- The current version of the OpenEBS volumes are not optimized for performance sensitive applications
 
 ### Notes to Upgrade
 TODO
