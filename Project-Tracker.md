@@ -57,13 +57,12 @@ This page will focus on the immediate milestone at hand! And will record the pro
 ### Bugs Fixed
 - Fixed an issue where stale PVs can get created if provisioner restarts before completing a volume creation request. Before initiating a create request, provisioner will try to re-use a volume if it was already created.
 - Fixed an issue where PV and corresponding Jiva controller and replica pods were not getting deleted, if the provisioner had moved to a different node.
-- Fixed an memory leak issue in Jiva caused due to monitoring clients requesting for metrics on non-metrics ports.
-- Fixed an issue where a restarted Jiva target will never connect with its Replicas if the first Replica that tried to re-register gets restarted, and comes up with different IP
-- Fixed an issue that could cause a delay in Jiva replica from syncing from its peers.
+- Fixed a memory leak issue in Jiva caused due to monitoring clients requesting for metrics on non-metrics ports.
+- Fixed an issue where a restarted Jiva target will never connect with its Replicas if the first Replica that tried to re-register restarts, and comes up with a different IP
 
 ### Limitations / Known Issues
 - cStor Target or Pool pods can at times be stuck in a Terminating state. They will need to be manually cleaned up using kubectl delete with 0 sec grace period. 
-- Jiva target to Replica message protocol has been enhanced to handle the write errors. This change in the data exchanges causes the older replicas to be incompatible with the newer target and vice versa. Since the upgrade has to require target and 2 replicas to be online, there could be chances of volumes getting into read-only during upgrade. A manual intervention will be required to recover the volume. 
+- Jiva target to Replica message protocol has been enhanced to handle the write errors. This change in the data exchanges causes the older replicas to be incompatible with the newer target and vice versa. The upgrade involves shutting down all the replicas before launching them with new version. Since the volume requires target and at least 2 replicas to be online, chances of volumes getting into read-only state during upgrade are higher. A manual intervention will be required to recover the volume. 
 - For OpenEBS volumes configured with more than 1 replica, at least more than half of replica's should be online for the Volume to allow Read and Write. In the upcoming releases, with cStor data engine, Volumes can be allow Read/Write when there is at least one replica in ready state.
 - This release contains a preview support for cloning a OpenEBS Volume from a snapshot. This feature only supports single replica for a cloned volume, which is intended to be used for temporarily spinning up a new application pod for recovering lost data from previous snapshot.
 - In the course of testing for different platforms, with a three node/replica openebs volume and shutting down of one of the three nodes, there was a intermittent case where one of the 2 remaining replica also had restarted.
@@ -73,8 +72,8 @@ This page will focus on the immediate milestone at hand! And will record the pro
 ### Notes to Upgrade
 The upgrade is supported from 0.6.0 and follow a similar approach like earlier releases.
 - Upgrade OpenEBS Control Plane components and run the following additional steps:
- * patch the StorageClasses with the changed volume policy annotations. 
- * verify that `default` Jiva StoragePool is as per your cluster requirements
+  * patch the StorageClasses with the changed volume policy annotations. 
+  * verify that `default` Jiva StoragePool is as per your cluster requirements
 - Upgrade one PV at a time to 0.7.0
 
 The scripts and detailed instructions for upgrade are available [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades).
@@ -103,8 +102,8 @@ The scripts and detailed instructions for upgrade are available [here](https://g
 - maya-apiserver has enhanced its REST API for volume provisioning. A new Spec called CASVolume is used. Provisioner and mayactl have been updated to use this new API.
 - jiva - now has several log messages revisited and modified to provide additional information that can help during support.
 - jiva - added locks around all the data structures used during the REST API processing. For instance - metrics API and the IO were accessing the same data structures.
-- jiva - design and implementation are underway to reduce the capacity overhead incurred by the Jiva volumes when there are replica restarts.
-- maya-apiserver still has the code for older way of provisioning that needs to be cleared up. The pluggable storage engine code has been added with new set of requests. Follow the code for CAS Volume types.
+- jiva - design and implementation are underway to reduce the capacity overhead incurred by the Jiva volumes when replica restarts.
+- maya-apiserver still has the code for older way of provisioning that needs to be cleared. The pluggable storage engine code has been added with a new set of requests. Follow the code for CAS Volume types.
 
 
 ## Milestone 0.6 ( Status : Completed: 20 July 2018 )
