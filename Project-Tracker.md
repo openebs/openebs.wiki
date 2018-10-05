@@ -2,8 +2,15 @@ Our Milestones are determined by the feedback received from community via [Slack
 
 This page will focus on the immediate milestone at hand! And will record the progress of the previous milestones. 
 
+## Milestone 0.8 ( Status : Due: Nov 2018 )
+* cStor Snapshot and Clones
+* cStor Operator Enhancements to be resilient against node failures
+* mayactl enhancements for getting additional volume details
+* jiva enhancements for better space management
+
+
 ---
-## Milestone 0.7 ( Status : Due : Aug 2018 )
+## Milestone 0.7 ( Status : Completed : Sept 9 2018 )
 
 ### Backwards Incompatibilities
 * _(Changed)_ Volume Policies should be specified in StorageClass annotations, as opposed to specifying under StorageClass parameters or as environment variables for maya-apiserver. From this release on wards, Volume Policies should be specified using `openebs.io/config` annotation. For more details please refer to this [document](https://docs.openebs.io/docs/next/storagepolicies.html).
