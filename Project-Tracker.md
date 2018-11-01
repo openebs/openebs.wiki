@@ -8,6 +8,20 @@ This page will focus on the immediate milestone at hand! And will record the pro
 * mayactl enhancements for getting additional volume details
 * jiva enhancements for better space management
 
+---
+## Milestone 0.7.1 ( Status : Completed : Nov 1 2018 )
+
+### New Capabilities
+* Support for using OpenEBS PVs as Block Devices for Application Pods
+
+### Bugs Fixed
+* Fixed an issue with PVs not getting created when capacity had "i" suffix
+* Fixed an issue with cStor Target Pod stuck in terminating state due to shared hostPath
+* Fixed an issue with FSType from StorageClass not being configured on PV
+* Fixed an issue with NDM discovering capacity of disks via CDB16
+* Fixed an issue with PV name generation exceeding 64 characters. PVC UUID will be used as PV Name. 
+* Fixed an issue with cStor Pool Pod terminating when there is an abrupt connection break
+* Fixed an issue with cStor Volume clean-up failure blocking new volumes from being created. 
 
 ---
 ## Milestone 0.7 ( Status : Completed : Sept 9 2018 )
