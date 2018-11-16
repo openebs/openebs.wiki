@@ -12,13 +12,13 @@ This page will focus on the immediate milestone at hand! And will record the pro
 ## Milestone 0.7.2 ( Status : In-progress )
 
 ### New Capabilities
-* Support for sending volume block size metrics to Prometheus
+* Support for sending cStor volume metrics to Prometheus like uptime, read/write block count and read/write time(ns)
 * Support for clearing space used by the Jiva Replica after the Jiva Volume is deleted. A policy option also has been added that will allow to disable this space reclaimation.
 * Support for specifying if the Jiva Target Pod needs to be scheduled on the same node as Application Pod. 
 
 ### Bugs Fixed
 * Fixed an issue where internal snapshots created for rebuilding were getting deleted in case of errors in opening or holding the snapshots.
-- Fixed an issue where Jiva write block count metric was not being sent.
+
 
 ---
 
