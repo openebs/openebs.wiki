@@ -12,12 +12,22 @@ This page will focus on the immediate milestone at hand! And will record the pro
 ## Milestone 0.7.2 ( Status : In-progress )
 
 ### New Capabilities
-* Support for sending cStor volume metrics to Prometheus like uptime, read/write block count and read/write time(ns)
-* Support for clearing space used by the Jiva Replica after the Jiva Volume is deleted. A policy option also has been added that will allow to disable this space reclaimation.
-* Support for specifying if the Jiva Target Pod needs to be scheduled on the same node as Application Pod. 
+* Support for clearing space used by the Jiva Replica after the Jiva Volume is deleted. The space reclaim is done by scheduling a Kubernetes Job. Note: If your cluster setup requires lots of OpenEBS volumes to be created and deleted, you will need to setup a cron job to clear the completed jobs. This is required, till Kubernetes feature [TTL Mechanism for Finished Jobs](https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/#ttl-mechanism-for-finished-jobs) is supported. 
+* Support for a storage policy that can disable the Jiva Volume Space reclaim. Please add the following to your StorageClasses, if you would like to disable Jiva Volume Space reclaim (or in other words - retain the volume data post PVC deletion). 
+  ```
+    cas.openebs.io/config: |
+      - name: RetainReplicaData
+        enabled: true  
+  ```
+* Support for a storage policy to allow scheduling the Jiva Target Pods on the same node as the Application Pod. This feature makes use of the Kubernetes Pod Affinity feature that is dependent on the Pod labels. You will need to add the following label to both Application and PVC. 
+  ```
+  labels:
+    openebs.io/target-affinity: <applicaton-unique-label>
+  ```
 
 ### Bugs Fixed
 * Fixed an issue where internal snapshots created for rebuilding were getting deleted in case of errors in opening or holding the snapshots.
+* Fixed an issue in sending cStor volume metrics to Prometheus like uptime, read/write block count and read/write time(ns)
 
 
 ---
