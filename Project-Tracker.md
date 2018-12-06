@@ -25,7 +25,7 @@ This page will focus on the immediate milestone at hand! And will record the pro
 
 * Support for creating a clone PVs from a previously taken snapshot. Clones can be used for both recovering data from a previously taken snapshot or for optimizing the application startup time. Application startup time can be reduced in usecases where an application pod requires some kind of seed data to be available. With clones support, user can setup a seed volume and fill it with the data. Create a snapshot with the seed data. When the application are launched, the PVCs can be setup to create Cloned PVs from the seed data snapshot. cStor Clones are also optimized for minimizing the capacity overhed. cStor Clones are reference based and need capacity only for new or modified data.
 
-  Clones can be created using the PVC YAML as shown below:
+  Clones can be created using the `PVC` YAML as shown below:
   ```
   apiVersion: v1
   kind: PersistentVolumeClaim
@@ -97,7 +97,89 @@ This page will focus on the immediate milestone at hand! And will record the pro
     ```
     The sample service account can be found [here](https://github.com/openebs/openebs/blob/master/k8s/ci/maya/volume/cstor/service-account.yaml)
 
-* Support for sending anonymous analytics to Google Analytics server. This feature can be disabled by setting the maya-apiserver environment flag - OPENEBS_IO_ENABLE_ANALYTICS to false. Very minimal information like the K8s version and the type of volumes being deployed is collected. No sensitive information like the names or IP addresses are collected. The details collected can be viewed [here](https://github.com/openebs/maya/tree/master/pkg/usage).
+* Support for sending anonymous analytics to Google Analytics server. This feature can be disabled by setting the maya-apiserver environment flag - `OPENEBS_IO_ENABLE_ANALYTICS` to false. Very minimal information like the K8s version and the type of volumes being deployed is collected. No sensitive information like the names or IP addresses are collected. The details collected can be viewed [here](https://github.com/openebs/maya/tree/master/pkg/usage).
+
+### Enhancements
+* Enhance the metrics reported from cStor and jiva Volumes to include target and replica status.
+* Enhance the volume metrics exporter to provide metrics in json format. 
+* Enhance the maya-apiserver API to include a stats api that will pass through the request to the respective volume exporter metrics API. 
+* Enhance cStor storage engine to be resilient against replica failures and cover several corner cases associated with rebuild replica. 
+* Enhance jiva storage engine to clear up the space occupied by temporary snapshots taken by the replicas during replica rebuild. 
+* Enhance jiva storage engine to support sync and unmap IOs. 
+* Enhance CAS Templates to allow invoking REST API calls to non Kubernetes services.
+* Enhance CAS Templates to support an option to disable a Run Task. 
+* Enhance CAS Templates to include .CAST object which will be available for Run Tasks. .CAST contains information like openebs and kubernetes versions. 
+* Enhance the maya-apiserver installer code to remove the dependency on the config map and to determine and load the CAS Templates based on maya-apiserver version. When maya-apiserver is upgraded from 0.7 to 0.8 - a new set of default CAS Templates will be available for 0.8. 
+* Enhance mayactl (CLI) to include bash or zsh completion support. User needs to run : source <(mayactl completion bash). 
+* Enhance the volume provisioning to add Prometheus annotations for scrape and port to the volume target pods.
+* Enhance the build scripts to push commit tagged images and also add support for GitLab based CI. 
+* Enhance the CI scripts in each of the repos to cover new features.
+* 250+ PRs merged from the community fixing the documentation, code style/lint and add missing unit tests across various repositories.
+
+### Major Bugs Fixed
+* Fixed an issue where cStor pool can become inaccessible if two pool pods attempt to access the same disks. This can happen during pool pod termination/eviction, followed by immediately scheduling a new pod on the same node.
+* Fixed an issue where cStor pool can restart if one of the cstor volume target pod is restarted.  
+* Fixed an issue with auto-creation of cStor Pools using SPC and type as mirrored. The type was being ignored during the pool creation.
+* Fixed an issue with recreating the cStor Pool by automatically selecting Disks. A check has been added to only pick the Active Disks on the node.
+* Fixed an issue with Provisioning of cStor Volume by creating the Replica even if the Pool is Offline during the provisioning. After the Pool comes back online, the Replica will be created on the Pool. 
+
+### Backwards Incompatibilities
+- None from 0.7.0
+- For previous releases, please refer to the respective release notes and upgrade steps. Upgrade to 0.8.0 is supported only from 0.7.0.
+
+### Limitations / Known Issues
+- The current version of the OpenEBS volumes are not optimized for performance sensitive applications
+- cStor Target or Pool pods can at times be stuck in a Terminating state. They will need to be manually cleaned up using kubectl delete with 0 sec grace period. Example: 
+  `kubectl delete deploy <volume-target-deploy> -n openebs --force --grace-period=0`
+- cStor Pool pods can consume more Memory when there is continuous load. This can cross memory limit and cause pod evictions. It is recommend that you create the cStor pools by setting the Memory limits and requests.  
+- Jiva Volumes are not recommended if your use case requires snapshots and clone capabilities.
+- Jiva Replicas use sparse file to store the data. When the application causing too many fragments (extents) to be created on the sparse file, the replica restart can cause replica take longer time to get attached to the target. This issue was seen when there were 31K fragments created. 
+- Volume Snapshots are dependent on the functionality provided by the Kubernetes. The support is currently alpha. The only operations supported are:
+  - Create Snapshot, Delete Snapshot and Clone from a Snapshot
+  - Creation of the Snapshot - uses a reconciliation loop, which would mean that a Create Snapshot operation will be retried on failure, till the Snapshot has been successfully created. This may not be an desirable option in cases where Point in Time snapshots are expected.
+- If you using K8s version earlier than 1.12, in certain cases, it will be observed that when the node the target pod is offline, the target pod can take more than 120 seconds to get rescheduled. This is because, target pods are configured with Tolerations based on the Node Condition, and TaintNodesByCondition is available only from K8s 1.12. If running earlier version, you may have to enable the alpha gate for TaintNodesByCondition. If there is active load on the volume when the target pod goes offline, the volume will be marked as read-only. 
+
+### Notes to Upgrade
+The upgrade is supported from 0.7.0 and follow a similar approach like earlier releases.
+- Upgrade OpenEBS Control Plane components
+- Upgrade jiva PV at a time to 0.8.0, one at a time
+- Upgrade cStor Pools to 0.8.0 and its associated Volumes, one at a time. 
+
+The scripts and detailed instructions for upgrade are available [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades).
+
+### Notes to Uninstall 
+- The recommended steps to uninstall are:
+  * delete all the OpenEBS PVCs that were created
+  * delete all the SPCs (in case of cStor) 
+  * ensure that no volume or pool pods are pending in terminating state `kubectl get pods -n <openebs namespace>`
+  * delete the openebs either via helm purge or `kubectl delete`
+- Uninstalling the OpenEBS doesn't automatically delete the CRDs that were created. If you would like to complete remove the CRDs and the associated objects, run the following commands:
+  ```
+  kubectl delete crd castemplates.openebs.io
+  kubectl delete crd cstorpools.openebs.io
+  kubectl delete crd cstorvolumereplicas.openebs.io
+  kubectl delete crd cstorvolumes.openebs.io
+  kubectl delete crd runtasks.openebs.io
+  kubectl delete crd storagepoolclaims.openebs.io
+  kubectl delete crd storagepools.openebs.io
+  kubectl delete crd volumesnapshotdatas.volumesnapshot.external-storage.k8s.io
+  kubectl delete crd volumesnapshots.volumesnapshot.external-storage.k8s.io
+  ```
+- As part of deleting the Jiva Volumes - OpenEBS launches scrub jobs for clearing the data from the nodes. The completed jobs need to be cleared using the following command:
+  `kubectl delete jobs -l openebs.io/cas-type=jiva -n <namespace>`
+  
+### Notes for Contributors
+- openebs/maya:
+  - All the provisioning is now done via the CAS templates. The older unused code has been deleted. 
+  - mayactl - info command has been renamed as describe. 
+  - mayactl - describe and stats commands have been refactored to only interact with the maya-apiserver. The calls that were earlier made directly to the volume target are now routed through maya-apiserver.
+  - mayactl snapshot commands are removed in favor of using kubectl for creating the snapshots. 
+  - cstor-volume-mgmt includes a gRPC server that supports snapshot API. 
+- openebs/cstor repo has been deprecated and the build scripts that were hosted in openebs/cstor repo have been moved to respective repositories like - openebs/zfs and openebs/istgt.
+- openebs/openebs:
+  - E2e tests are being migrated to openebs/litmus and status of the CI can be viewed from https://openebs.ci
+  - In the coming releases, the e2e folder will be removed and openebs/openebs will only host the design documents and the sample YAMLs. 
+  - OpenEBS custom helm chart will be deprecated in favor of helm/stable/openebs chart.
 
 
 ---
