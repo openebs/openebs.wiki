@@ -8,8 +8,100 @@ This page will focus on the immediate milestone at hand! And will record the pro
 * mayactl enhancements for getting additional volume details
 * jiva enhancements for better space management
 
+### New Capabilities
+* Support for creating instant Snapshots on cStor volumes that can be used for both data protection or data warm-up usecases. The snapshots can be taken using `kubectl` by providing an `VolumeSnapshot` YAML as shown below:
+  ```
+  apiVersion: volumesnapshot.external-storage.k8s.io/v1
+  kind: VolumeSnapshot
+  metadata:  
+    name: <snapshot-name>
+    namespace: default
+  spec:
+    persistentVolumeClaimName: <cstor-pvc-name>
+  ```
+  cStor Volume Snapshot creation is controlled by the cStor Target Pod by flushing all the pending IOs to the Replicas and requesting each of the Replica to take snapshot. cStor Volume Snapshot can be taken as long as two Replicas are Healthy.
+
+  Since snapshots can be managed via `kubectl`, you can setup your own K8s cron job that can take period snapshots etc., 
+
+* Support for creating a clone PVs from a previously taken snapshot. Clones can be used for both recovering data from a previously taken snapshot or for optimizing the application startup time. Application startup time can be reduced in usecases where an application pod requires some kind of seed data to be available. With clones support, user can setup a seed volume and fill it with the data. Create a snapshot with the seed data. When the application are launched, the PVCs can be setup to create Cloned PVs from the seed data snapshot. cStor Clones are also optimized for minimizing the capacity overhed. cStor Clones are reference based and need capacity only for new or modified data.
+
+  Clones can be created using the PVC YAML as shown below:
+  ```
+  apiVersion: v1
+  kind: PersistentVolumeClaim
+  metadata:
+    name: <cstor-clone-pvc-name>
+    namespace: default
+    annotations:
+      snapshot.alpha.kubernetes.io/snapshot: <snapshot-name>
+  spec:
+    storageClassName: openebs-snapshot-promoter
+    accessModes: [ "ReadWriteOnce" ]
+    resources:
+      requests:
+        storage: 5Gi
+  ```
+  Note that, the requested storage specified (like `5Gi` in the above example) should match the requested storage on the `<cstor-pvc-name>`. `<cstor-pvc-name>` is the PVC on which the snapshot was taken. 
+
+* Support for providing the runtime status of the cStor Volumes and Pools via kubectl describe commands. For example:
+  - cStor Volume Status can be obtained by `kubectl describe cstorvolume <cstor-pv-name> -n <openebs-namespace>`. The status reported will contain information as shown below and more:
+    ```
+    Status:
+      Phase:  Healthy
+      Replica Statuses:
+        Replica Id:           15041373535437538769
+        Status:               Healthy
+        Up Time:              14036
+        Replica Id:           6608387984068912137
+        Status:               Healthy
+        Up Time:              14035
+        Replica Id:           17623616871400753550
+        Status:               Healthy
+        Up Time:              14034
+    ```
+  - Similarly, each cStor Pool status can also be fetched by a `kubectl describe csp <pool-name> -n <openebs-namespace>`. The details shown are:
+    ```
+    status:
+      capacity:
+        free: 9.62G
+        total: 9.94G
+        used: 322M
+      phase: Healthy
+    ```
+  - The above describe command for cStor Volume - can also show details like the number of IOs currently inflight to Replica and details of how the Volume status has changed via Kubernetes events. 
+  - The interval between updating the status can be configured via Storage Policy - `ResyncInterval`. The default sync interval is `30s`.
+ - The status of the Volume or Pool can be in - `Init`, `Healthy`, `Degraded`, `Offline`, `Error`.  
+
+* Support for new Storage Policies for cStor Volumes such as:
+  - Target Affinity: (Applicable to both both jiva and cStor Volumes) The stateful workloads access the OpenEBS Storage by connecting to the Volume Target Pod. This policy can be used to co-locate volume target pod on the same node as workload to avoid conditions like: 
+    * network disconnects between the workload node and target node
+    * shutting down of the node on which volume target pod is scheduled for maintenance.
+    In the above cases, if the restoration of network, pod or node takes more than 120 seconds, the workload loses connectivity to the storage.
+    This feature makes use of the Kubernetes Pod Affinity feature that is dependent on the Pod labels. User will need to add the following label to both Application and PVC.
+    ```
+    labels:
+      openebs.io/target-affinity: <application-unique-label>
+    ```
+    Example of using this policy can be found [here](https://github.com/openebs/openebs/blob/master/k8s/demo/fio/demo-fio-jiva-taa.yaml).
+
+    *Note that this Policy only applies to Deployments or StatefulSets with single workload instance.*
+
+  - Target Namespace: (Applicable to only cStor volumes). By default the cStor target pods are scheduled in a dedicated openebs namespace. The target pod also is provided with openebs service account so that it can access the Kubernetes Custom Resource called `CStorVolume` and `Events`. 
+    This policy, allows the Cluster administrator to specify if the Volume Target pods should be deployed in the namespace of the workloads itself. This can help with setting the limits on the resources on the target pods, based on the namespace in which they are deployed. 
+    To use this policy, the Cluster administrator could either use the existing openebs service account or create a new service account with limited access and provide it in the StorageClass as follows:
+    ```
+      annotations:
+        cas.openebs.io/config: |
+          - name: PVCServiceAccountName
+            value: "user-service-account"
+    ```
+    The sample service account can be found [here](https://github.com/openebs/openebs/blob/master/k8s/ci/maya/volume/cstor/service-account.yaml)
+
+* Support for sending anonymous analytics to Google Analytics server. This feature can be disabled by setting the maya-apiserver environment flag - OPENEBS_IO_ENABLE_ANALYTICS to false. Very minimal information like the K8s version and the type of volumes being deployed is collected. No sensitive information like the names or IP addresses are collected. The details collected can be viewed [here](https://github.com/openebs/maya/tree/master/pkg/usage).
+
+
 ---
-## Milestone 0.7.2 ( Status : In-progress )
+## Milestone 0.7.2 ( Status : Completed: Nov 19 2018 )
 
 ### New Capabilities
 * Support for clearing space used by the Jiva Replica after the Jiva Volume is deleted. The space reclaim is done by scheduling a Kubernetes Job. Note: If your cluster setup requires lots of OpenEBS volumes to be created and deleted, you will need to setup a cron job to clear the completed jobs. This is required, till Kubernetes feature [TTL Mechanism for Finished Jobs](https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/#ttl-mechanism-for-finished-jobs) is supported. 
@@ -22,7 +114,7 @@ This page will focus on the immediate milestone at hand! And will record the pro
 * Support for a storage policy to allow scheduling the Jiva Target Pods on the same node as the Application Pod. This feature makes use of the Kubernetes Pod Affinity feature that is dependent on the Pod labels. You will need to add the following label to both Application and PVC. 
   ```
   labels:
-    openebs.io/target-affinity: <applicaton-unique-label>
+    openebs.io/target-affinity: <application-unique-label>
   ```
 
 ### Bugs Fixed
