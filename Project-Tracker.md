@@ -2,11 +2,11 @@ Our Milestones are determined by the feedback received from community via [Slack
 
 This page will focus on the immediate milestone at hand! And will record the progress of the previous milestones. 
 
+## Milestone 0.9 ( Status : Due: Feb 2018 )
+* Enhancements to cStor Operator to handle Pool Expansion and Volume scheduling
+* OpenEBS Operator that abstracts the install and upgrade tasks
+
 ## Milestone 0.8 ( Status : Due: Nov 2018 )
-* cStor Snapshot and Clones
-* cStor Operator Enhancements to be resilient against node failures
-* mayactl enhancements for getting additional volume details
-* jiva enhancements for better space management
 
 ### New Capabilities
 * Support for creating instant Snapshots on cStor volumes that can be used for both data protection or data warm-up usecases. The snapshots can be taken using `kubectl` by providing an `VolumeSnapshot` YAML as shown below:
