@@ -5,8 +5,9 @@ This page will focus on the immediate milestone at hand! And will record the pro
 ## Milestone 0.9 ( Status : Due: Feb 2018 )
 * Enhancements to cStor Operator to handle Pool Expansion and Volume scheduling
 * OpenEBS Operator that abstracts the install and upgrade tasks
+* Scheduling enhancements to pin targets to applications for Stateful Workloads
 
-## Milestone 0.8 ( Status : Due: Nov 2018 )
+## Milestone 0.8 ( Status : Completed: Dec 7 2018 )
 
 ### New Capabilities
 * Support for creating instant Snapshots on cStor volumes that can be used for both data protection or data warm-up usecases. The snapshots can be taken using `kubectl` by providing an `VolumeSnapshot` YAML as shown below:
@@ -144,6 +145,8 @@ The upgrade is supported from 0.7.0 and follow a similar approach like earlier r
 - Upgrade OpenEBS Control Plane components
 - Upgrade jiva PV at a time to 0.8.0, one at a time
 - Upgrade cStor Pools to 0.8.0 and its associated Volumes, one at a time. 
+
+Note that the upgrade uses the node labels to pin the Jiva replicas to the nodes where they are present. On node restart, these labels will disappear and can cause the replica to be not scheduled.
 
 The scripts and detailed instructions for upgrade are available [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades).
 
