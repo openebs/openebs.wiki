@@ -2,7 +2,7 @@ Our Milestones are determined by the feedback received from community via [Slack
 
 This page will focus on the immediate milestone at hand! And will record the progress of the previous milestones. 
 
-## Milestone 0.9 ( Status : Due: Feb 2018 )
+## Milestone 0.9 ( Status : Due: Feb 2019 )
 * Enhancements to cStor Operator to handle Pool Expansion and Volume scheduling
 * OpenEBS Operator that abstracts the install and upgrade tasks
 * Scheduling enhancements to pin targets to applications for Stateful Workloads
