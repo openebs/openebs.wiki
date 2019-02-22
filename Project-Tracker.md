@@ -338,8 +338,9 @@ The scripts and detailed instructions for upgrade are available [here](https://g
 ### Notes to Uninstall 
 - The recommended steps to uninstall are:
   * delete all the OpenEBS PVCs that were created
-  * delete all the SPCs (in case of cStor) 
   * ensure that no volume or pool pods are pending in terminating state `kubectl get pods -n <openebs namespace>`
+  * delete the StorageClass related to OpenEBS
+  * delete all the SPCs (in case of cStor) 
   * delete the openebs either via helm purge or `kubectl delete`
 - Uninstalling the OpenEBS doesn't automatically delete the CRDs that were created. If you would like to complete remove the CRDs and the associated objects, run the following commands:
   ```
