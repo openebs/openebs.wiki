@@ -62,6 +62,7 @@ This page will focus on the immediate milestone at hand! And will record the pro
           value: localrepo/openebs-tools:latest
     ```
 ### Enhancements
+* Enhanced the documentation for better readability and revamped the guides for cStor Pool and Volume provisioning.
 * Enhanced the quorum handling logic in cStor volumes to reach quorum in a quicker way by optimizing the retries and timeouts required to establish the quorum.(https://github.com/openebs/zfs#182)
 * Enhanced the cStor Pool Pods to include a Liveness check to fail fast if the underlying disks have been detached. (https://github.com/openebs/maya#894)
 * Enhanced the cStor Volume - Target Pods to get reschedule faster in the event of a node failure. (https://github.com/openebs/maya#894)
