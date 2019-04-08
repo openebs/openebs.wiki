@@ -2,12 +2,43 @@ Our Milestones are determined by the feedback received from community via [Slack
 
 This page will focus on the immediate milestone at hand! And will record the progress of the previous milestones. 
 
-## Milestone 0.9 ( Status : Due: Feb 2019 )
+## Milestone 0.9 ( Status : In Progress )
 * Enhancements to cStor Operator to handle Pool Expansion and Volume scheduling
 * OpenEBS Operator that abstracts the install and upgrade tasks
 * Scheduling enhancements to pin targets to applications for Stateful Workloads
 
-## Milestone 0.8.1 ( Status : In-progress )
+## Milestone 0.8.2 ( Status : In Progress )
+
+### Major Bugs Fixed
+* Fixed an issue where a newly added cStor Volume Replica may not be successfully registered with the cStor target, if the cStor target tries to connect to Replica before the Replica is completely initialized. (https://github.com/openebs/cstor/pull/214)
+* Fixed an issue with Jiva Volumes where target can mark the Replica as Timed out on IO, even when the Replica might actually be processing the Sync IO. Fixed by increasing the timeout check to be greater than the timeout set on the Sync IO. (https://github.com/openebs/jiva/pull/194)
+* Fixed an issue with Jiva Volumes that would not allow for Replicas to re-connect with the Target, if the initial Registration failed to successfully process the hand-shake request. (https://github.com/openebs/jiva/pull/195)
+* Fixed an issue with Jiva Volumes that would cause Target to restart when a send diagnostic command was received from the client. (https://github.com/openebs/jiva/pull/197)
+* Fixed an issue causing PVC to be stuck in pending state, when there were more than one PVCs associated with an Application Pod. (https://github.com/openebs/maya/pull/1045)
+* Fixed an issue causing cStor Volume Replica CRs to be stuck, when the OpenEBS namespace was being deleted. (https://github.com/openebs/maya/pull/955)
+
+### New Capabilities
+* Support for new Storage Policies: 
+  - Pool Tolerations ( Applicable to cStor Pools) (https://github.com/openebs/maya/pull/1007). 
+    Pool Tolerations policy can be used to allow scheduling of cStor Pool Pods on nodes with taints. The Tolerations can be specified in the cStor SPC as follows, where t1, t2 represent the taints and the conditions as expected by Kubernetes.
+    ```
+      name: cstor-sparse-pool
+      annotations:
+        cas.openebs.io/config: |
+          - name: Tolerations
+            value: |-
+              t1:
+                effect: NoSchedule
+                key: nodeA
+                operator: Equal
+              t2:
+                effect: NoSchedule
+                key: app
+                operator: Equal
+                value: storage
+    ```    
+
+## Milestone 0.8.1 ( Status : Completed: Feb 22 2019 )
 
 ### New Capabilities
 * Support for new Storage Policies: 
