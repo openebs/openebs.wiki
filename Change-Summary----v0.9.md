@@ -1,4 +1,4 @@
-## Milestone 0.9 ( Status : In Progress )
+## Status : In Progress
 
 ### New Capabilities and Enhancements
 
