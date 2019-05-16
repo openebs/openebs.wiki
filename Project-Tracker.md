@@ -7,7 +7,7 @@ This page will focus on the immediate milestone at hand! And will record the pro
 * OpenEBS Operator that abstracts the install and upgrade tasks
 * Scheduling enhancements to pin targets to applications for Stateful Workloads
 
-## Milestone 0.8.2 ( Status : In Progress )
+## Milestone 0.8.2 ( Status : Released April 15 2019 )
 
 ### Major Bugs Fixed
 * Fixed an issue where a newly added cStor Volume Replica may not be successfully registered with the cStor target, if the cStor target tries to connect to Replica before the Replica is completely initialized. (https://github.com/openebs/cstor/pull/214)
