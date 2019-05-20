@@ -4,7 +4,7 @@
 
 New Capabilities and Enhancements
 * Support for Dynamic Provisioning of Local PV (https://github.com/openebs/maya/pull/1172). OpenEBS is now bundled with a Local PV Dynamic Provisioner that can be used to create Local PVs using a hostpath. By default the hostpath is configured as `/var/openebs/local`, which can either be changed during install by passing in the `OPENEBS_IO_BASE_PATH` ENV parameter to the Local PV dynamic provisioner or via the StorageClass as follows:
-  ```
+  ```yaml
   ---
   apiVersion: storage.k8s.io/v1
   kind: StorageClass
@@ -30,7 +30,7 @@ New Capabilities and Enhancements
 * Enhanced the cStor Volumes to support Backup/Restore to S3 compatible storage using the incremental snapshots supported by cStor Volumes.  https://github.com/openebs/maya/pull/1136. This feature is implemented by integrating into Heptio Velero - Backup/Restore Plugins. Refer OpenEBS Velero Plugin docs for further instructions on using this feature. 
 
 * Enhanced the cStor Volume Replica to support an anti-affinity feature that works across PVs. (https://github.com/openebs/maya/pull/950). For example, when using cStor Volumes in a Statefulset, each Volume can be configured with a single Replica. Using this anti-affinity feature, user can achieve high availability by making sure the cStor Replica of each PV are scheduled on different cStor Pool/Node. This feature can be enabled by using the PVC labels. In a Statefulset, the feature can be enabled as follows:
-  ```
+  ```yaml
   < < snipped > >
   apiVersion: apps/v1
   kind: StatefulSet
@@ -54,7 +54,7 @@ New Capabilities and Enhancements
   ```
 
 * Enhanced the cStor Volume to support scheduling the cStor Volume Targets along side the application pods that interacts with the cStor Volume. https://github.com/openebs/maya/pull/966. Using this feature, user can decide to co-locate the cStor Volume - target pod with the application pod. Based on the application name provided to `openebs.io/sts-target-affinity`, the provisioner will attach a Pod Affinity setting to the cStor Target Pod. This feature requires that the user specify the application name in the statefulset pod labels. 
-  ```
+  ```yaml
   < < snipped > >
   apiVersion: apps/v1
   kind: StatefulSet
@@ -77,7 +77,7 @@ New Capabilities and Enhancements
   < < snipped > >
   ```
 * Enhances the Jiva Volume provisioning to provide an option called DeployInOpenEBSNamesace. (https://github.com/openebs/maya/pull/1183). DeployInOpenEBSNamesace policy can be used to instruct the OpenEBS Jiva Volume Pods to be deployed in the OpenEBS Namespace instead of deploying them in the PVC Namespace. Example:
-  ```
+  ```yaml
   ---
   apiVersion: storage.k8s.io/v1
   kind: StorageClass
@@ -97,7 +97,7 @@ New Capabilities and Enhancements
   ZvolWorkers specifies the number of threads to be allocated for each of the cStor Volume Replica. (Default is equal to the number of cores)
   QueueDepth specifies the number of parallel IOs that a client can perform on a cStor Volume (Default is 32). 
   The configuration options can be provided as Storage Policies in the StorageClass as shown below:
-  ```
+  ```yaml
   apiVersion: storage.k8s.io/v1
   kind: StorageClass
   metadata:
@@ -139,13 +139,11 @@ New Capabilities and Enhancements
 From 0.8.2: None.
 For previous releases, please refer to the respective release notes and upgrade steps.
 
-### Upgrade (In Progress)
+### Upgrade
 Upgrade to 0.9 is supported only from 0.8.2 and follows a similar approach like earlier releases.
 Upgrade OpenEBS Control Plane components
 Upgrade Jiva PVs to 0.9, one at a time
 Upgrade CStor Pools to 0.9 and its associated Volumes, one at a time.
-Note that the upgrade uses the node labels to pin the Jiva replicas to the nodes where they are present. On node restart, these labels will disappear and can cause the replica to be not scheduled.
-The scripts and detailed instructions for upgrade are available here.
 
 ### Uninstall
 The recommended steps to uninstall are:
@@ -155,7 +153,7 @@ The recommended steps to uninstall are:
 * ensure that no openebs custom resources are present kubectl get cvr -n <openebs namespace>
 * delete the openebs either via helm purge or kubectl delete
 * Uninstalling the OpenEBS doesn't automatically delete the CRDs that were created. If you would like to complete remove the CRDs and the associated objects, run the following commands:
-  ```
+  ```bash
   kubectl delete crd castemplates.openebs.io
   kubectl delete crd cstorpools.openebs.io
   kubectl delete crd cstorvolumereplicas.openebs.io
