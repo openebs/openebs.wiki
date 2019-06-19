@@ -2,7 +2,6 @@
 
 ### New Capabilities and Enhancements
 
-New Capabilities and Enhancements
 * Support for Dynamic Provisioning of Local PV (https://github.com/openebs/maya/pull/1172). OpenEBS is now bundled with a Local PV Dynamic Provisioner that can be used to create Local PVs using a hostpath. By default the hostpath is configured as `/var/openebs/local`, which can either be changed during install by passing in the `OPENEBS_IO_BASE_PATH` ENV parameter to the Local PV dynamic provisioner or via the StorageClass as follows:
   ```yaml
   ---
