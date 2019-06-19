@@ -1,7 +1,62 @@
 ## Status : In-progress
 
 ### New Capabilities and Enhancements
+* A new cluster level component called NDM Operator (built using Operator-SDK) is added to manage the life cycle of the block devices attached to the nodes. The Disk CR has been now renamed to Block Device - to make it more generic to represent all types of storage devices attached to the node. The NDM Operator - manages the access to the Block Devices. The consumers of the Block Devices like cstor-operator, local pv provisioner - can request for a Block Device using a Block Device Claim. The NDM Operator manages the life-cycle of the Block Devices from - binding to BD to a BDC, to cleaning up the data from the released BD. The contents of the Block Device are similar to what the Disk CR used to contain with few additional details. A sample Block Device CR looks like:
+  ```yaml
+  ---
+  apiVersion: openebs.io/v1alpha1
+  kind: BlockDevice
+  metadata:
+    creationTimestamp: 2019-06-18T14:13:17Z
+    generation: 1
+    labels:
+      kubernetes.io/hostname: gke-kmova-helm-default-pool-76aced15-hs76
+      ndm.io/blockdevice-type: blockdevice
+      ndm.io/managed: "true"
+    name: blockdevice-34c0d4b9914fae53486dfced120dde57
+    namespace: openebs
+    resourceVersion: "2519"
+    selfLink: /apis/openebs.io/v1alpha1/namespaces/openebs/blockdevices/blockdevice-34c0d4b9914fae53486dfced120dde57
+    uid: 380598c4-91d3-11e9-9b40-42010a80011b
+  spec:
+    capacity:
+      logicalSectorSize: 4096
+      physicalSectorSize: 4096
+      storage: 402653184000
+    details:
+      compliance: SPC-4
+      deviceType: SSD
+      firmwareRevision: ""
+      model: EphemeralDisk
+      serial: local-ssd-0
+      vendor: Google
+    devlinks:
+    - kind: by-id
+      links:
+      - /dev/disk/by-id/scsi-0Google_EphemeralDisk_local-ssd-0
+      - /dev/disk/by-id/google-local-ssd-0
+    - kind: by-path
+      links:
+      - /dev/disk/by-path/pci-0000:00:04.0-scsi-0:0:1:0
+    filesystem:
+      fsType: ext4
+      mountPoint: /mnt/disks/ssd0
+    partitioned: "No"
+    path: /dev/sdb
+  status:
+    claimState: Unclaimed
+    state: Active
+  ---
+  ```
+  This feature involved the following changes:
+  - Support for NDM Operator.
+  - Support for New CRs - Block Device (BD) and Block Device Claim (BDC)
+  - Create and update Block Devices on startup or when there is a device attach / detach udev event. 
+  - Include details like filestyem and mountpoint associated with a given Block Device. 
+  - Update the cstor-operator to use the Block Devices. 
+  - Changed the SPC (cStor Storage Pool Claim) schema to use block devices instead of disks
 
+  Note: *Breaking Change* The custom resource (Disk) used in earlier releases has been changed to Block Device. If you are using Disk CR in your automation tools or playbooks, please replace them with Block Devices. In the upcoming releases, Disk CR will be restricted to represent only a physical disk.
 * Enhanced cStor Data Engine to allow interoperability of cStor Replicas across different versions. (https://github.com/openebs/libcstor/pull/12).
 * Enhanced the cStor Data Engine containers to contain troubleshooting utilities. (https://github.com/openebs/istgt/pull/252, https://github.com/openebs/cstor/pull/247, https://github.com/openebs/cstor/pull/245)
 
