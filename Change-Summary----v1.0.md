@@ -8,11 +8,14 @@
 ### Major Bugs Fixed
 * Fixes an issue where cstor replica snapshots created for rebuild were not deleted, causing space reclaimation to fail. (https://github.com/openebs/libcstor/pull/13)
 * Fixes an issue where cstor volume used space was showing a very low value than actual used. (https://github.com/openebs/libcstor/pull/11)
+* Fixes an issue where jiva replicas failed to register with its target, if there was an error during initial registration. (https://github.com/openebs/jiva/pull/218)
+* Fixes an issue where jiva replicas failed to recovery from a failure that occurs during sync process. (https://github.com/openebs/jiva/pull/221)
 * Upgraded the base ubuntu images for the containers to fix the security vulnerabilities reported in Ubuntu Xenial. The security scan for all the docker containers can be viewed at: https://quay.io/organization/openebs/
 
 
 ### Backwards Incompatibilities
 From 0.9: None.
+
 For previous releases, please refer to the respective release notes and upgrade steps.
 
 ### Upgrade
