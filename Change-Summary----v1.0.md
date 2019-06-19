@@ -50,11 +50,16 @@
   ```
   This feature involved the following enhancements:
   - Support for NDM Operator.
-  - Support for New CRs - Block Device (BD) and Block Device Claim (BDC)
+  - Support for New CRs - Block Device (BD) and Block Device Claim (BDC).
   - Create and update Block Devices on startup or when there is a device attach / detach udev event. 
   - Include details like filestyem and mountpoint associated with a given Block Device. 
-  - Update the cstor-operator to use the Block Devices. 
-  - Changed the SPC (cStor Storage Pool Claim) schema to use block devices instead of disks
+  - NDM Operator will support selecting the Block Devices for a given BDC with the following options:
+    * a specific BD can be claimed by passing the BD name (or)
+	* a BD that matches the capacity and hostname constraints. 
+	* optionally, a BDC can also specify if the BD should have a filesystem / mountpoint already created. 
+  - Update the cstor-operator to use the Block Devices. cStor Operator will parse through the avaialble block devices and claim the specific BDs it needs to use.
+  - Changed the SPC (cStor Storage Pool Claim) schema to use block devices instead of disks.
+
 
   Note: *Breaking Change* The custom resource (Disk) used in earlier releases has been changed to Block Device. If you are using Disk CR in your automation tools or playbooks, please replace them with Block Devices. In the upcoming releases, Disk CR will be restricted to represent only a physical disk.
 * Enhanced cStor Data Engine to allow interoperability of cStor Replicas across different versions. (https://github.com/openebs/libcstor/pull/12).
