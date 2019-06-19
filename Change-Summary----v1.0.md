@@ -103,6 +103,7 @@
 * Fixes an issue where NDM would create a partitioned OS device as block device. (https://github.com/openebs/node-disk-manager/pull/199)
 * Fixes an issue where jiva replica data was not cleanup if the PVC and its namespace were deleted prior to scrub job completion. (https://github.com/openebs/maya/pull/1266)
 * Fixes an issue where Velero Backup/Restore was not working with hostpath Local PVs. (https://github.com/openebs/maya/pull/1266)
+* Fixes an issue with Velero Restore being stuck on the second volume, when there are multiple volumes to be restored. (https://github.com/openebs/velero-plugin/pull/18)
 * Upgraded the base ubuntu images for the containers to fix the security vulnerabilities reported in Ubuntu Xenial. The security scan for all the docker containers can be viewed at: https://quay.io/organization/openebs/
 
 
