@@ -1,4 +1,4 @@
-## Status : In Progress
+## Status : Completed May 24th 2019
 
 ### New Capabilities and Enhancements
 
