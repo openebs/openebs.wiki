@@ -60,8 +60,37 @@
   - Update the cstor-operator to use the Block Devices. cStor Operator will parse through the avaialble block devices and claim the specific BDs it needs to use.
   - Changed the SPC (cStor Storage Pool Claim) schema to use block devices instead of disks.
 
-
   Note: *Breaking Change* The custom resource (Disk) used in earlier releases has been changed to Block Device. If you are using Disk CR in your automation tools or playbooks, please replace them with Block Devices. In the upcoming releases, Disk CR will be restricted to represent only a physical disk.
+
+* Support for using Block Devices for OpenEBS Local PV. (https://github.com/openebs/maya/pull/1266, https://github.com/openebs/maya/pull/1292). OpenEBS Local PV provisioner uses the NDM to request for a Block Device and create a Local PV using the details provided in the Block Device. The following types of Block Devices can be used for creating Local PVs:
+  - The storage devices attached to the nodes are formatted and mounted. For example: GKE with Local SSD
+  - The storage devices are only attached to nodes, but not formatted. For example: GKE with GPD
+  - The storage devices are actual virtual devices attached to nodes. For Example: VM with VMDK disks. 
+  A default storage class to use the local devices is availabe with the OpenEBS. 
+  ```yaml
+  ---
+  apiVersion: storage.k8s.io/v1
+  kind: StorageClass
+  metadata:
+    name: openebs-device
+    annotations:
+      #Define a new CAS Type called `local`
+      #which indicates that Data is stored 
+      #directly onto hostpath. The hostpath can be:
+      #- device (as block or mounted path)
+      #- hostpath (sub directory on OS or mounted path)
+      openebs.io/cas-type: local
+      cas.openebs.io/config: |
+        - name: StorageType
+          value: "device"
+  provisioner: openebs.io/local
+  volumeBindingMode: WaitForFirstConsumer
+  reclaimPolicy: Delete
+  ---
+  ```
+
+  When user creates a Local PV with StorageType as device, the Local PV provisioner will issue a BDC request. Once the NDM Operator attaches a matching BD to the BDC, the Local PV provisioner will fetch the path details from the attached BD and creates a Local PV. 
+
 * Enhanced cStor Data Engine to allow interoperability of cStor Replicas across different versions. (https://github.com/openebs/libcstor/pull/12).
 * Enhanced the cStor Data Engine containers to contain troubleshooting utilities. (https://github.com/openebs/istgt/pull/252, https://github.com/openebs/cstor/pull/247, https://github.com/openebs/cstor/pull/245)
 * Enhanced the metrics exported by cStor Pools to include details of the provisioning errors. (https://github.com/openebs/maya/pull/1252, https://github.com/openebs/maya/pull/1261)
