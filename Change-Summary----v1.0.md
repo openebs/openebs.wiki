@@ -48,7 +48,7 @@
     state: Active
   ---
   ```
-  This feature involved the following changes:
+  This feature involved the following enhancements:
   - Support for NDM Operator.
   - Support for New CRs - Block Device (BD) and Block Device Claim (BDC)
   - Create and update Block Devices on startup or when there is a device attach / detach udev event. 
