@@ -52,12 +52,12 @@
   - Support for NDM Operator.
   - Support for New CRs - Block Device (BD) and Block Device Claim (BDC).
   - Create and update Block Devices on startup or when there is a device attach / detach udev event. 
-  - Include details like filestyem and mountpoint associated with a given Block Device. 
+  - Include details like filesystem and mountpoint associated with a given Block Device. 
   - NDM Operator will support selecting the Block Devices for a given BDC with the following options:
     * a specific BD can be claimed by passing the BD name (or)
 	* a BD that matches the capacity and hostname constraints. 
 	* optionally, a BDC can also specify if the BD should have a filesystem / mountpoint already created. 
-  - Update the cstor-operator to use the Block Devices. cStor Operator will parse through the avaialble block devices and claim the specific BDs it needs to use.
+  - Update the cstor-operator to use the Block Devices. cStor Operator will parse through the available block devices and claim the specific BDs it needs to use.
   - Changed the SPC (cStor Storage Pool Claim) schema to use block devices instead of disks.
 
   Note: *Breaking Change* The custom resource (Disk) used in earlier releases has been changed to Block Device. If you are using Disk CR in your automation tools or playbooks, please replace them with Block Devices. In the upcoming releases, Disk CR will be restricted to represent only a physical disk.
@@ -66,7 +66,7 @@
   - The storage devices attached to the nodes are formatted and mounted. For example: GKE with Local SSD
   - The storage devices are only attached to nodes, but not formatted. For example: GKE with GPD
   - The storage devices are actual virtual devices attached to nodes. For Example: VM with VMDK disks. 
-  A default storage class to use the local devices is availabe with the OpenEBS. 
+  A default storage class to use the local devices is available with the OpenEBS. 
   ```yaml
   ---
   apiVersion: storage.k8s.io/v1
@@ -96,7 +96,7 @@
 * Enhanced the metrics exported by cStor Pools to include details of the provisioning errors. (https://github.com/openebs/maya/pull/1252, https://github.com/openebs/maya/pull/1261)
 
 ### Major Bugs Fixed
-* Fixes an issue where cstor replica snapshots created for rebuild were not deleted, causing space reclaimation to fail. (https://github.com/openebs/libcstor/pull/13)
+* Fixes an issue where cstor replica snapshots created for rebuild were not deleted, causing space reclamation to fail. (https://github.com/openebs/libcstor/pull/13)
 * Fixes an issue where cstor volume used space was showing a very low value than actual used. (https://github.com/openebs/libcstor/pull/11)
 * Fixes an issue where jiva replicas failed to register with its target, if there was an error during initial registration. (https://github.com/openebs/jiva/pull/218)
 * Fixes an issue where jiva replicas failed to recovery from a failure that occurs during sync process. (https://github.com/openebs/jiva/pull/221)
