@@ -64,6 +64,7 @@
   Note: *Breaking Change* The custom resource (Disk) used in earlier releases has been changed to Block Device. If you are using Disk CR in your automation tools or playbooks, please replace them with Block Devices. In the upcoming releases, Disk CR will be restricted to represent only a physical disk.
 * Enhanced cStor Data Engine to allow interoperability of cStor Replicas across different versions. (https://github.com/openebs/libcstor/pull/12).
 * Enhanced the cStor Data Engine containers to contain troubleshooting utilities. (https://github.com/openebs/istgt/pull/252, https://github.com/openebs/cstor/pull/247, https://github.com/openebs/cstor/pull/245)
+* Enhanced the metrics exported by cStor Pools to include details of the provisioning errors. (https://github.com/openebs/maya/pull/1252, https://github.com/openebs/maya/pull/1261)
 
 ### Major Bugs Fixed
 * Fixes an issue where cstor replica snapshots created for rebuild were not deleted, causing space reclaimation to fail. (https://github.com/openebs/libcstor/pull/13)
@@ -71,6 +72,8 @@
 * Fixes an issue where jiva replicas failed to register with its target, if there was an error during initial registration. (https://github.com/openebs/jiva/pull/218)
 * Fixes an issue where jiva replicas failed to recovery from a failure that occurs during sync process. (https://github.com/openebs/jiva/pull/221)
 * Fixes an issue where NDM would create a partitioned OS device as block device. (https://github.com/openebs/node-disk-manager/pull/199)
+* Fixes an issue where jiva replica data was not cleanup if the PVC and its namespace were deleted prior to scrub job completion. (https://github.com/openebs/maya/pull/1266)
+* Fixes an issue where Velero Backup/Restore was not working with hostpath Local PVs. (https://github.com/openebs/maya/pull/1266)
 * Upgraded the base ubuntu images for the containers to fix the security vulnerabilities reported in Ubuntu Xenial. The security scan for all the docker containers can be viewed at: https://quay.io/organization/openebs/
 
 
