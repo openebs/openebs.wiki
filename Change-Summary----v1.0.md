@@ -66,7 +66,9 @@
   - The storage devices attached to the nodes are formatted and mounted. For example: GKE with Local SSD
   - The storage devices are only attached to nodes, but not formatted. For example: GKE with GPD
   - The storage devices are actual virtual devices attached to nodes. For Example: VM with VMDK disks. 
-  A default storage class to use the local devices is available with the OpenEBS. 
+
+  A default storage class to use the local devices is available with the OpenEBS installation. 
+
   ```yaml
   ---
   apiVersion: storage.k8s.io/v1
@@ -91,24 +93,36 @@
 
   When user creates a Local PV with StorageType as device, the Local PV provisioner will issue a BDC request. Once the NDM Operator attaches a matching BD to the BDC, the Local PV provisioner will fetch the path details from the attached BD and creates a Local PV. 
 
+  Note: The Local PV Provisioner will only find a device attached on the node that is assigned to Pod by Kubernetes scheduler. If you have local devices available only on certain nodes, modify the application spec to schedule the Pods to those specific nodes. 
+
+  Note: The Local Volumes don't enforce a capacity limit on the application pods. The Pods can use-up all the capacity available on the underlying device. 
+
 * Enhanced cStor Data Engine to allow interoperability of cStor Replicas across different versions. (https://github.com/openebs/libcstor/pull/12).
-* Enhanced the cStor Data Engine containers to contain troubleshooting utilities. (https://github.com/openebs/istgt/pull/252, https://github.com/openebs/cstor/pull/247, https://github.com/openebs/cstor/pull/245)
-* Enhanced the metrics exported by cStor Pools to include details of the provisioning errors. (https://github.com/openebs/maya/pull/1252, https://github.com/openebs/maya/pull/1261)
+* Enhanced cStor Data Engine containers to contain troubleshooting utilities. (https://github.com/openebs/istgt/pull/252, https://github.com/openebs/cstor/pull/247, https://github.com/openebs/cstor/pull/245)
+* Enhanced prometheus metrics exported by cStor Pools to include details of the provisioning errors. (https://github.com/openebs/maya/pull/1252, https://github.com/openebs/maya/pull/1261)
 
 ### Major Bugs Fixed
 * Fixes an issue where cstor replica snapshots created for rebuild were not deleted, causing space reclamation to fail. (https://github.com/openebs/libcstor/pull/13)
 * Fixes an issue where cstor volume used space was showing a very low value than actual used. (https://github.com/openebs/libcstor/pull/11)
 * Fixes an issue where jiva replicas failed to register with its target, if there was an error during initial registration. (https://github.com/openebs/jiva/pull/218)
-* Fixes an issue where jiva replicas failed to recovery from a failure that occurs during sync process. (https://github.com/openebs/jiva/pull/221)
-* Fixes an issue where NDM would create a partitioned OS device as block device. (https://github.com/openebs/node-disk-manager/pull/199)
-* Fixes an issue where jiva replica data was not cleanup if the PVC and its namespace were deleted prior to scrub job completion. (https://github.com/openebs/maya/pull/1266)
+* Fixes an issue where jiva replicas failed to recover from a failure that occurs during the sync process. (https://github.com/openebs/jiva/pull/221)
+* Fixes an issue where NDM would create a partitioned OS device as a block device. (https://github.com/openebs/node-disk-manager/pull/199)
+* Fixes an issue where jiva replica data was not cleaned up if the PVC and its namespace were deleted prior to scrub job completion. (https://github.com/openebs/maya/pull/1266)
 * Fixes an issue where Velero Backup/Restore was not working with hostpath Local PVs. (https://github.com/openebs/maya/pull/1266)
 * Fixes an issue with Velero Restore being stuck on the second volume, when there are multiple volumes to be restored. (https://github.com/openebs/velero-plugin/pull/18)
-* Upgraded the base ubuntu images for the containers to fix the security vulnerabilities reported in Ubuntu Xenial. The security scan for all the docker containers can be viewed at: https://quay.io/organization/openebs/
+* Upgraded base ubuntu images for the containers to fix the security vulnerabilities reported in Ubuntu Xenial. The security scan for all the docker containers can be viewed at: https://quay.io/organization/openebs/
 
 
-### Backwards Incompatibilities
-From 0.9: None.
+### Specification Changes
+
+The following changes have been made to the OpenEBS Customer CRs in v1.0:
+- Disk CR has been deprecated and in place of it, Block Device CR is used. All the details available in the Disk CR are now available with Block Device CR. 
+- cStor Pools Definition - StoragePoolClaim (SPC) CR has been modified to use the Block Device CRs instead of the Disk CRs. 
+- cStor Pools will use cStor Storage Pool to represent the cStor Pool Details - as opposed to earlier StoragePool CR. StoragePool CR is now only used by the Jiva Volumes. 
+
+### Backward Incompatibilities
+
+From 0.9: None. The upgrade scripts take care of migrating the existing custom resources to the new format. 
 
 For previous releases, please refer to the respective release notes and upgrade steps.
 
