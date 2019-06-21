@@ -106,6 +106,7 @@
 * Fixes an issue where cstor volume used space was showing a very low value than actual used. (https://github.com/openebs/libcstor/pull/11)
 * Fixes an issue where jiva replicas failed to register with its target, if there was an error during initial registration. (https://github.com/openebs/jiva/pull/218)
 * Fixes an issue where jiva replicas failed to recover from a failure that occurs during the sync process. (https://github.com/openebs/jiva/pull/221)
+* Fixes an issue where jiva replicas failed to register with its target, if it has more than 255 snapshots created for resync. (https://github.com/openebs/jiva/pull/229). A new tool called `jivactl` is provided to help administrator to manual clear some of the older snapshots. (https://github.com/openebs/jiva/pull/227)
 * Fixes an issue where NDM would create a partitioned OS device as a block device. (https://github.com/openebs/node-disk-manager/pull/199)
 * Fixes an issue where jiva replica data was not cleaned up if the PVC and its namespace were deleted prior to scrub job completion. (https://github.com/openebs/maya/pull/1266)
 * Fixes an issue where Velero Backup/Restore was not working with hostpath Local PVs. (https://github.com/openebs/maya/pull/1266)
