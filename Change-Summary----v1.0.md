@@ -139,9 +139,9 @@ The detailed steps are provided [here](https://github.com/openebs/openebs/tree/m
 The recommended steps to uninstall are:
 * delete all the OpenEBS PVCs that were created
 * delete all the SPCs (in case of cStor)
-* ensure that no volume or pool pods are pending in terminating state kubectl get pods -n <openebs namespace>
-* ensure that no openebs custom resources are present kubectl get cvr -n <openebs namespace>
-* delete the openebs either via helm purge or kubectl delete
+* ensure that no volume or pool pods are pending in terminating state `kubectl get pods -n <openebs namespace>`
+* ensure that no openebs cstor volume custom resources are present `kubectl get cvr -n <openebs namespace>`
+* delete the openebs either via `helm purge` or `kubectl delete`
 * Uninstalling the OpenEBS doesn't automatically delete the CRDs that were created. If you would like to complete remove the CRDs and the associated objects, run the following commands:
   ```bash
   kubectl delete crd castemplates.openebs.io
