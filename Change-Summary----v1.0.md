@@ -162,7 +162,7 @@ The recommended steps to uninstall are:
   kubectl delete crd cstorcompletedbackups.openebs.io
   ```
 
-Note: As part of deleting the Jiva Volumes - OpenEBS launches scrub jobs for clearing the data from the nodes. The completed jobs need to be cleared using the following command: kubectl delete jobs -l openebs.io/cas-type=jiva -n <namespace>
+Note: As part of deleting the Jiva Volumes - OpenEBS launches scrub jobs for clearing the data from the nodes. The completed jobs need to be cleared using the following command: `kubectl delete jobs -l openebs.io/cas-type=jiva -n <namespace>`
 
 ### Limitations / Known Issues
 * The current version of the OpenEBS volumes are not optimized for performance sensitive applications
