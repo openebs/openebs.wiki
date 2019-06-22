@@ -1,4 +1,4 @@
-## Status : In-progress
+## Status : Completed ( 22-June-2019 )
 
 ### New Capabilities and Enhancements
 * A new cluster level component called NDM Operator (built using Operator-SDK) is added to manage the life cycle of the block devices attached to the nodes. The Disk CR has been now renamed to Block Device - to make it more generic to represent all types of storage devices attached to the node. The NDM Operator - manages the access to the Block Devices. The consumers of the Block Devices like cstor-operator, local pv provisioner - can request for a Block Device using a Block Device Claim. The NDM Operator manages the life-cycle of the Block Devices from - binding to BD to a BDC, to cleaning up the data from the released BD. The contents of the Block Device are similar to what the Disk CR used to contain with few additional details. A sample Block Device CR looks like:
