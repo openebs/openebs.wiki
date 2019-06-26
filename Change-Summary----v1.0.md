@@ -129,11 +129,13 @@ For previous releases, please refer to the respective release notes and upgrade 
 
 ### Upgrade
 Upgrade to 1.0 is supported only from 0.9 and follows a similar approach like earlier releases. 
-* Upgrade OpenEBS Control Plane components
+* Upgrade OpenEBS Control Plane components. This involves a pre-upgrade step. 
 * Upgrade Jiva PVs to 1.0, one at a time
 * Upgrade CStor Pools to 1.0 and its associated Volumes, one at a time.
 
 The detailed steps are provided [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades/0.9.0-1.0.0).
+
+For upgrading from releases prior to 0.9, please refer to the respective release upgrade [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades).
 
 ### Uninstall
 The recommended steps to uninstall are:
