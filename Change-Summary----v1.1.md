@@ -43,7 +43,8 @@
 - Fixes an issue in Jiva where application file system was breaking due to the deletion of auto-generated Jiva snapshots. 
   https://github.com/openebs/jiva/pull/231, https://github.com/openebs/jiva/pull/232, https://github.com/openebs/jiva/pull/234
 - Fixes an issue where NDM pod was getting restarted while probing for details from the devices that had write cache supported.
-  https://github.com/openebs/node-disk-manager/pull/276Fixes an issue in NDM where Seachest probe was holding open file descriptors to LVM devices and LVM devices were unable to detach from the Node due to NDM hold on device. 
+  https://github.com/openebs/node-disk-manager/pull/276
+- Fixes an issue in NDM where Seachest probe was holding open file descriptors to LVM devices and LVM devices were unable to detach from the Node due to NDM hold on device. 
   https://github.com/openebs/node-disk-manager/pull/275.
 - Fixes a bug where BD can be claimed, even if BDC is scheduled for deletion.
   https://github.com/openebs/node-disk-manager/pull/289
