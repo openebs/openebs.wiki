@@ -19,8 +19,7 @@
 
 - Enhanced Prometheus metrics exported by Jiva for identifying whether an iSCSI Initiator is connected to Jiva target. 
   https://github.com/openebs/maya/pull/1340, https://github.com/openebs/jiva/pull/233, https://github.com/openebs/gotgt/pull/22
-- Enhanced NDM operator capabilities for handling NDM CRDs installation and upgrade. Earlier this process was handled through maya-apiserver.
-- https://github.com/openebs/node-disk-manager/pull/281, https://github.com/openebs/node-disk-manager/pull/277, https://github.com/openebs/maya/pull/1346
+- Enhanced NDM operator capabilities for handling NDM CRDs installation and upgrade. Earlier this process was handled through maya-apiserver. https://github.com/openebs/node-disk-manager/pull/281, https://github.com/openebs/node-disk-manager/pull/277, https://github.com/openebs/maya/pull/1346
 - Enhanced Disk and BD CR specifications by changing the value of `kubernetes.io/hostname` label from `nodeName` to `hostname`. In some cloud providers like AWS, `nodeName` and `hostname` are different. This has resulted in NDM cleanup jobs not getting scheduled on the node. 
   https://github.com/openebs/node-disk-manager/pull/290
 - Enhanced velero-plugin to take backup based on the `openebs.io/cas-type:cstor` and it will skip backup for unsupported volumes(or storage providers). 
