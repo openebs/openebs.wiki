@@ -2,25 +2,33 @@
 
 ### New Capabilities
 
-- Adds support to scaleup replicas, replica movement across pools and replica replacement scenarios for cStor based volumes. This feature is currently in alpha version. https://github.com/openebs/maya/pull/1457, https://github.com/openebs/istgt/pull/278, https://github.com/openebs/cstor/pull/270, https://github.com/openebs/maya/pull/1447
+In this release, the following progress was made on several new capabilities in terms of feasibility assessment and working on the design notes. Some of the capabilities being worked on include:
 
-- Availability of NDM on different platforms like amd64 and arm64. NDM can now also be compiled in ARM architecture using manual steps. https://github.com/openebs/node-disk-manager/pull/308
+- Support for a new Local PV type created on top of ZFS pools available on the node. For more information refer to: https://github.com/openebs/zfs-localpv
 
-- Added support for provisioning CSI based volume using lease leader election API.
-https://github.com/openebs/maya/pull/1450
+- Support for an initial version of NDM prometheus metrics exporter. The design details are available under: https://github.com/openebs/openebs/pull/2733
 
-- Support of running OpenEBS in Kubernetes 1.16 version. The k8s v1.16 release will stop serving the deprecated API versions in favour of newer and more stable API versions. https://github.com/openebs/maya/pull/1455
+- Support for Auto Scaling of cStor Pools. https://github.com/openebs/openebs/pull/2798
 
-- Support the addition of resource limit to cStor pool pod using with CSPC configuration. `resource` field on CSPC is used to pass resource limit and requests to `cstor-pool` container and `auxResource` field on CSPC is used to pass `resource limit` and `requests` to other 2 containers such as `cstor-mgmt` and `m-exporter`. https://github.com/openebs/maya/pull/1444
+- Support for enabling CSI driver for Jiva volumes. The design document is currently in [Google docs](https://docs.google.com/document/d/1CfL4_JL60aAOKZeFy9LsAWPmyPngGelA1vu4xHHe8XI/edit?disco=AAAAD2x4t8I&ts=5da57fe7&usp_dm=true).
 
 ### Enhancements
 
-- Enhanced backup capability of `openebs-velero` plugin by checking the status of `Healthy` cStor Volume Replica. In the previous version, a check was performed for healthy CVR during setup only. There might be some chances of cStor pod restart and CVR becomes degraded when we trigger the backup. https://github.com/openebs/velero-plugin/pull/42
+- Enhanced the cStor Pool Management capabilities to support adding a new replica, moving a replica to a new pool. This feature is currently in alpha version. This feature helps with cases where the node where cStor replica has been taken out of the cluster or has gone into an unrecoverable state. This feature is also the building block for adding cluster auto scaling support for cStor Data Engine. For more details refer to the [Design Notes on cStor Replica Scaleup](https://github.com/openebs/openebs/blob/master/contribute/design/1.x/replica_scaleup/dataplane/20190910-replica-scaleup.md). https://github.com/openebs/maya/pull/1457, https://github.com/openebs/istgt/pull/278, https://github.com/openebs/cstor/pull/270, https://github.com/openebs/maya/pull/1447
 
-- Enhanced CVC(cStor Volume Claim) CR by adding provisioning failure events while provisioning cStor volume using CSI provisioner. https://github.com/openebs/maya/pull/1456
+- Enhanced and refactored the build scripts to allow creation of ARM based container images for for NDM, Jiva, OpenEBS API Server and OpenEBS Local PV Dynamic Provisioner. https://github.com/openebs/node-disk-manager/pull/308, https://github.com/openebs/node-disk-manager/pull/326, https://github.com/openebs/external-storage/pull/101, https://github.com/openebs/maya/pull/1477, https://github.com/openebs/jiva/pull/244, https://github.com/openebs/jiva/pull/251
+
+- Enhanced the new CSPC Schema and Operator to allow users to specify Resource Requests and Limits on the cStor Pods. `resource` field on CSPC is used to pass resource limit and requests to `cstor-pool` container and `auxResource` field on CSPC is used to pass `resource limit` and `requests` to other 2 containers such as `cstor-mgmt` and `m-exporter`. https://github.com/openebs/maya/pull/1444
+
+- Enhanced the CSI Driver for cStor to handle scenarios where there can be multiple cstor operator or maya-apiserver are active in a cluster. Added a mechanism to use the Kubernetes Lease API to elect a leader among the multiple instances in the cluster. Also enhanced the CSI Driver for cStor to record failure events on the cStor Volume Claim custom resource.  https://github.com/openebs/maya/pull/1450, https://github.com/openebs/maya/pull/1456
+
+
 
 ### Major Bug Fixes
 
+- Fixed an issue where backups on cStor Volumes via `openebs-velero` plugin failed, due a CVR getting into unhealthy state after scheduling a backup. A new check has been added to assert that CVR is healthy before proceeding with the backup, along with asserting during initial backup request creation. https://github.com/openebs/velero-plugin/pull/42
+
+- Fixed an issue where OpenEBS cstor and jiva volumes failed to provision on Kubernetes 1.16 due to the deprecated API versions in favor of newer and more stable API versions. https://github.com/openebs/maya/pull/1455
 
 - Fixed a bug where cStor volume becoming read-only due to restart of `cstor-volume-mgmt` container alone in the target pod. https://github.com/openebs/istgt/pull/284
 
