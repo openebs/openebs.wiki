@@ -2,7 +2,7 @@
 
 ### New Capabilities
 
-- Adds support to scaleup replicas, replica movement across pools and replica replacement scenarios. This feature currently in alpha version. This feature will work for cStor volumes which are created with existing SPC configuration. 
+- Adds support to scaleup replicas, replica movement across pools and replica replacement scenarios for cStor based volumes. This feature is currently in alpha version. https://github.com/openebs/maya/pull/1457, https://github.com/openebs/istgt/pull/278, https://github.com/openebs/cstor/pull/270, https://github.com/openebs/maya/pull/1447
 
 - Availability of NDM on different platforms like amd64 and arm64. NDM can now also be compiled in ARM architecture using manual steps. https://github.com/openebs/node-disk-manager/pull/308
 
@@ -16,12 +16,13 @@ https://github.com/openebs/maya/pull/1450
 ### Enhancements
 
 - Enhanced backup capability of `openebs-velero` plugin by checking the status of `Healthy` cStor Volume Replica. In the previous version, a check was performed for healthy CVR during setup only. There might be some chances of cStor pod restart and CVR becomes degraded when we trigger the backup. https://github.com/openebs/velero-plugin/pull/42
+
 - Enhanced CVC(cStor Volume Claim) CR by adding provisioning failure events while provisioning cStor volume using CSI provisioner. https://github.com/openebs/maya/pull/1456
 
 ### Major Bug Fixes
 
 
-- Fixed a bug where cStor volume becoming read-only due to restart of  cstor-volume-mgmt container alone in the target pod. https://github.com/openebs/istgt/pull/284
+- Fixed a bug where cStor volume becoming read-only due to restart of `cstor-volume-mgmt` container alone in the target pod. https://github.com/openebs/istgt/pull/284
 
 - Fixed the wrong status on CVR from Duplicate to Online. Duplicate state on CVR was blocking reconcile on the volume creation in ephemeral case. https://github.com/openebs/maya/pull/1449
 
