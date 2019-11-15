@@ -2,7 +2,7 @@
 
 ### New Capabilities
 
-- cStor CSI Driver (Alpha) added support for snapshot and clone functionality. cStor CSI Driver works with cStor Volumes created using the new cStor Schema introduced in the previous releases. https://github.com/openebs/maya/pull/1505. For using this alpha functionality please refer to the following: 
+- cStor CSI Driver (Alpha) added support for snapshot and clone functionality. cStor CSI Driver works with cStor Volumes created using the new cStor Schema introduced in the previous releases. https://github.com/openebs/maya/pull/1505. For using this alpha functionality please refer to the following: https://github.com/openebs/cstor-csi/blob/master/README.md#clone-a-cstor-volume-using-openebs-csi-driver
 
 - Local PV over ZFS (Alpha) has added the following additional functionality. 
   - Support of encryption feature in Local PV created on a  ZFS based storage pool. This can be achieved by mentioning `encryption` parameter in corresponding StorageClass. Also, ZFS driver will now inherit properties from the corresponding ZFS storage pool if they are not provided in the storage class. For more information refer to: https://github.com/openebs/zfs-localpv/pull/6
