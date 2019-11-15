@@ -1,5 +1,8 @@
 ## Status: Released on 15-November-2019
 
+### Security Vulnerabilities Fixed
+- When OpenEBS was installed using the operator YAML using kubectl, the default user account was granted the same privileges like the maya-operator service account. With this release the operator YAML as been fixed to not grant any additional privileges to default user account. https://github.com/openebs/openebs/pull/2816
+
 ### New Capabilities
 
 - cStor CSI Driver (Alpha) added support for snapshot and clone functionality. cStor CSI Driver works with cStor Volumes created using the new cStor Schema introduced in the previous releases. https://github.com/openebs/maya/pull/1505. For using this alpha functionality please refer to the following: https://github.com/openebs/cstor-csi/blob/master/README.md#clone-a-cstor-volume-using-openebs-csi-driver
@@ -29,15 +32,13 @@
 
 ### Major Bug Fixes
 
-- Fixes a bug in Jiva where Jiva replica pods are stuck in `crashedloopbackoff` state after a restart. This happens due to a case where `tmp` file created for verifying
-extent mapping support was not deleted due to some errors and the file was not again opening for further operations due to which file reference was nil and it was giving "invalid argument" error. https://github.com/openebs/jiva/pull/255
+- Fixes a bug in Jiva where Jiva replica pods are stuck in `crashedloopbackoff` state after a restart. This happens due to a case where `tmp` file created for verifying extent mapping support was not deleted due to some errors and the file was not again opening for further operations due to which file reference was nil and it was giving "invalid argument" error. https://github.com/openebs/jiva/pull/255
 
 - Fixes a bug in cStor target while rebuilding process in a single replica quorum case. https://github.com/openebs/libcstor/pull/34, https://github.com/openebs/cstor/pull/275 
 
 - Fixes a bug in NDM for device detection in KVM-based virtual machines. A new disk model `QEMU_HARDDISK` is added to the list of disk models. https://github.com/footplus  https://github.com/openebs/node-disk-manager/pull/333
 
-- Fixes a bug in NDM, where the os-disk filter was not able to exclude the blockdevices if the OS  was installed on an NVMe device.
- https://github.com/openebs/node-disk-manager/pull/328
+- Fixes a bug in NDM, where the os-disk filter was not able to exclude the blockdevices if the OS  was installed on an NVMe device. https://github.com/openebs/node-disk-manager/pull/328
 
 
 ### E2E Testing Updates
