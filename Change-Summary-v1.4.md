@@ -34,7 +34,7 @@
 
 - Fixes a bug in Jiva where Jiva replica pods are stuck in `crashedloopbackoff` state after a restart. This happens due to a case where `tmp` file created for verifying extent mapping support was not deleted due to some errors and the file was not again opening for further operations due to which file reference was nil and it was giving "invalid argument" error. https://github.com/openebs/jiva/pull/255
 
-- Fixes a bug in cStor target while rebuilding process in a single replica quorum case. https://github.com/openebs/libcstor/pull/34, https://github.com/openebs/cstor/pull/275 
+- Fixes a bug in cStor target that could cause a data loss scenario in case the user has scaled up the number of volume replicas from 1 to 3. The issue can occur in a case where target is restarted prior to the new replicas completed their initialization process and after restart the two new replicas get connected prior to the healthy replica. This fix adds checks to determine that non healthy replicas don't take precedence over the healthy replica during replica scale up scenario. https://github.com/openebs/libcstor/pull/34, https://github.com/openebs/cstor/pull/275 
 
 - Fixes a bug in NDM for device detection in KVM-based virtual machines. A new disk model `QEMU_HARDDISK` is added to the list of disk models. https://github.com/footplus  https://github.com/openebs/node-disk-manager/pull/333
 
