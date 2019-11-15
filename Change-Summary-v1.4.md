@@ -1,4 +1,4 @@
-## Status: On Progress( 15-November-2019 )
+## Status: Released on 15-November-2019
 
 ### New Capabilities
 
@@ -106,7 +106,7 @@ Uninstalling  OpenEBS doesn't automatically delete the CRDs that were created. I
 
 ### Limitations / Known Issues
 
-- Upgrade of CSPC pools and volumes from OpenEBS version 1.2 & 1.3 to 1.4 is not supported.
+- Upgrade of alpha features like cStor Pools using new schema (CSPC), cStor CSI Driver, MayaStor and ZFS Local PV are supported.
 
 - To provision cStor volume using CSI provisioner, use volume capacity in `Gi`, `Ti` etc. Else, volume capacity would be less than the desired size due to `G` to `Gi` conversion.
 
