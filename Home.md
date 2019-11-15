@@ -1,4 +1,4 @@
-The primary documentation of the OpenEBS project is being hosted at [www.openebs.io](http://www.openebs.io)
+The primary documentation of the OpenEBS project is being hosted at [https://docs.openebs.io/](https://docs.openebs.io/)
 
 For details on architecture, design, etc,. please look at our [Design Documentation](https://github.com/openebs/openebs/tree/master/contribute/design)
 
