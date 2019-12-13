@@ -109,6 +109,21 @@ From 1.4.0: None
 
 **Note:** As part of OpenEBS upgrade or installation, `maya-apiserver` pod will restart if NDM blockdevice CRDs are not created before the creation of `maya-apiserver`. https://github.com/openebs/maya/pull/1381
 
+### Upgrade
+
+The steps to upgrade are [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades). Kubernetes Job based upgrades to version 1.5 is supported only from 1.0 or 1.1 or 1.2 or 1.3 or 1.4 and follows a similar process like earlier releases.
+- Upgrade OpenEBS Control Plane components.
+- Upgrade Jiva PVs to 1.5, one at a time
+- Upgrade CStor Pools to 1.5 and its associated Volumes, one at a time.
+
+For upgrading from releases prior to 1.0, please refer to the respective release upgrade [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades).
+
+### Support
+If you are having issues in setting up or upgrade, you can contact us via:
+- Slack community
+Already signed up? Head to our discussions at #openebs-users
+- Raise an issue
+
 
 ### Uninstall
 
