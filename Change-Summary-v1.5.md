@@ -1,5 +1,20 @@
 ## Status: In-Progress on 13-December-2019
 
+### Table of contents
+- [Security Vulnerabilities Fixed](#security-vulnerabilities-fixed)
+- [New Capabilities](#new-capabilities)
+- [Alpha Feature Updates](#alpha-feature-updates)
+- [Enhancements](#enhancements)
+- [Major Bug Fixes](#major-bug-fixes)
+- [E2E Testing Updates](#e2e-testing-updates)
+- [E2E Platform Updates](#e2e-platform-updates)
+- [Backward Incompatibilities](#backward-incompatibilities)
+- [Install](#install)
+- [Upgrade](#upgrade)
+- [Uninstall](#uninstall)
+- [Limitations / Known Issues](#limitations--known-issues)
+- [Support](#support)
+
 ### Security Vulnerabilities Fixed
 
 - [Jiva and Local PV] Fixes a vulnerability reported with the default helper pod images - `openebs/openebs-tools` and `openebs/linux-utils`, which were derived from alpine 3.8. Fixed by upgrading the helper pod image to latest tag with the security vulnerability fixes. Helper pods are used to run tasks like cleaning up of Jiva files after Jiva PV is deleted, create or remove host path directories for hostpath Local PV, scrub the block devices after they have been released by NDM etc. This change also ensures the same `linux-utils` image is used across all the components of openebs. Users can always override this default image by passing in their custom image via the ENV/helm values or StorageClass annotations. A new repository called `openebs/linux-utils` is created to build the latest image as part of the release process. 
@@ -69,6 +84,7 @@ https://github.com/openebs/jiva/pull/258
  
 - [Local PV] Fixes a bug where helper pods launched by local-pv provisioner fails to run. The fix is by adding openebs service account to the pods launched by local-pv provisioner. This is mainly needed in Openshift / CoreOS clusters where the pods need to be in a privileged security context and should use the openebs service account which has a privileged SCC in OpenShift. https://github.com/openebs/maya/pull/1542
 
+
 ### E2E Testing Updates
 
 - [New Test] Verify that Backup and Restore using Velero works for applications running on storage engines such as cStor, Jiva and Local PV. This test uses a custom application that writes data into the volume and verification involves checking that data is intact upon restore. 
@@ -109,6 +125,29 @@ From 1.4.0: None
 
 **Note:** As part of OpenEBS upgrade or installation, `maya-apiserver` pod will restart if NDM blockdevice CRDs are not created before the creation of `maya-apiserver`. https://github.com/openebs/maya/pull/1381
 
+### Install
+
+#### Prerequisite to install
+- Kubernetes 1.13+ is installed
+- Make sure that you run the below installation steps with cluster admin context. The installation will involve creating a new Service Account and assigning to OpenEBS components.
+- Make sure that [iSCSI Initiator](https://docs.openebs.io/docs/next/prerequisites.html) is installed on all the Kubernetes nodes.
+- Node-Disk-Manager (NDM) helps in discovering the devices attached to Kubernetes nodes, which can be used to create storage pools. If you like to exclude some of the disks from getting discovered, update the filters in [NDM Config Map](https://docs.openebs.io/docs/next/ugndm.html) to exclude paths before installing OpenEBS.
+- NDM runs as a privileged pod since it needs to access the device information. Please make the necessary changes to grant access to run in privileged mode. For example, when running in RHEL/CentOS, you may need to set the security context appropriately. Refer [Configuring OpenEBS with selinux=on](https://blog.openebs.io/configuring-openebs-to-run-with-security-enhanced-linux-1e5a90a91da2)
+
+#### Install using kubectl
+```
+kubectl apply -f https://openebs.github.io/charts/openebs-operator-1.5.0.yaml
+```
+#### Install using helm stable charts
+```
+helm repo update
+helm install --namespace openebs --name openebs stable/openebs --version 1.5.0
+```
+
+For more details refer to the documentation at: https://docs.openebs.io/
+
+
+
 ### Upgrade
 
 The steps to upgrade are [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades). Kubernetes Job based upgrades to version 1.5 is supported only from 1.0 or 1.1 or 1.2 or 1.3 or 1.4 and follows a similar process like earlier releases.
@@ -117,13 +156,6 @@ The steps to upgrade are [here](https://github.com/openebs/openebs/tree/master/k
 - Upgrade CStor Pools to 1.5 and its associated Volumes, one at a time.
 
 For upgrading from releases prior to 1.0, please refer to the respective release upgrade [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades).
-
-### Support
-If you are having issues in setting up or upgrade, you can contact us via:
-- Slack community
-Already signed up? Head to our discussions at #openebs-users
-- Raise an issue
-
 
 ### Uninstall
 
@@ -201,3 +233,9 @@ For a more comprehensive list of open issues uncovered through e2e and community
 
 - An application may go into read-only state during Jiva upgrade if multipath support is enabled on the Nodes. It requires manual relogin of iscsi on the node where application pod is running or scheduling of the application onto another node to make the application into running state.
 
+### Support
+
+If you are having issues in setting up or upgrade, you can contact us via:
+- Slack community
+Already signed up? Head to our discussions at #openebs-users
+- Raise an issue
