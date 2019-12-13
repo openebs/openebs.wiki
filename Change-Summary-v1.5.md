@@ -57,7 +57,7 @@ https://github.com/openebs/node-disk-manager/pull/353, https://github.com/openeb
 - [Jiva] Refactor the Jiva Target to use the latest changes from gostor/gotgt, as well as refactor the code to directly use the upstream gostor/gotgt. The changes made to forked repo openebs/gotgt have all been upstreamed. 
 https://github.com/openebs/jiva/pull/258 
  
-- [cStor] Avoid cStor pools from getting evicted as part of the cluster auto-scale down. This is achieved by adding the following annotation cluster-autoscaler.kubernetes.io/safe-to-evict": "false"   to the cStor pool pods.  https://github.com/openebs/maya/pull/1481, https://github.com/openebs/maya/pull/1546
+- [cStor] Avoid cStor pools from getting evicted as part of the cluster auto-scale down. This is achieved by adding the following annotation `cluster-autoscaler.kubernetes.io/safe-to-evict": "false"` to the cStor pool pods. https://github.com/openebs/maya/pull/1481, https://github.com/openebs/maya/pull/1546
  
 - [General] Improved the log and error messages in the OpenEBS Upgrade module. Enables the users to troubleshoot issues where upgrade jobs might be waiting on some pre-flight checks to be satisfied prior to execute the upgrade. In the previous release, there was no indication of what the upgrade job was waiting on. https://github.com/openebs/maya/pull/1533
 
