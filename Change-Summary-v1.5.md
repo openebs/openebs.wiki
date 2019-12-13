@@ -149,15 +149,7 @@ Uninstalling  OpenEBS doesn't automatically delete the CRDs that were created. I
 
 ### Limitations / Known Issues
 
-- Block device replacement with lower capacity block device is not supported and currently, there are no validations for capacity comparisons.
-
-- LocalPV RawBlock volumes are not supported when the application container is running in privileged mode.
-
-- Upgrade of alpha features like cStor Pools using new schema (CSPC), cStor CSI Driver, MayaStor and ZFS Local PV are supported.
-
-- To provision cStor volume using CSI provisioner, use volume capacity in `Gi`, `Ti` etc. Else, volume capacity would be less than the desired size due to `G` to `Gi` conversion.
-
-- An application may go into read-only state during Jiva upgrade if multipath support is enabled on the Nodes. It requires manual relogin of iscsi on the node where application pod is running or scheduling of the application onto another node to make the application into running state.
+For a more comprehensive list of open issues uncovered through e2e and community testing, please refer to GitHub [open issues](https://github.com/openebs/openebs/labels/release-note%2Fopen). Here is a quick summary of common known issues. 
 
 - The current version of OpenEBS cStor is not optimized for performance-sensitive applications.
 
@@ -187,4 +179,10 @@ Uninstalling  OpenEBS doesn't automatically delete the CRDs that were created. I
 - When the disks used by a cStor Pool are detached and reattached, the cStor Pool may miss detecting this event in certain scenarios. Manual intervention may be required to bring the cStor Pool online. (https://github.com/openebs/openebs/issues/2363)
 
 - When the underlying disks used by cStor or Jiva volumes are under disk pressure due to heavy IO load, and if the Replicas take longer than 60 seconds to process the IO, the Volumes will get into Read-Only state. In 0.8.1, logs have been added to the cStor and Jiva replicas to indicate if IO has longer latency. (https://github.com/openebs/openebs/issues/2337)
+
+- LocalPV RawBlock volumes are not supported when the application container is running in privileged mode.
+
+- Upgrade of alpha features like cStor Pools using new schema (CSPC), cStor CSI Driver, MayaStor and ZFS Local PV are not supported.
+
+- An application may go into read-only state during Jiva upgrade if multipath support is enabled on the Nodes. It requires manual relogin of iscsi on the node where application pod is running or scheduling of the application onto another node to make the application into running state.
 
