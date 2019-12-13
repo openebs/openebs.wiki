@@ -1,4 +1,4 @@
-## Status: In-Progress on 13-December-2019
+## Status: In-Progress (Due 15-December-2019)
 
 ### Table of contents
 - [Security Vulnerabilities Fixed](#security-vulnerabilities-fixed)
@@ -39,9 +39,12 @@ https://github.com/openebs/node-disk-manager/pull/351, https://github.com/openeb
  
 - [cStor CSI Driver] Add support for `xfs` filesystem to provision `xfs` based cStor CSI volume. The addition of support will install `xfsprogs` inside the container running CSI plugin services.  Default `fsType` is `ext4` and adding `fsType ` as `xfs` in storage class parameters will create XFS based volume. https://github.com/openebs/cstor-csi/pull/57
  
-- [cStor Pools new Schema] Support for replacing a block device used by cStor Pool by modifying the CSPC custom resource. The user request/intent will be picked up by the new CSPC operator and disk replacement operation will be carried out. This is useful in cases where cStor Pools are deployed in on-prem setups and the devices used are about to fail or have failed. The link to the design doc is :
-https://github.com/openebs/openebs/blob/master/contribute/design/1.x/cstor-operator/doc.md
-The design for this feature is available here. https://github.com/openebs/maya/pull/1540, https://github.com/openebs/maya/pull/1541, https://github.com/openebs/maya/pull/1539
+- [cStor Pools new Schema] Support for replacing a block device used by cStor Pool by modifying the CSPC custom resource. The user request/intent will be picked up by the new CSPC operator and disk replacement operation will be carried out. This is useful in cases where cStor Pools are deployed in on-prem setups and the devices used are about to fail or have failed. 
+  
+  The new version of cStor Schema has been introduced to address the user feedback in terms of ease of use for cStor provisioning as well as to make it easier to perform Day 2 Operations on cStor Pools using GitOps. Note that existing StoragePoolClaim pools will continue to function as-is. Along with stabilizing the new schema, we have also started working on migration feature - which will easily migrate the clusters to new schema in the upcoming releases.
+Note: We recommend users to try out the new schema on greenfield clusters to provide feedback. Get started with these [instructions](https://blog.mayadata.io/openebs/cstor-pool-operations-via-cspc-in-openebs). 
+
+  The design for this feature is available here. https://github.com/openebs/maya/pull/1540, https://github.com/openebs/maya/pull/1541, https://github.com/openebs/maya/pull/1539
  
 - [cStor CSI Driver] Auto-remount feature has been added for cStor volumes with ext4 filesystem. Volumes formatted with ext4 and backed by iSCSI can get into read-only mode due to network outages or IO errors. The CSI Driver will automatically remount to `RW` once the volume becomes accessible. This feature is still in the experimental phase and is disabled by default. `REMOUNT` environmental variable can be added to CSI node section in `cstor- csi-operator` to enable the same as shown below:
  
