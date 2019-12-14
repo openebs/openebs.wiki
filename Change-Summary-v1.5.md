@@ -2,6 +2,7 @@
 
 ### Table of contents
 - [Security Vulnerabilities Fixed](#security-vulnerabilities-fixed)
+- [Breaking Changes](#breaking-changes)
 - [New Capabilities](#new-capabilities)
 - [Alpha Feature Updates](#alpha-feature-updates)
 - [Enhancements](#enhancements)
@@ -19,6 +20,12 @@
 
 - [Jiva and Local PV] Fixes a vulnerability reported with the default helper pod images - `openebs/openebs-tools` and `openebs/linux-utils`, which were derived from alpine 3.8. Fixed by upgrading the helper pod image to latest tag with the security vulnerability fixes. Helper pods are used to run tasks like cleaning up of Jiva files after Jiva PV is deleted, create or remove host path directories for hostpath Local PV, scrub the block devices after they have been released by NDM etc. This change also ensures the same `linux-utils` image is used across all the components of openebs. Users can always override this default image by passing in their custom image via the ENV/helm values or StorageClass annotations. A new repository called `openebs/linux-utils` is created to build the latest image as part of the release process. 
 https://github.com/openebs/node-disk-manager/pull/351, https://github.com/openebs/maya/pull/1538
+
+### Breaking Changes
+
+- Local PV (hostpath) and NDM were using a helper pod to perform PV cleanup operations. This operation was performed by launching a helper pod. The image used by Local PV and NDM were `openebs/openebs-tools` and `openebs/linux-utils`. With this release, a single image (`openebs/linux-utils`) will be used by Local PV and NDM. And the same image will also be used for Jiva to cleanup PV. If you are using a customized openebs installation, you will have to update your openebs-operator.yaml or helm values accordingly. Please refer to the following commits:
+  - [changes to openebs-operator.yaml](https://github.com/openebs/charts/commit/4bd65fd4b3b1b46caddcf736f64a2d47faef20b4#diff-80a5f409d84505c2bdda5c903d1858f2)
+  - [changes to helm values](https://github.com/helm/charts/commit/d8b5b627c7b0eeee5b3f8cf368b7e50ffb86f382#diff-a049be51b68c82691da45446acbbce87)
 
 
 ### New Capabilities
