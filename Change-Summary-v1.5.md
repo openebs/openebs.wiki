@@ -94,6 +94,7 @@ https://github.com/openebs/jiva/pull/258
  
 - [Local PV] Fixes a bug where helper pods launched by local-pv provisioner fails to run. The fix is by adding openebs service account to the pods launched by local-pv provisioner. This is mainly needed in Openshift / CoreOS clusters where the pods need to be in a privileged security context and should use the openebs service account which has a privileged SCC in OpenShift. https://github.com/openebs/maya/pull/1542
 
+- [Upgrade] Fixes a bug where upgrade jobs failed to determine the correct container name to be upgraded when the images are hosted in a custom server with customer port like `ourserver:port/openebs/theimagename:thetag`. The upgrade job was considering the text after the first `:` to be a tag. This was changed to use the text after the last `:`. https://github.com/openebs/maya/pull/1557
 
 ### E2E Testing Updates
 
