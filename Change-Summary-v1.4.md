@@ -1,4 +1,4 @@
-## Status: Released on 15-November-2019
+## Status: Completed on 15-November-2019
 
 ### Security Vulnerabilities Fixed
 - When OpenEBS was installed using the operator YAML using kubectl, the default user account was granted the same privileges like the maya-operator service account. With this release the operator YAML as been fixed to not grant any additional privileges to default user account. https://github.com/openebs/openebs/pull/2816
