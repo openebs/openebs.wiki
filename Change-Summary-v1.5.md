@@ -1,4 +1,4 @@
-## Status: In-Progress (Due 15-December-2019)
+## Status: Released (14-December-2019)
 
 ### Table of contents
 - [Security Vulnerabilities Fixed](#security-vulnerabilities-fixed)
