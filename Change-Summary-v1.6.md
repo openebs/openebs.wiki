@@ -32,6 +32,8 @@ None
 
 - [Jiva] Enhance the Jiva Replica rebuild process in case of a jiva controller restart. When Jiva controller is in the process of rebuilding one of the replicas, if an healthy replica tries to join the controller, the controller will ignore the request till the current rebuild process is completed. This process has been optimized to pause the existing rebuild process when an healthy replica arrives. After attaching the healthy replica and marking the volume as read-write (or healthy), the rebuild process on the unhealthy replica is started. https://github.com/openebs/jiva/pull/261, https://github.com/openebs/jiva/pull/263
 
+- [Helm] In order to run in namespace other than kube-system on cluster with PSP enabled, we need to allow openebs serviceaccount to launch privileged containers. https://github.com/helm/charts/pull/19837
+
 
 ### Alpha Feature Updates
 
