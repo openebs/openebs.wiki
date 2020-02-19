@@ -1,4 +1,4 @@
-## Status: Due on 15-Feb-2020
+## Status: Released on 15-Feb-2020
 
 ### Table of contents
 - [Security Vulnerabilities Fixed](#security-vulnerabilities-fixed)
