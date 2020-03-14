@@ -65,6 +65,7 @@ This release deprecates OpenEBS 0.7.x version. The steps to upgrade are [here](h
   - Added support to send call home metrics. https://github.com/openebs/zfs-localpv/pull/49
 
 - [cStor CSI volume] Enhanced the cStor CSI Driver and Pools based on the new schema with the following: 
+  - Added support to declaratively scale up or scale down the volume replicas. https://github.com/openebs/maya/pull/1613
   - Proposal for migrating the alpha and beta schemas to v1. https://github.com/openebs/openebs/pull/2897 https://github.com/openebs/openebs/pull/2910
 
 
