@@ -22,6 +22,8 @@ None
 
 ### Breaking Changes
 
+OpenEBS v1.8 includes a critical fix (#2956) for Jiva volumes that are running in version 1.6 and 1.7. You must use these [pre-upgrade steps](https://github.com/openebs/charts/tree/master/scripts/jiva-tools) to check if your jiva volumes are impacted. If they are, please reach out to us on [OpenEBS Slack] (https://openebs-community.slack.com/messages/openebs-users/)  or [Kubernetes Slack #openebs channel](https://kubernetes.slack.com/messages/openebs/) for helping you with the upgrade.
+
 This release deprecates OpenEBS 0.7.x version. The steps to upgrade are [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades).
 
 ### New Capabilities
@@ -105,7 +107,7 @@ Automated end-to-end tests are executed using the GitLab runner. The following p
 
 ### Backward Incompatibilities
 
-This release removes the support for managing volumes that are in OpenEBS 0.7.x version or earlier. Please upgrade your volumes in versions 0.8.2 or earlier to 1.0, before upgrading to this release
+This release removes the support for managing volumes that are in OpenEBS 0.8.x version or earlier. Please upgrade your volumes in versions 0.8.2 or earlier to 1.0, before upgrading to this release
 
 For releases prior to 1.0, please refer to the respective release notes and upgrade steps.
 
@@ -119,9 +121,7 @@ For releases prior to 1.0, please refer to the respective release notes and upgr
 
 * From 1.5.0: Dumping cores has been disabled by default for cStor pool and NDM daemonset pods. This can be enabled by setting an ENV variable `ENABLE_COREDUMP` to `1`. The ENV setting can be added in cStor pool deployment for dumping core for cStor pool pod and the ENV setting can be added in ndm daemonset spec for dumping core for ndm daemonset pods.
 
-* From 1.6.0: None
-
-* From 1.7.0: None
+* From 1.6.0, 1.7.0: OpenEBS v1.8 includes a critical fix (#2956) for Jiva volumes that are running in version 1.6 and 1.7. You must use these [pre-upgrade steps](https://github.com/openebs/charts/tree/master/scripts/jiva-tools) to check if your jiva volumes are impacted. If they are, please reach out to us on [OpenEBS Slack] (https://openebs-community.slack.com/messages/openebs-users/)  or [Kubernetes Slack #openebs channel](https://kubernetes.slack.com/messages/openebs/) for helping you with the upgrade.
 
 **Note:** As part of OpenEBS upgrade or installation, `maya-apiserver` pod will restart if NDM blockdevice CRDs are not created before the creation of `maya-apiserver`. https://github.com/openebs/maya/pull/1381
 
@@ -144,13 +144,12 @@ helm repo update
 helm install --namespace openebs --name openebs stable/openebs --version 1.8.0
 ```
 
-For more details refer to the documentation at: https://docs.openebs.io/
-
+For more details refer to the documentation at https://docs.openebs.io/
 
 
 ### Upgrade
 
-The steps to upgrade are [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades). Kubernetes Job based upgrades to version 1.8 is supported only from 1.0 or higher and follows a similar process like earlier releases.
+The steps to upgrade are [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades). Kubernetes Job-based upgrades to version 1.8 is supported only from 1.0 or higher and follow a similar process like earlier releases.
 - Upgrade OpenEBS Control Plane components.
 - Upgrade Jiva PVs to 1.8, one at a time
 - Upgrade CStor Pools to 1.8 and its associated Volumes, one at a time.
@@ -239,7 +238,7 @@ Upgrade of alpha features like cStor Pools using new schema (CSPC), cStor CSI Dr
 
 - Upgrade of alpha features like cStor Pools using new schema (CSPC), cStor CSI Driver, MayaStor and ZFS Local PV are not supported.
 
-- An application may go into read-only state during Jiva upgrade if multipath support is enabled on the Nodes. It requires manual relogin of iscsi on the node where application pod is running or scheduling of the application onto another node to make the application into running state.
+- An application may go into read-only state during the Jiva upgrade if multipath support is enabled on the Nodes. It requires manual relogin of iscsi on the node where the application pod is running or scheduling of the application onto another node to make the application into running state.
 
 ### Support
 
