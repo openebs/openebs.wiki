@@ -176,7 +176,6 @@ Uninstalling  OpenEBS doesn't automatically delete the CRDs that were created. I
     kubectl delete crd cstorpools.openebs.io
     kubectl delete crd cstorvolumereplicas.openebs.io
     kubectl delete crd cstorvolumes.openebs.io
-    kubectl delete crd cstorvolumereplicas.openebs.io
     kubectl delete crd runtasks.openebs.io
     kubectl delete crd upgradetasks.openebs.io
     kubectl delete crd storagepoolclaims.openebs.io
