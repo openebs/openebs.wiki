@@ -78,6 +78,8 @@ None
 
 - [Jiva] Fixes an issue where Jiva volumes can end up with fsck and data loss due to node restart while space reclamation background job is in progress. https://github.com/openebs/openebs/issues/2956
 
+- [Upgrade] Fixes an issue where upgrade scripts failed to work on Mac. https://github.com/openebs/openebs/pull/2952
+
 
 ### E2E Testing Updates
 - [New Test] Test case for verifying cStor Backup is gracefully handled if cstor-pool pod is terminated while the backup was in progress. https://github.com/mayadata-io/litmus/pull/175
@@ -114,6 +116,8 @@ For releases prior to 1.0, please refer to the respective release notes and upgr
 * From 1.5.0: Dumping cores has been disabled by default for cStor pool and NDM daemonset pods. This can be enabled by setting an ENV variable `ENABLE_COREDUMP` to `1`. The ENV setting can be added in cStor pool deployment for dumping core for cStor pool pod and the ENV setting can be added in ndm daemonset spec for dumping core for ndm daemonset pods.
 
 * From 1.6.0: None
+
+* From 1.7.0: None
 
 **Note:** As part of OpenEBS upgrade or installation, `maya-apiserver` pod will restart if NDM blockdevice CRDs are not created before the creation of `maya-apiserver`. https://github.com/openebs/maya/pull/1381
 
@@ -235,6 +239,8 @@ Upgrade of alpha features like cStor Pools using new schema (CSPC), cStor CSI Dr
 
 ### Support
 
-- [Slack community](https://openebs.org/community)
-  - Already signed up? Head to our discussions at [#openebs-users](https://openebs-community.slack.com/messages/openebs-users/)
+- [OpenEBS Slack community](https://slack.openebs.io)
+  - Already signed up? Head to our discussions at [#openebs-users](https://openebs-community.slack.com/messages/openebs-users/)
+- [Kubernetes Slack community](https://slack.k8s.io)
+  - Already signed up? Head to our discussions at [#openebs](https://kubernetes.slack.com/messages/openebs/)
 - Raise an [issue](https://github.com/openebs/openebs/issues)
