@@ -88,16 +88,20 @@ None
 
 - [New Test] Verify Jiva Volume Expansion. https://github.com/mayadata-io/litmus/pull/154
 
-- [Enhance Tests] Verify CSPC based cStor Pool configuration and volume provisioning via CSI Driver.
+- [New Test] Validate if the volume is remounted automatically after recovering from readonly state.(https://github.com/mayadata-io/litmus/pull/182)
+
+- [New Test] Validate if PDB is honored for CSPC cStor pool pods. (https://github.com/mayadata-io/litmus/pull/178)
+
+- [Enhance Tests] Verify CSPC based cStor Pool configuration and volume provisioning via CSI Driver. (https://github.com/mayadata-io/litmus/pull/173)
 
 
 ### E2E Platform Updates
 
 Automated end-to-end tests are executed using the GitLab runner. The following platforms were verified. 
 
-- Kubernetes 1.15, 1.16, 1.17 [[Test Runs](https://gitlab.openebs.ci/openebs/e2e-packet/pipelines/4399)]
-- OpenShift 4.2 [[Test Runs](https://gitlab.openebs100.io/openebs/e2e-openshift/pipelines/4431)]
-- Konvoy V1.2.3[[Test Runs](https://gitlab.openebs.ci/openebs/e2e-konvoy/pipelines/4425)]
+- Kubernetes 1.15, 1.16, 1.17 [[Test Runs](https://openebs.ci/development)]
+- OpenShift 4.2 [[Test Runs](https://gitlab.openebs100.io/openebs/e2e-openshift/pipelines/5797)]
+- Konvoy V1.2.3[[Test Runs](https://gitlab.openebs100.io/openebs/e2e-konvoy/pipelines/5803)]
 
 ### Backward Incompatibilities
 
