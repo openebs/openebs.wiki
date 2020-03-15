@@ -82,6 +82,9 @@ None
 
 - [Upgrade] Fixes an issue where upgrade scripts failed to work on Mac. https://github.com/openebs/openebs/pull/2952
 
+- [Docs] Replace the references from disk to block devices in Stateful application example yamls. https://github.com/openebs/openebs-docs/pull/752
+
+- [Docs] Add a new troubleshooting section to make OpenEBS work in a cluster configured with bridge network. https://github.com/openebs/openebs-docs/pull/758
 
 ### E2E Testing Updates
 - [New Test] Test case for verifying cStor Backup is gracefully handled if cstor-pool pod is terminated while the backup was in progress. https://github.com/mayadata-io/litmus/pull/175
