@@ -30,7 +30,7 @@ This release deprecates OpenEBS 0.7.x version. The steps to upgrade are [here](h
 
 - [cStor] Added support for configuring capacity threshold limit for a cStor Pool. The default threshold limit is set at 85%. The threshold setting has been introduced to avoid a scenario where pool capacity is fully utilized, resulting in failure of all kinds of operations - including pool expansion. With this release, the cStor Pool will be marked as read-only when the read-only threshold value is crossed. (https://github.com/openebs/libcstor/pull/43 https://github.com/openebs/cstor/pull/289 https://github.com/openebs/maya/pull/1623 https://github.com/openebs/maya/pull/1609 https://github.com/openebs/maya/pull/1624)
 
-  The threshold can be specifed in the SPC during the intilization as follows:
+  The threshold can be specifed in the SPC during the initialization as follows:
   ```
   spec:
     name: cstor-pool
@@ -202,8 +202,7 @@ For a more comprehensive list of open issues uncovered through e2e and community
 
 - The current version of OpenEBS cStor is not optimized for performance-sensitive applications.
 
-- LocalPV RawBlock volumes are not supported when the application container is running in privileged mode.
-Upgrade of alpha features like cStor Pools using new schema (CSPC), cStor CSI Driver, Jiva CSI Driver, MayaStor and ZFS Local PV are not supported.
+- Upgrade of alpha features like cStor Pools using new schema (CSPC), cStor CSI Driver, Jiva CSI Driver, MayaStor and ZFS Local PV are not supported.
 
 - A healthy volume(cStor or Jiva) which has a slow replica  due to disk slowness or has huge network latency can cause volume read-only. In this case, a write IO to that slow replica takes more than 15-30 seconds to communicate with its controller which might cause disconnection from the initiator.
 
