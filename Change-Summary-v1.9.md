@@ -1,0 +1,268 @@
+## Status: Due on 15-Apr-2020
+
+### Table of contents
+- [Security Vulnerabilities Fixed](#security-vulnerabilities-fixed)
+- [Breaking Changes](#breaking-changes)
+- [New Capabilities](#new-capabilities)
+- [Alpha Feature Updates](#alpha-feature-updates)
+- [Enhancements](#enhancements)
+- [Major Bug Fixes](#major-bug-fixes)
+- [E2E Testing Updates](#e2e-testing-updates)
+- [E2E Platform Updates](#e2e-platform-updates)
+- [Backward Incompatibilities](#backward-incompatibilities)
+- [Install](#install)
+- [Upgrade](#upgrade)
+- [Uninstall](#uninstall)
+- [Limitations / Known Issues](#limitations--known-issues)
+- [Support](#support)
+
+### Security Vulnerabilities Fixed
+
+OpenEBS v1.9 includes fixes to upgrade the alpine image version used by some of the OpenEBS containers from 3.6.5 to a more recent supported version. (Fixed in PRs: https://github.com/openebs/velero-plugin/pull/63, https://github.com/openebs/maya/pull/1660, https://github.com/openebs/external-storage/pull/111). Here is the list of OpenEBS containers that were upgraded: 
+- openebs/m-apiserver
+- openebs/provisioner-localpv
+- openebs/cspc-operator
+- openebs/m-upgrade
+- openebs/snapshot-controller
+- openebs/snapshot-provisioner
+- openebs/velero-plugin
+
+ 
+
+
+### Breaking Changes
+
+OpenEBS v1.9 release has made some changes to the way components are released or deployed. Please read this section to understand the impact on your tooling around OpenEBS.
+
+OpenEBS v1.9 includes the following critical fixes to Jiva Data Engine. 
+- The way Jiva volume-related Kubernetes objects like Jiva Target and Controller Deployment, Jiva Target Service will be deployed in OpenEBS namespace. This fix was required to enforce more restrictive and secure RBAC policies for OpenEBS Service Account. Ref: https://github.com/openebs/openebs/pull/2850. (Fixed in PR https://github.com/openebs/maya/pull/1636) 
+- Starting with v1.9, the Jiva Replicas will be provisioned using a different Kubernetes deployment object per node, instead of using a single Kubernetes deployment object with the required number of replicas. Splitting to individual replicas was required to enable users to take a faulty jiva replica from the cluster without causing restarts to the other two healthy replicas. If you need to remove a Jiva replica, you can either set the replicas=0 in the corresponding Kubernetes deployment object or delete the deployment object. If you need to add a new Jiva replica, you will have to create a new Kubernetes deployment with the same values as one of the healthy replicas, modify the node selector to specify the node on which new replica has to be scheduled and deploy it. 
+
+Please note Jiva volumes with older versions will continue to work even after the OpenEBS control plane was upgraded to v1.9. When you upgrade the Jiva volumes to 1.9.0, the OpenEBS upgrade will take care of moving the Jiva volume-related objects from PVC namespace to OpenEBS namespace, creating the multiple deployment objects for jiva replicas and on successful upgrade clear the older deployment objects in PVC namespace. (Fixed in PR https://github.com/openebs/maya/pull/1646)
+
+Note: If you are upgrading Jiva volumes from version 1.6 and 1.7. You must use these [pre-upgrade steps](https://github.com/openebs/charts/tree/master/scripts/jiva-tools) to check if your jiva volumes are impacted by (https://github.com/openebs/openebs/issues/2956). If they are, please reach out to us on [OpenEBS Slack] (https://openebs-community.slack.com/messages/openebs-users/)  or [Kubernetes Slack #openebs channel](https://kubernetes.slack.com/messages/openebs/) for helping you with the upgrade.
+
+This release deprecates OpenEBS 0.8.x version. The steps to upgrade are [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades).
+
+### New Capabilities
+
+- [cStor] Added support for configuring capacity threshold limit for a cStor Pool. The default threshold limit is set at 85%. The threshold setting has been introduced to avoid a scenario where pool capacity is fully utilized, resulting in failure of all kinds of operations - including pool expansion. With this release, the cStor Pool will be marked as read-only when the read-only threshold value is crossed. (https://github.com/openebs/libcstor/pull/43 https://github.com/openebs/cstor/pull/289 https://github.com/openebs/maya/pull/1623 https://github.com/openebs/maya/pull/1609 https://github.com/openebs/maya/pull/1624)
+
+  The threshold can be specifed in the SPC during the initialization as follows:
+  ```
+  spec:
+    name: cstor-pool
+    type: sparse
+    maxPools: 3
+    poolSpec:
+      poolType: striped
+      roThresholdLimit: 80
+  ```
+
+  For existing pools, the threshold value can be changed by modifying the value on the CSP. 
+
+  When the threshold limit is crossed and the pool is turned, the CSP will contain the following event. 
+  ```
+  Events:
+    Type     Reason                 Age                  From       Message
+    ----     ------                 ----                 ----       -------
+    Normal   Synced                 12m                  CStorPool  Received Resource create event
+    Normal   Synced                 12m (x2 over 12m)    CStorPool  Received Resource modify event
+    Normal   Created                12m                  CStorPool  Resource created successfully
+    Normal   Synced                 8m23s                CStorPool  Received Resource create event
+    Normal   Imported               8m22s                CStorPool  Resource imported successfully
+    Normal   Synced                 29s (x4 over 8m23s)  CStorPool  Received Resource modify event
+    Warning  PoolReadOnlyThreshold  21s                  CStorPool  Pool storage limit reached to threshold. Pool expansion is required to make it's replica RW
+
+  ```
+
+### Alpha Feature Updates
+
+- [ARM] Automated the generation of ARM containers for Jiva. https://github.com/openebs/jiva/pull/275
+
+- [ZFS Local PV] Enhanced the ZFS Local PV with the following capabilities:
+  - Added support for volume expansion. https://github.com/openebs/zfs-localpv/pull/51
+  - Added support to send call home metrics. https://github.com/openebs/zfs-localpv/pull/49
+
+- [cStor CSI volume] Enhanced the cStor CSI Driver and Pools based on the new schema with the following: 
+  - Added support to declaratively scale up or scale down the volume replicas. https://github.com/openebs/maya/pull/1613
+  - Proposal for migrating the alpha and beta schemas to v1. https://github.com/openebs/openebs/pull/2897 https://github.com/openebs/openebs/pull/2910
+
+
+### Enhancements
+
+None
+
+### Major Bug Fixes
+- [cStor] Fixes an issue where velero restore from scheduled backup fails due to a missed full backup during the first schedule. https://github.com/openebs/maya/pull/1622
+
+- [Jiva] Fixes an issue where Jiva volumes can end up with fsck and data loss due to node restart while space reclamation background job is in progress. https://github.com/openebs/openebs/issues/2956
+
+- [Upgrade] Fixes an issue where upgrade scripts failed to work on Mac. https://github.com/openebs/openebs/pull/2952
+
+- [Docs] Replace the references from disk to block devices in Stateful application example yamls. https://github.com/openebs/openebs-docs/pull/752
+
+- [Docs] Add a new troubleshooting section to make OpenEBS work in a cluster configured with bridge network. https://github.com/openebs/openebs-docs/pull/758
+
+### E2E Testing Updates
+- [New Test] Test case for verifying cStor Backup is gracefully handled if cstor-pool pod is terminated while the backup was in progress. https://github.com/mayadata-io/litmus/pull/175
+
+- [New Test] Verify ZFS Local PV snapshot and clone features. https://github.com/mayadata-io/litmus/pull/155
+
+- [New Test] Verify Jiva Volume Expansion. https://github.com/mayadata-io/litmus/pull/154
+
+- [New Test] Validate if the volume is remounted automatically after recovering from readonly state.(https://github.com/mayadata-io/litmus/pull/182)
+
+- [New Test] Validate if PDB is honored for CSPC cStor pool pods. (https://github.com/mayadata-io/litmus/pull/178)
+
+- [Enhance Tests] Verify CSPC based cStor Pool configuration and volume provisioning via CSI Driver. (https://github.com/mayadata-io/litmus/pull/173)
+
+
+### E2E Platform Updates
+
+Automated end-to-end tests are executed using the GitLab runner. The following platforms were verified. 
+
+- Kubernetes 1.15, 1.16, 1.17 [[Test Runs](https://openebs.ci/development)]
+- OpenShift 4.2 [[Test Runs](https://gitlab.openebs100.io/openebs/e2e-openshift/pipelines/5797)]
+- Konvoy V1.2.3[[Test Runs](https://gitlab.openebs100.io/openebs/e2e-konvoy/pipelines/5803)]
+
+### Backward Incompatibilities
+
+This release removes the support for managing volumes that are in OpenEBS 0.8.x version or earlier. Please upgrade your volumes in versions 0.8.2 or earlier to 1.0, before upgrading to this release
+
+For releases prior to 1.0, please refer to the respective release notes and upgrade steps.
+
+* From 1.0.0: None.
+
+* From 1.2:  If the status of CSP is either in `Init` or `PoolCreationFailed`, then `cstor-pool-mgmt` container in pool pod will attempt to create the pool. So, when there is a need to re-create pool for the same CSP due to ephemeral storage, CSP CR related to this pool needs to be edited to set `status.phase` as `Init`. As part of reconciliation, `cstor-pool-mgmt` container of pool pod will attempt to recreate the pool. Refer https://github.com/openebs/maya/pull/1401 for more details.
+
+* From 1.3.0: None
+
+* From 1.4.0: None
+
+* From 1.5.0: Dumping cores has been disabled by default for cStor pool and NDM daemonset pods. This can be enabled by setting an ENV variable `ENABLE_COREDUMP` to `1`. The ENV setting can be added in cStor pool deployment for dumping core for cStor pool pod and the ENV setting can be added in ndm daemonset spec for dumping core for ndm daemonset pods.
+
+* From 1.6.0, 1.7.0: OpenEBS v1.8 includes a critical fix (#2956) for Jiva volumes that are running in version 1.6 and 1.7. You must use these [pre-upgrade steps](https://github.com/openebs/charts/tree/master/scripts/jiva-tools) to check if your jiva volumes are impacted. If they are, please reach out to us on [OpenEBS Slack] (https://openebs-community.slack.com/messages/openebs-users/)  or [Kubernetes Slack #openebs channel](https://kubernetes.slack.com/messages/openebs/) for helping you with the upgrade.
+
+**Note:** As part of OpenEBS upgrade or installation, `maya-apiserver` pod will restart if NDM blockdevice CRDs are not created before the creation of `maya-apiserver`. https://github.com/openebs/maya/pull/1381
+
+### Install
+
+#### Prerequisite to install
+- Kubernetes 1.13+ is installed. If using Kubernetes 1.16+ then please use OpenEBS 1.4 and above.
+- Make sure that you run the below installation steps with cluster admin context. The installation will involve creating a new Service Account and assigning to OpenEBS components.
+- Make sure that [iSCSI Initiator](https://docs.openebs.io/docs/next/prerequisites.html) is installed on all the Kubernetes nodes.
+- Node-Disk-Manager (NDM) helps in discovering the devices attached to Kubernetes nodes, which can be used to create storage pools. If you like to exclude some of the disks from getting discovered, update the filters in [NDM Config Map](https://docs.openebs.io/docs/next/ugndm.html) to exclude paths before installing OpenEBS.
+- NDM runs as a privileged pod since it needs to access the device information. Please make the necessary changes to grant access to run in privileged mode. For example, when running in RHEL/CentOS, you may need to set the security context appropriately. Refer [Configuring OpenEBS with selinux=on](https://blog.openebs.io/configuring-openebs-to-run-with-security-enhanced-linux-1e5a90a91da2)
+
+#### Install using kubectl
+```
+kubectl apply -f https://openebs.github.io/charts/openebs-operator-1.8.0.yaml
+```
+#### Install using helm stable charts
+```
+helm repo update
+helm install --namespace openebs --name openebs stable/openebs --version 1.8.0
+```
+
+For more details refer to the documentation at https://docs.openebs.io/
+
+
+### Upgrade
+
+The steps to upgrade are [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades). Kubernetes Job-based upgrades to version 1.8 is supported only from 1.0 or higher and follow a similar process like earlier releases.
+- Upgrade OpenEBS Control Plane components.
+- Upgrade Jiva PVs to 1.8, one at a time
+- Upgrade CStor Pools to 1.8 and its associated Volumes, one at a time.
+
+For upgrading from releases prior to 1.0, please refer to the respective release upgrade [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades).
+
+### Uninstall
+
+The recommended steps to uninstall are: 
+
+- delete all the OpenEBS PVCs that were created
+- delete all the SPCs (in case of cStor)
+- ensure that no volume or pool pods are pending in terminating state `kubectl get pods -n <openebs namespace>`
+- ensure that no openebs cStor volume custom resources are present `kubectl get cvr -n <openebs namespace>`
+- delete all openebs related StorageClasses.
+- delete the openebs either via `helm purge` or `kubectl delete`
+  
+Uninstalling  OpenEBS doesn't automatically delete the CRDs that were created. If you would like to remove  CRDs and the associated objects completely, run the following commands:
+
+    kubectl delete crd castemplates.openebs.io
+    kubectl delete crd cstorpools.openebs.io
+    kubectl delete crd cstorvolumereplicas.openebs.io
+    kubectl delete crd cstorvolumes.openebs.io
+    kubectl delete crd runtasks.openebs.io
+    kubectl delete crd upgradetasks.openebs.io
+    kubectl delete crd storagepoolclaims.openebs.io
+    kubectl delete crd storagepools.openebs.io
+    kubectl delete crd volumesnapshotdatas.volumesnapshot.external-storage.k8s.io
+    kubectl delete crd volumesnapshots.volumesnapshot.external-storage.k8s.io
+    kubectl delete crd disks.openebs.io
+    kubectl delete crd blockdevices.openebs.io
+    kubectl delete crd blockdeviceclaims.openebs.io
+    kubectl delete crd cstorbackups.openebs.io
+    kubectl delete crd cstorrestores.openebs.io
+    kubectl delete crd cstorcompletedbackups.openebs.io
+    kubectl delete crd cstorvolumeclaims.openebs.io
+    kubectl delete crd cstorpoolclusters.openebs.io
+    kubectl delete crd cstorpoolinstances.openebs.io
+
+**Note:** As part of deleting the Jiva Volumes - OpenEBS launches scrub jobs for clearing data from the nodes. The completed jobs need to be cleared using the following command: 
+
+    kubectl delete jobs -l openebs.io/cas-type=jiva -n <namespace>
+
+### Limitations / Known Issues
+
+For a more comprehensive list of open issues uncovered through e2e and community testing, please refer to GitHub [open issues](https://github.com/openebs/openebs/labels/release-note%2Fopen). Here is a quick summary of common known issues. 
+
+- The current version of OpenEBS cStor is not optimized for performance-sensitive applications.
+
+- Upgrade of alpha features like cStor Pools using new schema (CSPC), cStor CSI Driver, Jiva CSI Driver, MayaStor and ZFS Local PV are not supported.
+
+- A healthy volume(cStor or Jiva) which has a slow replica  due to disk slowness or has huge network latency can cause volume read-only. In this case, a write IO to that slow replica takes more than 15-30 seconds to communicate with its controller which might cause disconnection from the initiator.
+
+- Over provisioning is enabled by default on cStor volumes. In case of application such as ElasticSearch, Postgresql  which uses `ext4` filesystem without unmap support and when a data is written and modified, `ext4` tends to use new blocks of storage without sending any delete (unmap) requests back to the underlying block storage - like cStor. This can be avoided by setting a configuration on storage class based on resource quota to set a limit on the sum of capacity allocated to all the PVCs to be within the available capacity of the underlying cStor Pools. Further details are tracked [here](https://github.com/openebs/openebs/issues/2855).
+
+- cStor volume will be offline when ReplicationFactor is not greater than 50% and then cStor volume will not come online automatically and then reconstructing data to recovered replicas. It requires manual steps to make the volume online and reconstruct the data to the replaced replicas from a healthy replica once the cStor volume is online.
+
+- If a pending PVC related to openebs-device StorageClass is deleted, there are chances of getting stale BDCs which ends up in consuming BDs. You have to manually delete the BDC to reclaim it.
+
+- In OpenShift 3.10 or above, NDM daemon set pods and NDM operators will not be upgraded if NDM daemon set's DESIRED count is not equal to the CURRENT count. This may happen if `nodeSelectors` have been used to deploy OpenEBS related pods OR if master/other nodes have been tainted in the k8s cluster.
+
+- Jiva Controller and Replica pods are stuck in Terminating state when any instability with the node or network happens and the only way to remove those containers is by using docker rm -f on the node. https://github.com/openebs/openebs/issues/2675
+
+- cStor Target or Pool pods can at times be stuck in a Terminating state. They will need to be manually cleaned up using kubectl delete with 0 sec grace period. Example: kubectl delete deploy -n openebs --force --grace-period=0
+
+- cStor pool pods can consume more memory when there is continuous load. This can cross the memory limit and cause pod evictions. It is recommended that you create cStor pools by setting the Memory limits and requests.
+
+- Jiva Volumes are not recommended if your use case requires snapshots and clone capabilities.
+
+- Jiva Replicas use a sparse file to store the data. When the application causes too many fragments (extents) to be created on the sparse file, the replica restart can cause replica to take longer time to get attached to the target. This issue was seen when there were 31K fragments created.
+
+- Volume Snapshots are dependent on the functionality provided by Kubernetes. The support is currently alpha. The only operations supported are:
+   - Create Snapshot, Delete Snapshot and Clone from a Snapshot. Creation of the Snapshot uses a reconciliation loop, which would mean that a Create Snapshot operation will be retried on failure until the Snapshot has been successfully created. This may not be a desirable option in cases where Point in Time snapshots are expected.
+
+- If you are using K8s version earlier than 1.12, in certain cases, it will be observed that when the node hosting the target pod is offline, the target pod can take more than 120 seconds to get rescheduled. This is because target pods are configured with Tolerations based on the Node Condition, and TaintNodesByCondition is available only from K8s 1.12. If running an earlier version, you may have to enable the alpha gate for TaintNodesByCondition. If there is an active load on the volume when the target pod goes offline, the volume will be marked as read-only.
+
+- If you are using K8s version 1.13 or later, that includes the checks on ephemeral storage limits on the Pods, there is a chance that OpenEBS cStor and Jiva pods can get evicted - because there are no ephemeral requests specified. To avoid this issue, you can specify the ephemeral storage requests in the storage class or storage pool claim. (https://github.com/openebs/openebs/issues/2294)
+
+- When the disks used by a cStor Pool are detached and reattached, the cStor Pool may miss detecting this event in certain scenarios. Manual intervention may be required to bring the cStor Pool online. (https://github.com/openebs/openebs/issues/2363)
+
+- When the underlying disks used by cStor or Jiva volumes are under disk pressure due to heavy IO load, and if the Replicas take longer than 60 seconds to process the IO, the Volumes will get into Read-Only state. In 0.8.1, logs have been added to the cStor and Jiva replicas to indicate if IO has longer latency. (https://github.com/openebs/openebs/issues/2337)
+
+- LocalPV RawBlock volumes are not supported when the application container is running in privileged mode.
+
+- Upgrade of alpha features like cStor Pools using new schema (CSPC), cStor CSI Driver, MayaStor and ZFS Local PV are not supported.
+
+- An application may go into read-only state during the Jiva upgrade if multipath support is enabled on the Nodes. It requires manual relogin of iscsi on the node where the application pod is running or scheduling of the application onto another node to make the application into running state.
+
+### Support
+
+- [OpenEBS Slack community](https://slack.openebs.io)
+  - Already signed up? Head to our discussions at [#openebs-users](https://openebs-community.slack.com/messages/openebs-users/)
+- [Kubernetes Slack community](https://slack.k8s.io)
+  - Already signed up? Head to our discussions at [#openebs](https://kubernetes.slack.com/messages/openebs/)
+- Raise an [issue](https://github.com/openebs/openebs/issues)
