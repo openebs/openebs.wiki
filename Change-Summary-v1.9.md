@@ -41,43 +41,86 @@ Please note Jiva volumes with older versions will continue to work even after th
 
 Note: If you are upgrading Jiva volumes from version 1.6 and 1.7. You must use these [pre-upgrade steps](https://github.com/openebs/charts/tree/master/scripts/jiva-tools) to check if your jiva volumes are impacted by [#2956](https://github.com/openebs/openebs/issues/2956). If they are, please reach out to us on [OpenEBS Slack](https://openebs-community.slack.com/messages/openebs-users/)  or [Kubernetes Slack #openebs channel](https://kubernetes.slack.com/messages/openebs/) for helping you with the upgrade.
 
+A minor change has been made in the way [OpenEBS Velero plugin](https://github.com/openebs/velero-plugin) container images are tagged. The container images will only have the OpenEBS version information as opposed to a combination of OpenEBS and Velero versions. For instance the v1.8 containers were tagged as `openebs/velerao-plugin:1.8.0-velero_1.0.0`. The v1.9 container will be just `openebs/velero-plugin:1.9.0`. This change was required as both products are progressing parallelly and the `openebs/velero-plugin` in the latest version can support multiple versions of [Velero](https://velero.io/). 
+
 This release deprecates OpenEBS 0.8.x version. The steps to upgrade are [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades).
 
 ### New Capabilities
 
-- [cStor] Added support for configuring capacity threshold limit for a cStor Pool. The default threshold limit is set at 85%. The threshold setting has been introduced to avoid a scenario where pool capacity is fully utilized, resulting in failure of all kinds of operations - including pool expansion. With this release, the cStor Pool will be marked as read-only when the read-only threshold value is crossed. (https://github.com/openebs/libcstor/pull/43 https://github.com/openebs/cstor/pull/289 https://github.com/openebs/maya/pull/1623 https://github.com/openebs/maya/pull/1609 https://github.com/openebs/maya/pull/1624)
-
-  The threshold can be specifed in the SPC during the initialization as follows:
+- **[cStor]** Support for creating local snapshots on cStor volumes and restoring or creating a clone of the cStor volume into a different namespace within the same clusters. (Fixed in PRs: [#maya/1575](https://github.com/openebs/maya/pull/1575), [#velero-plugin/53](https://github.com/openebs/velero-plugin/pull/53)).
+  
+  This feature enables the users to run storage optimized CI/CD, allowing users to take a snapshot of volumes in one namespace (say production) and clone those volumes into another namespace (say staging). The cloned volume will not incur any additional capacity overhead as it makes refers to the same blocks as the source volume.
+  
+  To use this feature you need to have Velero 1.3.0 or above installed. You can instruct velero to create cstor local snapshots by specifying “local” in the VolumeSnapshotLocation CR as follows:
   ```
   spec:
-    name: cstor-pool
-    type: sparse
-    maxPools: 3
-    poolSpec:
-      poolType: striped
-      roThresholdLimit: 80
+    provider: openebs.io/cstor-blockstore
+    config:
+      namespace: <OPENEBS_NAMESPACE>
+      local: "true"
+  ```
+  For more details please refer to this [doc](https://github.com/openebs/velero-plugin/blob/master/README.md). 
+ 
+- **[Upgrade]** Support for upgrading multiple volumes. (Fixed in PR [#maya/1655](https://github.com/openebs/maya/pull/1655)).
+  
+  The upgrade job spec allows for specifying a variable number of volume names as the last parameter as follows:
+  ```
+   spec:
+      # VERIFY the value of serviceAccountName is pointing to service account
+      # created within openebs namespace. Use the non-default account.
+      # by running `kubectl get sa -n <openebs-namespace>`
+      serviceAccountName: openebs-maya-operator
+      containers:
+      - name:  upgrade
+        args:
+        - "jiva-volume"
+        # --from-version is the current version of the volume
+        - "--from-version=1.6.0"
+        # --to-version is the version desired upgrade version
+        - "--to-version=1.9.0"
+        #List of valid Jiva Peristent Volume names. 
+        - "pvc-713e3bb6-afd2-11e9-8e79-42010a800065"
+        - "pvc-02320288-22c8-44d4-b5a1-fc37acf2c597"
   ```
 
-  For existing pools, the threshold value can be changed by modifying the value on the CSP. 
-
-  When the threshold limit is crossed and the pool is turned, the CSP will contain the following event. 
-  ```
-  Events:
-    Type     Reason                 Age                  From       Message
-    ----     ------                 ----                 ----       -------
-    Normal   Synced                 12m                  CStorPool  Received Resource create event
-    Normal   Synced                 12m (x2 over 12m)    CStorPool  Received Resource modify event
-    Normal   Created                12m                  CStorPool  Resource created successfully
-    Normal   Synced                 8m23s                CStorPool  Received Resource create event
-    Normal   Imported               8m22s                CStorPool  Resource imported successfully
-    Normal   Synced                 29s (x4 over 8m23s)  CStorPool  Received Resource modify event
-    Warning  PoolReadOnlyThreshold  21s                  CStorPool  Pool storage limit reached to threshold. Pool expansion is required to make it's replica RW
-
-  ```
-
+- **[Local PV]** Support for pre-selecting and reserving a group of block devices in the cluster to be used for a specific data engine or to a workload. NDM has added the capability to allow users to group the block devices using a reserved label key called `openebs.io/block-device-tag`. NDM will allocate the tagged devices to only those BDCs that come with a matching device tag value. (Fixed in [#ndm/397](https://github.com/openebs/node-disk-manager/pull/397), [#ndm/400](https://github.com/openebs/node-disk-manager/pull/400), [#maya/1647](https://github.com/openebs/maya/pull/1647), [#maya/1648](https://github.com/openebs/maya/pull/1648) ).
+  
+  This feature allows users to specify the block devices that can be only used with Local PV or with only cStor and so forth.
+  
+  For example, User can make use of this feature to dedicate a set of devices to be used for mongodb Local PVs as follows:
+  - Tag the required block devices across different nodes with a unique value like `openebs.io/block-device-tag=mongo`
+  - Create a new Local PV (device) StorageClass and instruct the provisioner to claim the block devices tagged with the desired tag value as follows:
+    ```
+    ---
+    apiVersion: storage.k8s.io/v1
+    kind: StorageClass
+    metadata:
+      name: openebs-device-mongo
+      annotations:
+        openebs.io/cas-type: local
+        cas.openebs.io/config: |
+          - name: StorageType
+            value: "device"
+          - name: BlockDeviceTag
+            value: "Mongo"
+    provisioner: openebs.io/local
+    volumeBindingMode: WaitForFirstConsumer
+    reclaimPolicy: Delete
+    ---
+    ```
+ 
 ### Alpha Feature Updates
 
-- [ARM] Automated the generation of ARM containers for Jiva. https://github.com/openebs/jiva/pull/275
+- [ARM] Automated the generation of ARM containers for Jiva, Local PV and cStor Data Engines and corresponding Data Plane. In the previous releases, the generation of NDM and Jiva arm images were automated. 
+  - cStor [#cstor/296](https://github.com/openebs/cstor/pull/296),[#istgt/310](https://github.com/openebs/istgt/pull/310)
+  - Control Plane [#external-storage/107](https://github.com/openebs/external-storage/pull/107), [#maya/1650](https://github.com/openebs/maya/pull/1650)
+  - Velero Plugin [#velero-plugin/61](https://github.com/openebs/velero-plugin/pull/61)
+
+- [PowerPC] Enable creation of Local PV Provisioner and Jiva images for PowerPC architecture. The previous releases include fixes for generating PowerPC NDM images.
+  - Jiva [#jiva/279](https://github.com/openebs/jiva/pull/279)
+  - Local PV Provisioner [#maya/1632](https://github.com/openebs/maya/pull/1632)
+
+
 
 - [ZFS Local PV] Enhanced the ZFS Local PV with the following capabilities:
   - Added support for volume expansion. https://github.com/openebs/zfs-localpv/pull/51
