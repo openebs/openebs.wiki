@@ -18,7 +18,7 @@
 
 ### Security Vulnerabilities Fixed
 
-OpenEBS v1.9 includes fixes to upgrade the alpine image version used by some of the OpenEBS containers from 3.6.5 to a more recent supported version. (Fixed in PRs: https://github.com/openebs/velero-plugin/pull/63, https://github.com/openebs/maya/pull/1660, https://github.com/openebs/external-storage/pull/111). Here is the list of OpenEBS containers that were upgraded: 
+OpenEBS v1.9 includes fixes to upgrade the alpine image version used by some of the OpenEBS containers from 3.6.5 to a more recent supported version. (Fixed in PRs: [#velero-plugin/63](https://github.com/openebs/velero-plugin/pull/63), [#maya/1660](https://github.com/openebs/maya/pull/1660), [#external-storage/111](https://github.com/openebs/external-storage/pull/111)). Here is the list of OpenEBS containers that were upgraded: 
 - openebs/m-apiserver
 - openebs/provisioner-localpv
 - openebs/cspc-operator
@@ -27,20 +27,19 @@ OpenEBS v1.9 includes fixes to upgrade the alpine image version used by some of 
 - openebs/snapshot-provisioner
 - openebs/velero-plugin
 
- 
-
-
 ### Breaking Changes
 
 OpenEBS v1.9 release has made some changes to the way components are released or deployed. Please read this section to understand the impact on your tooling around OpenEBS.
 
-OpenEBS v1.9 includes the following critical fixes to Jiva Data Engine. 
-- The way Jiva volume-related Kubernetes objects like Jiva Target and Controller Deployment, Jiva Target Service will be deployed in OpenEBS namespace. This fix was required to enforce more restrictive and secure RBAC policies for OpenEBS Service Account. Ref: https://github.com/openebs/openebs/pull/2850. (Fixed in PR https://github.com/openebs/maya/pull/1636) 
+OpenEBS v1.9 includes the following critical fixes to Jiva Data Engine.
+
+- The way Jiva volume-related Kubernetes objects like Jiva Target and Controller Deployment, Jiva Target Service will be deployed in OpenEBS namespace. This fix was required to enforce more restrictive and secure RBAC policies for OpenEBS Service Account. Ref: [#2850](https://github.com/openebs/openebs/pull/2850). (Fixed in PR [maya#1636](https://github.com/openebs/maya/pull/1636)) 
+
 - Starting with v1.9, the Jiva Replicas will be provisioned using a different Kubernetes deployment object per node, instead of using a single Kubernetes deployment object with the required number of replicas. Splitting to individual replicas was required to enable users to take a faulty jiva replica from the cluster without causing restarts to the other two healthy replicas. If you need to remove a Jiva replica, you can either set the replicas=0 in the corresponding Kubernetes deployment object or delete the deployment object. If you need to add a new Jiva replica, you will have to create a new Kubernetes deployment with the same values as one of the healthy replicas, modify the node selector to specify the node on which new replica has to be scheduled and deploy it. 
 
-Please note Jiva volumes with older versions will continue to work even after the OpenEBS control plane was upgraded to v1.9. When you upgrade the Jiva volumes to 1.9.0, the OpenEBS upgrade will take care of moving the Jiva volume-related objects from PVC namespace to OpenEBS namespace, creating the multiple deployment objects for jiva replicas and on successful upgrade clear the older deployment objects in PVC namespace. (Fixed in PR https://github.com/openebs/maya/pull/1646)
+Please note Jiva volumes with older versions will continue to work even after the OpenEBS control plane was upgraded to v1.9. When you upgrade the Jiva volumes to 1.9.0, the OpenEBS upgrade will take care of moving the Jiva volume-related objects from PVC namespace to OpenEBS namespace, creating the multiple deployment objects for jiva replicas and on successful upgrade clear the older deployment objects in PVC namespace. (Fixed in PR [#maya/1646](https://github.com/openebs/maya/pull/1646))
 
-Note: If you are upgrading Jiva volumes from version 1.6 and 1.7. You must use these [pre-upgrade steps](https://github.com/openebs/charts/tree/master/scripts/jiva-tools) to check if your jiva volumes are impacted by (https://github.com/openebs/openebs/issues/2956). If they are, please reach out to us on [OpenEBS Slack] (https://openebs-community.slack.com/messages/openebs-users/)  or [Kubernetes Slack #openebs channel](https://kubernetes.slack.com/messages/openebs/) for helping you with the upgrade.
+Note: If you are upgrading Jiva volumes from version 1.6 and 1.7. You must use these [pre-upgrade steps](https://github.com/openebs/charts/tree/master/scripts/jiva-tools) to check if your jiva volumes are impacted by [#2956](https://github.com/openebs/openebs/issues/2956). If they are, please reach out to us on [OpenEBS Slack](https://openebs-community.slack.com/messages/openebs-users/)  or [Kubernetes Slack #openebs channel](https://kubernetes.slack.com/messages/openebs/) for helping you with the upgrade.
 
 This release deprecates OpenEBS 0.8.x version. The steps to upgrade are [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades).
 
