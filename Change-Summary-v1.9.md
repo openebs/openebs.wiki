@@ -172,18 +172,18 @@ OpenEBS v1.9 deprecates the OpenEBS 0.8.x version. The steps to upgrade are [her
 
 
 ### E2E Testing Updates
-- [New Test] Test case for verifying cStor Backup is gracefully handled if cstor-pool pod is terminated while the backup was in progress. https://github.com/mayadata-io/litmus/pull/175
-
-- [New Test] Verify ZFS Local PV snapshot and clone features. https://github.com/mayadata-io/litmus/pull/155
-
-- [New Test] Verify Jiva Volume Expansion. https://github.com/mayadata-io/litmus/pull/154
-
-- [New Test] Validate if the volume is remounted automatically after recovering from read-only state. (https://github.com/mayadata-io/litmus/pull/182)
-
-- [New Test] Validate if PDB is honored for CSPC cStor pool pods. (https://github.com/mayadata-io/litmus/pull/178)
-
-- [Enhance Tests] Verify CSPC based cStor Pool configuration and volume provisioning via CSI Driver. (https://github.com/mayadata-io/litmus/pull/173)
-
+- [New Test] Verify cStor local snapshot and clone. 
+- [New Test] Verify scaling up/down of cStorVolumeReplicas (with CSPC)
+- [New Test] Verify that cStor pool is marked as read-only once it reaches roThresholdLimit
+- [New Test] Verify ZFS Local Volume editable parameters can be modified after volume is provisioned. 
+- [New Test] Verify ZFS Local Volume snapshot and clone
+- [Enhance Test] Verify that cStor local copy of snapshot is deleted after having successfully migrated to a remote location
+- [Enhance Test] Certify Backup and Restore with Velero v1.3.0
+- [Enhance Test] Verify that cStor backup succeeds with chaos(restart) injected into openebs-apiserver while the backup is in progress. 
+- [Enhance Test] Verify that Jiva Kubernetes objects are deployed in OpenEBS Namespace
+- [Verify] ZFS Local PV data consistency tests with docker runtime restarts. 
+- [Verify] Bulk volume upgrade
+- [Verify] Provisioning of cStor Volumes with waitForFirstConsumer enabled. 
 
 ### E2E Platform Updates
 
