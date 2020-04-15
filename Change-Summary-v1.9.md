@@ -172,18 +172,18 @@ OpenEBS v1.9 deprecates the OpenEBS 0.8.x version. The steps to upgrade are [her
 
 
 ### E2E Testing Updates
-- [New Test] Verify cStor local snapshot and clone. 
-- [New Test] Verify scaling up/down of cStorVolumeReplicas (with CSPC)
-- [New Test] Verify that cStor pool is marked as read-only once it reaches roThresholdLimit
-- [New Test] Verify ZFS Local Volume editable parameters can be modified after volume is provisioned. 
-- [New Test] Verify ZFS Local Volume snapshot and clone
-- [Enhance Test] Verify that cStor local copy of snapshot is deleted after having successfully migrated to a remote location
-- [Enhance Test] Certify Backup and Restore with Velero v1.3.0
-- [Enhance Test] Verify that cStor backup succeeds with chaos(restart) injected into openebs-apiserver while the backup is in progress. 
-- [Enhance Test] Verify that Jiva Kubernetes objects are deployed in OpenEBS Namespace
-- [Verify] ZFS Local PV data consistency tests with docker runtime restarts. 
-- [Verify] Bulk volume upgrade
-- [Verify] Provisioning of cStor Volumes with waitForFirstConsumer enabled. 
+- [New Test] Verify Velero backup and restore using local snapshot. [openebs/e2e-tests#211](https://github.com/openebs/e2e-tests/pull/211)
+- [New Test] Verify scaling up/down of cStorVolumeReplicas (with CSPC). [openebs/e2e-tests#217](https://github.com/openebs/e2e-tests/pull/217), [openebs/e2e-tests#220](https://github.com/openebs/e2e-tests/pull/220)
+- [New Test] Verify that cStor pool is marked as read-only once it reaches roThresholdLimit. [openebs/e2e-tests#232](https://github.com/openebs/e2e-tests/pull/232)
+- [New Test] Verify ZFS Local Volume editable parameters can be modified after volume is provisioned. [openebs/e2e-tests#236](https://github.com/openebs/e2e-tests/pull/236)
+- [New Test] Verify ZFS Local Volume snapshot and clone. [openebs/e2e-tests#155](https://github.com/openebs/e2e-tests/pull/155)
+- [Enhance Test] Verify that cStor local copy of snapshot is deleted after having successfully migrated to remote location. [openebs/e2e-tests#211](https://github.com/openebs/e2e-tests/pull/211)
+- [Enhance Test] Certify Backup and Restore with Velero v1.3.0. [openebs/e2e-tests#211](https://github.com/openebs/e2e-tests/pull/211)
+- [Enhance Test] Verify that cStor backup succeeds with choas(restart) injected into openebs-apiserver while backup is in progress. [openebs/e2e-tests#211](https://github.com/openebs/e2e-tests/pull/211)
+- [Enhance Test] Verify that Jiva Kubernetes objects are deployed in OpenEBS Namespace. [openebs/e2e-tests#241](https://github.com/openebs/e2e-tests/pull/241), [openebs/e2e-tests#238](https://github.com/openebs/e2e-tests/pull/238)
+- [Verify] ZFS Local PV data consistency tests with docker runtime restarts.
+- [Verify] Bulk volume upgrade.
+- [Verify] Provisioning of cStor Volumes with waitForFirstConsumer enabled.
 
 ### E2E Platform Updates
 
