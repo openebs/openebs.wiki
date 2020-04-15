@@ -111,24 +111,23 @@ This release deprecates OpenEBS 0.8.x version. The steps to upgrade are [here](h
  
 ### Alpha Feature Updates
 
-- [ARM] Automated the generation of ARM containers for Jiva, Local PV and cStor Data Engines and corresponding Data Plane. In the previous releases, the generation of NDM and Jiva arm images were automated. 
+- **[Support for ARM]** Automated the generation of ARM containers for Jiva, Local PV and cStor Data Engines and corresponding Data Plane. In the previous releases, the generation of NDM and Jiva arm images were automated. 
   - cStor [#cstor/296](https://github.com/openebs/cstor/pull/296),[#istgt/310](https://github.com/openebs/istgt/pull/310)
   - Control Plane [#external-storage/107](https://github.com/openebs/external-storage/pull/107), [#maya/1650](https://github.com/openebs/maya/pull/1650)
-  - Velero Plugin [#velero-plugin/61](https://github.com/openebs/velero-plugin/pull/61)
+  - OpenEBS Velero Plugin [#velero-plugin/61](https://github.com/openebs/velero-plugin/pull/61)
 
-- [PowerPC] Enable creation of Local PV Provisioner and Jiva images for PowerPC architecture. The previous releases include fixes for generating PowerPC NDM images.
+- **[Support for PowerPC]** Enable creation of Local PV Provisioner and Jiva images for PowerPC architecture. The previous releases include fixes for generating PowerPC NDM images.
   - Jiva [#jiva/279](https://github.com/openebs/jiva/pull/279)
   - Local PV Provisioner [#maya/1632](https://github.com/openebs/maya/pull/1632)
 
+- **[ZFS Local PV]** Enhanced the ZFS Local PV with the following capabilities and fixes:
+  - Enhanced the ZFS Local PV custom resources by grouping the CRDs under zfs.openebs.io. If you are running v0.5 or earlier versions of ZFS Local PV, you can use the migrate script, to move the CRs to the new group. [openebs/zfs-localpv#70](https://github.com/openebs/zfs-localpv/pull/70), [openebs/zfs-localpv#73](https://github.com/openebs/zfs-localpv/pull/73)
+  - Enhanced the ZFS Local Persistent Volume spec to include the zpool information. [openebs/zfs-localpv#80](https://github.com/openebs/zfs-localpv/pull/80)
+  - Fixes an issue with the cloning of XFS formatted volumes. [#openebs/zfs-localpv#64](https://github.com/openebs/zfs-localpv/pull/64)
+  - Fixes an issue with volume creation failure due to outdated glibc. [openebs/zfs-localpv#68](https://github.com/openebs/zfs-localpv/pull/68)
+  - Fixes an issue with the failure of deleting a ZFS Local PV, if the ZFS dataset was already unmounted. [openebs/zfs-localpv#78](https://github.com/openebs/zfs-localpv/pull/78)
 
-
-- [ZFS Local PV] Enhanced the ZFS Local PV with the following capabilities:
-  - Added support for volume expansion. https://github.com/openebs/zfs-localpv/pull/51
-  - Added support to send call home metrics. https://github.com/openebs/zfs-localpv/pull/49
-
-- [cStor CSI volume] Enhanced the cStor CSI Driver and Pools based on the new schema with the following: 
-  - Added support to declaratively scale up or scale down the volume replicas. https://github.com/openebs/maya/pull/1613
-  - Proposal for migrating the alpha and beta schemas to v1. https://github.com/openebs/openebs/pull/2897 https://github.com/openebs/openebs/pull/2910
+- **[cStor]** Enhanced the cStorVolumeReplica Status to include information about snapshots that are currently available and missing on the replica. When a node on which a cStor Pool (and its replicas) is restarted or the cStor Pool pod is restarted, it is possible to have missing snapshots. Once the cStor Pool is online, it will start rebuilding the missing snapshots from other healthy replicas. This feature can be enabled by setting the environment variable `REBUILD_ESTIMATES` to `true` on cStor pool management pod. The default value is false. [openebs/maya#1641](https://github.com/openebs/maya/pull/1641),[openebs/maya#1639](https://github.com/openebs/maya/pull/1639),[openebs/libcstor#49](https://github.com/openebs/libcstor/pull/49),[openebs/cstor#295](https://github.com/openebs/cstor/pull/295)
 
 
 ### Enhancements
