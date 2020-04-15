@@ -159,9 +159,18 @@ OpenEBS v1.9 deprecates the OpenEBS 0.8.x version. The steps to upgrade are [her
     provider: openebs.io/cstor-blockstore
   ```
 
-
 ### Major Bug Fixes
 - [cStor] Fixes an issue where the Backup of cStor volumes with 50G or higher capacity to MinIO or AWS can fail. [openebs/velero-plugin#55](https://github.com/openebs/velero-plugin/pull/55).
+- [cStor] Fixes an issue where a cStor object can be deleted by user even when it has cStorVolumeReplicas. [openebs/maya#1635](https://github.com/openebs/maya/pull/1635).
+- [Jiva] Fixes an issue where Jiva replica can fail to initialize due to partially written metadata file, caused by node/pod restart. [openebs/jiva#286](https://github.com/openebs/jiva/pull/286).
+- [Jiva] Fixes an issue where Jiva used capacity metric can report incorrect value if one of the replicas is in rebuilding state. [openebs/jiva#287](https://github.com/openebs/jiva/pull/287)
+- [Jiva] Fixes an issue where the error message returned by the API call was not printed into logs. [openebs/jiva#289](https://github.com/openebs/jiva/pull/289).
+- [Jiva] Fixes an issue where Jiva cleanup jobs were not scheduled due to nodes being tainted. [openebs/maya#1668](https://github.com/openebs/maya/pull/1668).
+- [NDM] Fixes an issue where labels added to BlockDevices were not retained for NDM pod is restarted. [node-disk-manager#394](https://github.com/openebs/node-disk-manager/pull/394).
+- [Local PV] Fixes an issue that prefixed the logs from Local PV provisioner with `cstor`. [openebs/maya#1638](https://github.com/openebs/maya/pull/1638).
+- [Local PV] Fixes a panic in Local PV provisioner, while processing a PV delete request with a hostname that is no longer present in the cluster. [openebs/maya#1662](https://github.com/openebs/maya/pull/1662).
+
+
 
 ### E2E Testing Updates
 - [New Test] Test case for verifying cStor Backup is gracefully handled if cstor-pool pod is terminated while the backup was in progress. https://github.com/mayadata-io/litmus/pull/175
@@ -170,7 +179,7 @@ OpenEBS v1.9 deprecates the OpenEBS 0.8.x version. The steps to upgrade are [her
 
 - [New Test] Verify Jiva Volume Expansion. https://github.com/mayadata-io/litmus/pull/154
 
-- [New Test] Validate if the volume is remounted automatically after recovering from readonly state.(https://github.com/mayadata-io/litmus/pull/182)
+- [New Test] Validate if the volume is remounted automatically after recovering from read-only state. (https://github.com/mayadata-io/litmus/pull/182)
 
 - [New Test] Validate if PDB is honored for CSPC cStor pool pods. (https://github.com/mayadata-io/litmus/pull/178)
 
