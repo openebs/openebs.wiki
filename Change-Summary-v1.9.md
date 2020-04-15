@@ -99,9 +99,9 @@ OpenEBS v1.9 deprecates the OpenEBS 0.8.x version. The steps to upgrade are [her
  
 ### Alpha Feature Updates
 
-- **[Support for ARM images]** Automated the generation of ARM containers for Jiva, Local PV and cStor Data Engines and corresponding Control Plane components. (In the previous releases, the generation of NDM and Jiva arm images were automated.) 
+- **[Support for ARM images]** Automated the generation of ARM containers for Local PV, cStor and corresponding Control Plane components. (In the previous releases, the generation of NDM and Jiva arm images were automated.) 
   - cStor [openebs/cstor#296](https://github.com/openebs/cstor/pull/296),[openebs/istgt#310](https://github.com/openebs/istgt/pull/310)
-  - Control Plane [openebs/external-storage#107](https://github.com/openebs/external-storage/pull/107), [openebs/maya#1650](https://github.com/openebs/maya/pull/1650)
+  - Local PV Provsioner and Control Plane [openebs/external-storage#107](https://github.com/openebs/external-storage/pull/107), [openebs/maya#1650](https://github.com/openebs/maya/pull/1650)
   - OpenEBS Velero Plugin [openebs/velero-plugin#61](https://github.com/openebs/velero-plugin/pull/61)
 
 - **[Support for PowerPC images]** Build scripts for generating Local PV Provisioner and Jiva images for PowerPC are included in this release. (The previous releases include fixes for generating PowerPC NDM images).
@@ -165,7 +165,7 @@ OpenEBS v1.9 deprecates the OpenEBS 0.8.x version. The steps to upgrade are [her
 - [Jiva] Fixes an issue where Jiva used capacity metric can report incorrect value if one of the replicas is in rebuilding state. [openebs/jiva#287](https://github.com/openebs/jiva/pull/287)
 - [Jiva] Fixes an issue where the error message returned by the API call was not printed into logs. [openebs/jiva#289](https://github.com/openebs/jiva/pull/289).
 - [Jiva] Fixes an issue where Jiva cleanup jobs were not scheduled due to nodes being tainted. [openebs/maya#1668](https://github.com/openebs/maya/pull/1668).
-- [NDM] Fixes an issue where labels added to BlockDevices were not retained for NDM pod is restarted. [node-disk-manager#394](https://github.com/openebs/node-disk-manager/pull/394).
+- [NDM] Fixes an issue where labels and annotations added to BlockDevices were not retained for NDM pod is restarted. [node-disk-manager#394](https://github.com/openebs/node-disk-manager/pull/394).
 - [Local PV] Fixes an issue that prefixed the logs from Local PV provisioner with `cstor`. [openebs/maya#1638](https://github.com/openebs/maya/pull/1638).
 - [Local PV] Fixes a panic in Local PV provisioner, while processing a PV delete request with a hostname that is no longer present in the cluster. [openebs/maya#1662](https://github.com/openebs/maya/pull/1662).
 
