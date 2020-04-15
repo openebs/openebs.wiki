@@ -138,19 +138,30 @@ OpenEBS v1.9 deprecates the OpenEBS 0.8.x version. The steps to upgrade are [her
 
   _Note that this enhancement can impact your tooling around OpenEBS Jiva Volumes. Please contact [support](#support) if you need further help in understanding this change._
 
+- [NDM] Support for querying additional device attributes like drive type, logical block size, physical block size, and hardware sector size and save them to the BlockDevice CR. (Fixed in PRs [openebs/node-disk-manager#388](https://github.com/openebs/node-disk-manager/pull/388), [openebs/node-disk-manager#375](https://github.com/openebs/node-disk-manager/pull/375) ).
 
+- [cStor] Support for re-claiming the capacity on the cStor Pools, by deleting the snapshots that have been successfully backed up to a remote location. After every successful remote backup, OpenEBS will check if any of the older backup copies maintained locally can be deleted and will proceed to delete them. [openebs/maya#1644](https://github.com/openebs/maya/pull/1644), [openebs/velero-plugin#57](https://github.com/openebs/velero-plugin/pull/57)
+
+- [cStor] Support for configuring the chunk size for transferring the cStor snapshot to remote S3 compatible backup locations like AWS S3 or MinIO. [openebs/velero-plugin#55](https://github.com/openebs/velero-plugin/pull/55).
+
+  This feature can be used to set higher values for the chunk size to make the transfers faster. (Default value is determined automatically based on the size of the snapshot to be transferred). 
+  
+  To configure custom chunk size, use the parameter `multiPartChunkSize` in `VolumeSnapshotLocations` as follows:
+  ```
+  spec:
+    config:
+      bucket: velero
+      multiPartChunkSize: 10Mi
+      provider: aws
+      region: minio
+      s3ForcePathStyle: "true"
+      s3Url: http://minio.velero.svc:9000
+    provider: openebs.io/cstor-blockstore
+  ```
 
 
 ### Major Bug Fixes
-- [cStor] Fixes an issue where velero restore from scheduled backup fails due to a missed full backup during the first schedule. https://github.com/openebs/maya/pull/1622
-
-- [Jiva] Fixes an issue where Jiva volumes can end up with fsck and data loss due to node restart while space reclamation background job is in progress. https://github.com/openebs/openebs/issues/2956
-
-- [Upgrade] Fixes an issue where upgrade scripts failed to work on Mac. https://github.com/openebs/openebs/pull/2952
-
-- [Docs] Replace the references from disk to block devices in Stateful application example yamls. https://github.com/openebs/openebs-docs/pull/752
-
-- [Docs] Add a new troubleshooting section to make OpenEBS work in a cluster configured with bridge network. https://github.com/openebs/openebs-docs/pull/758
+- [cStor] Fixes an issue where the Backup of cStor volumes with 50G or higher capacity to MinIO or AWS can fail. [openebs/velero-plugin#55](https://github.com/openebs/velero-plugin/pull/55).
 
 ### E2E Testing Updates
 - [New Test] Test case for verifying cStor Backup is gracefully handled if cstor-pool pod is terminated while the backup was in progress. https://github.com/mayadata-io/litmus/pull/175
