@@ -115,7 +115,11 @@ OpenEBS v1.9 deprecates the OpenEBS 0.8.x version. The steps to upgrade are [her
   - Fixes an issue with volume creation failure due to outdated glibc. [openebs/zfs-localpv#68](https://github.com/openebs/zfs-localpv/pull/68)
   - Fixes an issue with the failure of deleting a ZFS Local PV, if the ZFS dataset was already unmounted. [openebs/zfs-localpv#78](https://github.com/openebs/zfs-localpv/pull/78)
 
-- **[cStor]** Enhanced the cStorVolumeReplica Status to include information about snapshots that are currently available and missing on the replica. When a node on which a cStor Pool (and its replicas) is restarted or the cStor Pool pod is restarted, it is possible to have missing snapshots. Once the cStor Pool is online, it will start rebuilding the missing snapshots from other healthy replicas. This feature can be enabled by setting the environment variable `REBUILD_ESTIMATES` to `true` on cStor pool management pod. The default value is false. [openebs/maya#1641](https://github.com/openebs/maya/pull/1641),[openebs/maya#1639](https://github.com/openebs/maya/pull/1639),[openebs/libcstor#49](https://github.com/openebs/libcstor/pull/49),[openebs/cstor#295](https://github.com/openebs/cstor/pull/295)
+- **[cStor]** Enhanced the cStorVolumeReplica Status to include information about snapshots that are currently available and missing on the replica.  (Fixed in PRs [openebs/maya#1641](https://github.com/openebs/maya/pull/1641), [openebs/maya#1639](https://github.com/openebs/maya/pull/1639), [openebs/libcstor#49](https://github.com/openebs/libcstor/pull/49), [openebs/cstor#295](https://github.com/openebs/cstor/pull/295)).
+  
+  This feature can be enabled by setting the environment variable `REBUILD_ESTIMATES` to `true` on cStor pool management deployment. The default value is false. When enabled, the cStorVolumeReplic will contain available snapshot under `status.snapshots` and missing snapshots under `status.pendingSnapshots`
+
+  `status.pendingSnapshots` will include snapshots, only when the cStorVolumeReplica is under `rebuilding` phase due to either it is a new replica or it is recovering from a node restart or a pod restart or a network loss event. 
 
 
 ### Enhancements
