@@ -124,27 +124,21 @@ OpenEBS v1.9 deprecates the OpenEBS 0.8.x version. The steps to upgrade are [her
 
 ### Enhancements
 
-components are released or deployed. Please read this section to understand the impact on your tooling around OpenEBS.
+- [Jiva] Enhanced the Jiva data engine to create Jiva volume-related Kubernetes objects like Jiva Target and Controller Deployment, Jiva Target Service in OpenEBS namespace.
+  
+  In earlier versions, Jiva related objects were created in PVC namespace, which required an administrator to grant full privileges to the OpenEBS service account across all namespace. Restricting the creation of the objects only under the OpenEBS namespace will help [tighten RBAC policies for OpenEBS Service Account](https://github.com/openebs/openebs/pull/2850). 
 
-OpenEBS v1.9 includes the following critical fixes to Jiva Data Engine.
+  In addition to moving the objects to OpenEBS namespace, a change has been made to create separate Kubernetes Deployment objects for each of the Jiva Replica. Splitting to individual replicas was required to enable users to take a faulty jiva replica from the cluster without causing restarts to the other two healthy replicas.
 
-- The way Jiva volume-related Kubernetes objects like Jiva Target and Controller Deployment, Jiva Target Service will be deployed in OpenEBS namespace. This fix was required to enforce more restrictive and secure RBAC policies for OpenEBS Service Account. Ref: [#2850](https://github.com/openebs/openebs/pull/2850). (Fixed in PR [maya#1636](https://github.com/openebs/maya/pull/1636)) 
+  When Jiva volumes are upgraded to v1.9, the objects will be automatically migrated to the openebs namespace and replica deployment object is split into multiple deployment objects. 
 
-- Starting with v1.9, the Jiva Replicas will be provisioned using a different Kubernetes deployment object per node, instead of using a single Kubernetes deployment object with the required number of replicas. Splitting to individual replicas was required to enable users to take a faulty jiva replica from the cluster without causing restarts to the other two healthy replicas. If you need to remove a Jiva replica, you can either set the replicas=0 in the corresponding Kubernetes deployment object or delete the deployment object. If you need to add a new Jiva replica, you will have to create a new Kubernetes deployment with the same values as one of the healthy replicas, modify the node selector to specify the node on which new replica has to be scheduled and deploy it. 
+  After the upgrade, if you need to add a new Jiva replica, you will have to create a new Kubernetes deployment with the same values as one of the healthy replicas, modify the node selector to specify the node on which new replica has to be scheduled and deploy it.
 
-Please note Jiva volumes with older versions will continue to work even after the OpenEBS control plane was upgraded to v1.9. When you upgrade the Jiva volumes to 1.9.0, the OpenEBS upgrade will take care of moving the Jiva volume-related objects from PVC namespace to OpenEBS namespace, creating the multiple deployment objects for jiva replicas and on successful upgrade clear the older deployment objects in PVC namespace. (Fixed in PR [#maya/1646](https://github.com/openebs/maya/pull/1646))
+  (Fixed in PRs: [openebs/maya#1636](https://github.com/openebs/maya/pull/1636), [openebs/maya#1645](https://github.com/openebs/maya/pull/1645), [openebs/maya#1649](https://github.com/openebs/maya/pull/1649), [openebs/maya#1651](https://github.com/openebs/maya/pull/1651), [openebs/maya#1646](https://github.com/openebs/maya/pull/1646), [openebs/maya#1665](https://github.com/openebs/maya/pull/1665))
+
+  _Note that this enhancement can impact your tooling around OpenEBS Jiva Volumes. Please contact [support](#support) if you need further help in understanding this change._
 
 
-- The way Jiva volume-related Kubernetes objects like Jiva Target and Controller Deployment, Jiva Target Service will be deployed in OpenEBS namespace. This fix was required to enforce more restrictive and secure RBAC policies for OpenEBS Service Account. Ref: [#2850](https://github.com/openebs/openebs/pull/2850). (Fixed in PR [maya#1636](https://github.com/openebs/maya/pull/1636)) 
-
-- Starting with v1.9, the Jiva Replicas will be provisioned using a different Kubernetes deployment object per node, instead of using a single Kubernetes deployment object with the required number of replicas. Splitting to individual replicas was required to enable users to take a faulty jiva replica from the cluster without causing restarts to the other two healthy replicas. If you need to remove a Jiva replica, you can either set the replicas=0 in the corresponding Kubernetes deployment object or delete the deployment object. If you need to add a new Jiva replica, you will have to create a new Kubernetes deployment with the same values as one of the healthy replicas, modify the node selector to specify the node on which new replica has to be scheduled and deploy it. 
-
-[openebs/maya#1636](https://github.com/openebs/maya/pull/1636)
-[openebs/maya#1645](https://github.com/openebs/maya/pull/1645)
-[openebs/maya#1649](https://github.com/openebs/maya/pull/1649)
-[openebs/maya#1651](https://github.com/openebs/maya/pull/1651)
-[openebs/maya#1646](https://github.com/openebs/maya/pull/1646)
-[openebs/maya#1665](https://github.com/openebs/maya/pull/1665)
 
 
 ### Major Bug Fixes
