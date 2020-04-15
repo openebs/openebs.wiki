@@ -161,7 +161,6 @@ OpenEBS v1.9 deprecates the OpenEBS 0.8.x version. The steps to upgrade are [her
 
 ### Major Bug Fixes
 - [cStor] Fixes an issue where the Backup of cStor volumes with 50G or higher capacity to MinIO or AWS can fail. [openebs/velero-plugin#55](https://github.com/openebs/velero-plugin/pull/55).
-- [cStor] Fixes an issue where a cStor object can be deleted by user even when it has cStorVolumeReplicas. [openebs/maya#1635](https://github.com/openebs/maya/pull/1635).
 - [Jiva] Fixes an issue where Jiva replica can fail to initialize due to partially written metadata file, caused by node/pod restart. [openebs/jiva#286](https://github.com/openebs/jiva/pull/286).
 - [Jiva] Fixes an issue where Jiva used capacity metric can report incorrect value if one of the replicas is in rebuilding state. [openebs/jiva#287](https://github.com/openebs/jiva/pull/287)
 - [Jiva] Fixes an issue where the error message returned by the API call was not printed into logs. [openebs/jiva#289](https://github.com/openebs/jiva/pull/289).
@@ -190,9 +189,9 @@ OpenEBS v1.9 deprecates the OpenEBS 0.8.x version. The steps to upgrade are [her
 
 Automated end-to-end tests are executed using the GitLab runner. The following platforms were verified. 
 
-- Kubernetes 1.15, 1.16, 1.17 [[Test Runs](https://openebs.ci/development)]
-- OpenShift 4.2 [[Test Runs](https://gitlab.openebs100.io/openebs/e2e-openshift/pipelines/5797)]
-- Konvoy V1.2.3[[Test Runs](https://gitlab.openebs100.io/openebs/e2e-konvoy/pipelines/5803)]
+- Kubernetes 1.15.2, 1.16.1, 1.17.2 [[Test Runs](https://openebs.ci/development)]
+- OpenShift 4.2 [[Test Runs](https://gitlab.openebs100.io/openebs/e2e-openshift/pipelines/62588)]
+- Konvoy V1.2.3[[Test Runs](https://gitlab.openebs100.io/openebs/e2e-konvoy/pipelines/6289)]
 
 ### Backward Incompatibilities
 
@@ -225,12 +224,12 @@ For releases prior to 1.0, please refer to the respective release notes and upgr
 
 #### Install using kubectl
 ```
-kubectl apply -f https://openebs.github.io/charts/openebs-operator-1.8.0.yaml
+kubectl apply -f https://openebs.github.io/charts/openebs-operator-1.9.0.yaml
 ```
 #### Install using helm stable charts
 ```
 helm repo update
-helm install --namespace openebs --name openebs stable/openebs --version 1.8.0
+helm install --namespace openebs --name openebs stable/openebs --version 1.9.0
 ```
 
 For more details refer to the documentation at https://docs.openebs.io/
@@ -238,10 +237,10 @@ For more details refer to the documentation at https://docs.openebs.io/
 
 ### Upgrade
 
-The steps to upgrade are [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades). Kubernetes Job-based upgrades to version 1.8 is supported only from 1.0 or higher and follow a similar process like earlier releases.
+The steps to upgrade are [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades). Kubernetes Job-based upgrades to version 1.9 is supported only from 1.0 or higher and follow a similar process like earlier releases.
 - Upgrade OpenEBS Control Plane components.
-- Upgrade Jiva PVs to 1.8, one at a time
-- Upgrade CStor Pools to 1.8 and its associated Volumes, one at a time.
+- Upgrade Jiva PVs to 1.9, either one at a time or multiple volumes. Note that it is recommended to scale down the applications using Jiva volumes prior to upgrading. 
+- Upgrade CStor Pools to 1.9 and its associated Volumes, one at a time or multiple volumes.
 
 For upgrading from releases prior to 1.0, please refer to the respective release upgrade [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades).
 
@@ -330,7 +329,9 @@ For a more comprehensive list of open issues uncovered through e2e and community
 ### Support
 
 - [OpenEBS Slack community](https://slack.openebs.io)
-  - Already signed up? Head to our discussions at [#openebs-users](https://openebs-community.slack.com/messages/openebs-users/)
+    - Already signed up? Head to our discussions at [#openebs-users](https://openebs-community.slack.com/messages/openebs-users/)
+
 - [Kubernetes Slack community](https://slack.k8s.io)
-  - Already signed up? Head to our discussions at [#openebs](https://kubernetes.slack.com/messages/openebs/)
+    - Already signed up? Head to our discussions at [#openebs](https://kubernetes.slack.com/messages/openebs/)
+
 - Raise an [issue](https://github.com/openebs/openebs/issues)
