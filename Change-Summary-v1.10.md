@@ -44,7 +44,7 @@ OpenEBS v1.10 deprecates the OpenEBS 0.9.x version. The steps to upgrade are [he
 
 ### Alpha Feature Updates
 
-- **[Mayastor]** The first release (0.1.0) of OpenEBS Mayastor, which addresses the performance requirements for Cloud-Native Workloads is ready for alpha testing. For detailed instructions on how to get started with Mayastor please refer to the [Quick start guide](https://github.com/openebs/Mayastor/blob/master/doc/quick.md). Mayastor 0.1.0 comes with the following capabilities: 
+- **[Mayastor]** The first release of OpenEBS Mayastor developed using NVMe based architecture, targetted at addressing performance limitations reported on Jiva and cStor is ready for alpha testing. For detailed instructions on how to get started with Mayastor please refer to this [Quickstart guide](https://github.com/openebs/Mayastor/blob/master/doc/quick.md). Mayastor 0.1.0 comes with the following capabilities: 
   - Creation of a Mayastor pool using block device attached to the node.
   - CSI driver for managing Mayastor Volumes.
   - Support for accessing the Mayastor Volumes using iSCSI and NBD
