@@ -49,13 +49,20 @@ OpenEBS v1.10 deprecates the OpenEBS 0.9.x version. The steps to upgrade are [he
   - CSI driver for managing Mayastor Volumes. 
   - Support for accessing the Mayastor Volumes using iSCSI and NBD
 
-- **[ZFS Local PV]** Enhanced the ZFS Local PV with the following capabilities and fixes:
+- **[ZFS Local PV]** For detailed instructions on how to get started with ZFS Local PV please refer to the [Quick start guide](https://github.com/openebs/zfs-localpv). ZFS Local PV has the following updates since its last release:
   - Added support to allow creating PVCs with `volumeMode: Block` [openebs/zfs-localpv#102](https://github.com/openebs/zfs-localpv/pull/102)
   - Added support for specifying custom (node) topology keys in StorageClass [openebs/zfs-localpv#94](https://github.com/openebs/zfs-localpv/pull/94). The details for configuring custom topology keys and using them with ZFS Local PV are [here](https://github.com/openebs/zfs-localpv/blob/master/docs/faq.md#6-how-to-add-custom-topology-key)
   - Enhanced the ZFS Local PV provisioning to remove the dependency on CSI VolumeAttachment objects, as it can introduce a delay in mounting on large scale setups. [openebs/zfs-localpv#85](https://github.com/openebs/zfs-localpv/pull/85).
   - Fixed an issue that could cause a data loss scenarios when a pod is deleted and the scheduler creates another pod onto the same node, while the unmount of the volume previous pod delete was not gracefully completed. [openebs/zfs-localpv#90](https://github.com/openebs/zfs-localpv/pull/90).
   - Added a simple Grafana Dashboard to display ZFS Volume and ZPOOL related metrics. [openebs/zfs-localpv#110](https://github.com/openebs/zfs-localpv/pull/110)
   - Enhanced the contributor and user documentation including process for importing a pre-existing ZFS volumes form the node. [openebs/zfs-localpv108](https://github.com/openebs/zfs-localpv/pull/108), [openebs/zfs-localpv#92](https://github.com/openebs/zfs-localpv/pull/92)
+
+- **[cStor CSI and Enhanced Operators]** Active development is underway to provide CSI support for cStor. For current status and detailed instructions on how to get started with provisioning cStor with CSI Driver and Enhanced Operators, please refer to the [Quick start guide](https://github.com/openebs/cstor-operators). This project the following updates since its last release: 
+  - Fixed an issue which could cause a cStor Volume to be stuck on the previous node, due to unsuccessful mount/umount and/or driver restarts (openebs/cstor-csi#85)[https://github.com/openebs/cstor-csi/pull/85]
+  - Support for displaying the current status of cStor Pool via Kubernetes Status Conditions on cStor Pool Resource. (openebs/cstor-operators#31)[https://github.com/openebs/cstor-operators/pull/31]
+  - Enhance the validations supported via the admission webhook
+  - Add additional integration and unit tests. 
+
 
 - **[NDM]** Added a feature in NDM to help with discovering partitions and virtual drives that don't have any uniquely identifiable attributes like a serial number or wwn. [openebs/node-disk-manager#386](https://github.com/openebs/node-disk-manager/pull/386). This feature makes use of the partition/filesystem id if it exists or will create a partition on an empty block device and use that partition id for unique identification. This feature is not yet ready for production use cases and can be enabled via a feature gate flag. The feature gate can be enabled by adding an additional arg (`--feature-gates=`) to NDM DaemonSet or via Helm flag `featureGates.GPTBasedUUID.featureGateFlag=GPTBasedUUID`
 
