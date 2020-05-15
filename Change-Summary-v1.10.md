@@ -45,9 +45,13 @@ OpenEBS v1.10 deprecates the OpenEBS 0.9.x version. The steps to upgrade are [he
 ### Alpha Feature Updates
 
 - **[Mayastor]** The first release (0.1.0) of OpenEBS Mayastor, which addresses the performance requirements for Cloud-Native Workloads is ready for alpha testing. For detailed instructions on how to get started with Mayastor please refer to the [Quick start guide](https://github.com/openebs/Mayastor/blob/master/doc/quick.md). Mayastor 0.1.0 comes with the following capabilities: 
-  - Creation of a Mayastor pool using block device attached to the node. 
-  - CSI driver for managing Mayastor Volumes. 
+  - Creation of a Mayastor pool using block device attached to the node.
+  - CSI driver for managing Mayastor Volumes.
   - Support for accessing the Mayastor Volumes using iSCSI and NBD
+  - Kubernetes Custom Resources for Mayastor Pool and Volumes, and Mayastor Storage Volume” (MSV) showing the status of the Volume.
+  - Support for Prometheus metrics and sample Grafana dashboard
+  - Workload protection via n-way synchronous replication (experimental)
+  - Shown to deliver significantly greater performance than Jiva and cStor engines
 
 - **[ZFS Local PV]** For detailed instructions on how to get started with ZFS Local PV please refer to the [Quick start guide](https://github.com/openebs/zfs-localpv). ZFS Local PV has the following updates since its last release:
   - Added support to allow creating PVCs with `volumeMode: Block` [openebs/zfs-localpv#102](https://github.com/openebs/zfs-localpv/pull/102)
