@@ -132,7 +132,7 @@ OpenEBS v1.10 deprecates the OpenEBS 0.9.x version. The steps to upgrade are [he
 
 - [Jiva] Fixes an issue where Jiva replicas failed to connect to the target if there was a restart during the first initialization of the replica causing some partial replica configuration files to be created.  [openebs/jiva#291](https://github.com/openebs/jiva/pull/291)
 
-- [NDM] Fixes an issue BlockDevice objects where getting created for transient devices. [openebs/node-disk-manager#410](https://github.com/openebs/node-disk-manager/pull/410)
+- [NDM] Fixes an issue BlockDevice objects were getting created for transient devices. [openebs/node-disk-manager#410](https://github.com/openebs/node-disk-manager/pull/410)
 
 - [NDM] Fixes an issue when a claimed BlockDevice resource could be accidentally deleted. [openebs/node-disk-manager#416](https://github.com/openebs/node-disk-manager/pull/416)
 
@@ -215,7 +215,7 @@ For more details refer to the documentation at https://docs.openebs.io/
 
 ### Upgrade
 
-The steps to upgrade are [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades). Kubernetes Job-based upgrades to version 1.10 are supported only from 1.0 or higher and follow a similar process like earlier releases.
+The steps to upgrade are [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades). Kubernetes Job-based upgrades to version 1.10 are supported only from 1.0 or higher and follow a similar process as earlier releases.
 - Upgrade OpenEBS Control Plane components.
 - Upgrade Jiva PVs to 1.10, either one at a time or multiple volumes. Note that it is recommended to scale down the applications using Jiva volumes prior to upgrading. 
 - Upgrade CStor Pools to 1.10 and its associated Volumes, one at a time or multiple volumes.
