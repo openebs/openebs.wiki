@@ -44,6 +44,11 @@ OpenEBS v1.10 deprecates the OpenEBS 0.9.x version. The steps to upgrade are [he
 
 ### Alpha Feature Updates
 
+- **[Mayastor]** The first release (0.1.0) of OpenEBS Mayastor, which addresses the performance requirements for Cloud-Native Workloads is ready for alpha testing. For detailed instructions on how to get started with Mayastor please refer to the [Quick start guide](https://github.com/openebs/Mayastor/blob/master/doc/quick.md). Mayastor 0.1.0 comes with the following capabilities: 
+  - Creation of a Mayastor pool using block device attached to the node. 
+  - CSI driver for managing Mayastor Volumes. 
+  - Support for accessing the Mayastor Volumes using iSCSI and NBD
+
 - **[ZFS Local PV]** Enhanced the ZFS Local PV with the following capabilities and fixes:
   - Added support to allow creating PVCs with `volumeMode: Block` [openebs/zfs-localpv#102](https://github.com/openebs/zfs-localpv/pull/102)
   - Added support for specifying custom (node) topology keys in StorageClass [openebs/zfs-localpv#94](https://github.com/openebs/zfs-localpv/pull/94). The details for configuring custom topology keys and using them with ZFS Local PV are [here](https://github.com/openebs/zfs-localpv/blob/master/docs/faq.md#6-how-to-add-custom-topology-key)
@@ -52,7 +57,7 @@ OpenEBS v1.10 deprecates the OpenEBS 0.9.x version. The steps to upgrade are [he
   - Added a simple Grafana Dashboard to display ZFS Volume and ZPOOL related metrics. [openebs/zfs-localpv#110](https://github.com/openebs/zfs-localpv/pull/110)
   - Enhanced the contributor and user documentation including process for importing a pre-existing ZFS volumes form the node. [openebs/zfs-localpv108](https://github.com/openebs/zfs-localpv/pull/108), [openebs/zfs-localpv#92](https://github.com/openebs/zfs-localpv/pull/92)
 
-- **[NDM]** Added a feature in NDM to help with discovering partitions and virtual drives that don't have any uniquely identifiable attributes like a serial number or wwn. [openebs/node-disk-manager#386](https://github.com/openebs/node-disk-manager/pull/386). This feature makes use of the partition/filesystem id if it exists or will create a partition on an empty block device and use that partition id for unique identification. This feature is not yet ready for production use cases and can be enabled via a featuregate flag. The featuregate can be enabled by adding an additional arg (`--feature-gates=`) to NDM DaemonSet or via Helm flag `featureGates.GPTBasedUUID.featureGateFlag=GPTBasedUUID`
+- **[NDM]** Added a feature in NDM to help with discovering partitions and virtual drives that don't have any uniquely identifiable attributes like a serial number or wwn. [openebs/node-disk-manager#386](https://github.com/openebs/node-disk-manager/pull/386). This feature makes use of the partition/filesystem id if it exists or will create a partition on an empty block device and use that partition id for unique identification. This feature is not yet ready for production use cases and can be enabled via a feature gate flag. The feature gate can be enabled by adding an additional arg (`--feature-gates=`) to NDM DaemonSet or via Helm flag `featureGates.GPTBasedUUID.featureGateFlag=GPTBasedUUID`
 
 - **[Local PV Metrics]**  A generic Prometheus exporter for gathering Volume usage metrics for Local PV hostpath and device is now available for testing. You can find more instructions on how to configure and collect Local PV metrics [here](https://github.com/openebs/monitor-pv/). 
 
