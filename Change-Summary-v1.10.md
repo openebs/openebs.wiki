@@ -27,7 +27,7 @@ OpenEBS v1.10 deprecates the OpenEBS 0.9.x version. The steps to upgrade are [he
 
 ### Breaking Changes
 
-**Note on NDM Container Image Tags:** Start with the current release, the NDM container image tags will follow the same convention as other components. There will be no leading `v` in the tags. 
+**Note on NDM Container Image Tags:** Starting with the current release, the NDM container image tags will follow the same convention as other components. There will be no leading `v` in the tags. 
 
 **Important Note on Jiva Volume upgrade:** If you are upgrading Jiva volumes from version 1.6 and 1.7. You must use these [pre-upgrade steps](https://github.com/openebs/charts/tree/master/scripts/jiva-tools) to check if your jiva volumes are impacted by [openebs/openebs#2956](https://github.com/openebs/openebs/issues/2956). If they are, please reach out to us on [Slack](support) or create an [GitHub issue](https://github.com/openebs/openebs/issues/new) for helping you with the upgrade.
 
