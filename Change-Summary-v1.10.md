@@ -135,6 +135,20 @@ OpenEBS v1.10 deprecates the OpenEBS 0.9.x version. The steps to upgrade are [he
 
 ### E2E Testing Updates
 
+- [New Test] Verify provisioning of Local PV (device) on selected block device via Block Device Tagging [openebs/e2e-tests/310](https://github.com/openebs/e2e-tests/pull/310)
+- [New Test] Verify ZFS Local PV upgrades. [openebs/e2e-tests/306](https://github.com/openebs/e2e-tests/pull/306)
+- [New Test] Verify the high availability aspects of running ZFS Local PV CSI Controller component using multiple replicas. 
+[openebs/e2e-tests/280](https://github.com/openebs/e2e-tests/pull/280)
+- [New Test] Verify bulk volume upgrade functionality. [openebs/e2e-tests/276](https://github.com/openebs/e2e-tests/pull/276)
+- [New Test] Verify that Jiva error logs persistence on replicas. [openebs/e2e-tests/305](https://github.com/openebs/e2e-tests/pull/305)
+- [New Test] Verify that Jiva secondary replica will not cause IO disruptions due to long initialization times. [openebs/e2e-tests/317](https://github.com/openebs/e2e-tests/pull/317)
+- [Enhance Test] Verify new cstor operators disk replacement functionality by introducing chaos during operation. [openebs/e2e-tests/308](https://github.com/openebs/e2e-tests/pull/308)
+- [Enhance Test] Verify that Jiva pods launched to clear data after volume deletion are executed on nodes with tolerations. [openebs/e2e-tests/278](https://github.com/openebs/e2e-tests/pull/278)
+- [Manaully Verified] Support for specifying custom-topology keys for ZFS Local PV
+- [Manaully Verified] Support for volumeMode as Block for ZFS Local PV
+- [Manaully Verified] Provisioning ZFS Local PVs at scale. Testing with 200 volumes+
+
+
 ### E2E Platform Updates
 
 Automated end-to-end tests are executed using the GitLab runner. The following platforms were verified. 
