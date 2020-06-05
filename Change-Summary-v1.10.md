@@ -123,18 +123,13 @@ OpenEBS v1.10 deprecates the OpenEBS 0.9.x version. The steps to upgrade are [he
 ### Major Bug Fixes
 
 - [cStor] Fixes an issue where the deletion of a failed Backup would cause a Panic to the Velero Plugin. [openebs/velero-plugin#79](https://github.com/openebs/velero-plugin/pull/79)
-
 - [cStor] Fixes an issue where cStor restore would report status as successful, even though one of the replicas was not successfully restored. [openebs/maya#1682](https://github.com/openebs/maya/pull/1682)
-
 - [cStor] Fixes an issue where pool online and offline were being reported against different Prometheus metrics labels. [openebs/maya#1678](https://github.com/openebs/maya/pull/1678)
-
 - [Jiva] Fixes an issue where Jiva volumes can get into read-only while adding a secondary replica and the secondary replica takes a longer time to initializes its IO cache by reading all its sparse file.  [openebs/jiva#296](https://github.com/openebs/jiva/pull/296)
-
 - [Jiva] Fixes an issue where Jiva replicas failed to connect to the target if there was a restart during the first initialization of the replica causing some partial replica configuration files to be created.  [openebs/jiva#291](https://github.com/openebs/jiva/pull/291)
-
 - [NDM] Fixes an issue BlockDevice objects were getting created for transient devices. [openebs/node-disk-manager#410](https://github.com/openebs/node-disk-manager/pull/410)
-
 - [NDM] Fixes an issue when a claimed BlockDevice resource could be accidentally deleted. [openebs/node-disk-manager#416](https://github.com/openebs/node-disk-manager/pull/416)
+- [NDM] Fixes an issue where Filesystem Information was being added to the claimed Block Device resource, which would cause the NDM to skip the cleanup step once the Block Device is released. [openebs/node-disk-manager#386](https://github.com/openebs/node-disk-manager/pull/386)
 
 
 ### E2E Testing Updates
