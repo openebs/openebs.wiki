@@ -13,19 +13,9 @@ The `#openebs-users` channel will be marked as read-only by _June 22nd_.
 
 More details about this migration can be found [here](https://github.com/openebs/openebs/issues/3053).
 
-Given that `openebs-community` slack has been a neutral home for many vendors that are offering free and commercial support/products on top of OpenEBS, the workspace will continue to live on. These vendors are requested to create their own public channels and the information about those channels can be communicated to users via OpenEBS website by raising an issue/pr to https://github.com/openebs/website. 
+Given that `openebs-community` slack has been a neutral home for many vendors that are offering free and commercial support/products on top of OpenEBS, the workspace will continue to live on. These vendors are requested to create their own public channels and the information about those channels can be communicated to users via the OpenEBS website by raising an issue/pr to https://github.com/openebs/website. 
 
 ---
-
-- [openebs]  Add backup usecase for home user to adopters.md (eb338a1) (@kmova)
-- [openebs]  adding Optoro to the Adopters (ad683a9) (@zadunn)
-- [openebs]  Update adopters/users/meyskens/README.md (84e6bfb) (@kmova)
-
----
-
-
----
-
 
 ### Table of contents
 - [Security Vulnerabilities Fixed](#security-vulnerabilities-fixed)
@@ -54,18 +44,17 @@ Releases prior to 1.0 have been deprecated. The steps to upgrade are [here](http
 
 ### Breaking Changes
 
-- **Important Note on Jiva Volume upgrade:** If you are upgrading Jiva volumes from version 1.6 and 1.7. You must use these [pre-upgrade steps](https://github.com/openebs/charts/tree/master/scripts/jiva-tools) to check if your jiva volumes are impacted by [openebs/openebs#2956](https://github.com/openebs/openebs/issues/2956). If they are, please reach out to us on [Slack](#support) or create an [GitHub issue](https://github.com/openebs/openebs/issues/new) for helping you with the upgrade.
+- **Important Note on Jiva Volume upgrade:** If you are upgrading Jiva volumes from version 1.6 and 1.7. You must use these [pre-upgrade steps](https://github.com/openebs/charts/blob/gh-pages/scripts/jiva-tools/) to check if your jiva volumes are impacted by [openebs/openebs#2956](https://github.com/openebs/openebs/issues/2956). If they are, please reach out to us on [Slack](#support) or create an [GitHub issue](https://github.com/openebs/openebs/issues/new) for helping you with the upgrade.
 
-- **Important Note for contributors:** The contents of the [openebs/charts](https://github.com/openebs/charts) repository have been refactored as follows, to help with hosting OpenEBS helm charts using GitHub pages. 
-  - A new branch called `gh-pages` is created that contains the downloadable YAMLs and scripts, which used to available under the main branch. 
-  - The helm chart templates are moved to [openebs/charts](https://github.com/openebs/charts/tree/master/charts/openebs). Going forward the stable helm chart will be deprecated. 
+- **Important Note for contributors:** To help with hosting OpenEBS helm charts using GitHub pages, the contents of the [openebs/charts](https://github.com/openebs/charts) repository have been refactored as follows:
+  - The operator YAMLs, scripts and so forth have been moved to [`gh-pages` branch](https://github.com/openebs/charts/blob/gh-pages/). 
+  - The helm chart templates are moved to [openebs/charts](https://github.com/openebs/charts/tree/master/charts/openebs), preparing for the migration from helm/charts to openebs/charts in the upcoming release.
   - Instructions for installing from the openebs helm charts can be found here. http://openebs.github.io/charts/
-
 
 
 ### New Capabilities
 
-- **ZFS Local PV** is graduated to beta after receiving public references from [Optoro](https://github.com/openebs/openebs/tree/master/adopters/optoro), [Agones](https://github.com/openebs/openebs/tree/master/adopters/users/stevefan) and more from the community. ZFS Local PV supports the following features:
+- **ZFS Local PV** is graduated to _beta_ after clearing all known adoption blockers and receiving public references from [Optoro](https://github.com/openebs/openebs/tree/master/adopters/optoro), [Agones](https://github.com/openebs/openebs/tree/master/adopters/users/stevefan) and more community users. ZFS Local PV goes into beta the following features:
   - Dynamic provisioning of Local PVs backed by ZFS datasets. 
   - Enforced volume size limit
   - Thin provisioned
@@ -84,68 +73,64 @@ Releases prior to 1.0 have been deprecated. The steps to upgrade are [here](http
 
 Alpha Features
 
-- **[Mayastor]** Active development is underway on OpenEBS Mayastor developed using NVMe based architecture, targetted at addressing performance requirements of IO-intensive workloads is ready for alpha testing. For detailed instructions on how to get started with Mayastor please refer to this [Quickstart guide](https://github.com/openebs/Mayastor/blob/master/doc/quick.md). 
-  Mayastor 0.2.0 comes with the following capabilities: 
-  - **Rebuild Process**  - A rebuild mechanism has been added to Mayastor which, through the scheduling of multiple concurrent rebuild 'tasks', is able to bring a new child (i.e. replica) which is being added to an existing Nexus into a consistent state with its current children and into synchronization with the Nexus' front-end volume (i.e. Persistent Volume), thereby increasing/restoring workload protection levels.  It does so without disrupting workload IO. (*Known Limitation*: Any IO error encountered either at the source or destination child of a rebuild task will cause the rebuild process to halt and no attempt will be made to retry.  This will be addressed in a future release).
+- **[Mayastor]** Active development is underway on [OpenEBS Mayastor](https://github.com/openebs/Mayastor/releases) developed using NVMe based architecture, targetted at addressing performance requirements of IO-intensive workloads is ready for alpha testing. For detailed instructions on how to get started with Mayastor please refer to this [Quickstart guide](https://github.com/openebs/Mayastor/blob/master/doc/quick.md). Mayastor 0.2.0 comes with the following capabilities: 
+  - **Rebuild Process**  - A rebuild mechanism has been added to Mayastor which, through the scheduling of multiple concurrent rebuild 'tasks', is able to bring a new child (i.e. replica) which is being added to an existing Nexus into a consistent state with its current children and into synchronization with the Nexus' front-end volume (i.e. Persistent Volume), thereby increasing/restoring workload protection levels.  It does so without disrupting workload IO. (*Known Limitation*: Any IO error encountered either at the source or destination child of a rebuilding task will cause the rebuild process to halt and no attempt will be made to retry.  This will be addressed in a future release).
   - **NVMe-oF Support** - A Nexus can be created and shared (i.e. a front-end target established) using the NVMe protocol. (*Known Limitation*:  It is not currently possible to provision an NVMe-oF Nexus via CSI.  This functionality will be introduced in a future release).
   - **Mayastor Node (msn) CRD** - Introduced for the persistence and observability of Mayastor-enabled cluster node configuration and membership
   - **Mayastor-client** - A gRPC-based diagnostic and low-level configuration tool for Mayastor is introduced as a planned successor to the existing ```mctl``` utility.  It is expected that ```mctl``` will be deprecated in a future release.
 
 
-- **[cStor CSI and Enhanced Operators]** Active development is underway to provide CSI support for cStor. For current status and detailed instructions on how to get started with provisioning cStor with CSI Driver and Enhanced Operators, please refer to the [Quick start guide](https://github.com/openebs/cstor-operators). This project the following updates since its last release: 
+- **[cStor CSI and Enhanced Operators]** Active development is underway to provide CSI support for cStor. For current status and detailed instructions on how to get started with provisioning cStor with CSI Driver and Enhanced Operators, please refer to the [Quick start guide](https://github.com/openebs/cstor-operators). This project made the following updates since its last release: 
   - Added support for Backup/Restore via Velero Plugin
   - Added support for migration from SPC to CSPC
   - Added support for the upgrade of CSPC pools and CSI volumes. 
   - Add additional integration and unit tests. 
 
-- **[NDM]** Added a feature in NDM to help with discovering partitions and virtual drives that don't have any uniquely identifiable attributes like a serial number or wwn. [openebs/node-disk-manager#386](https://github.com/openebs/node-disk-manager/pull/386). This feature makes use of the partition/filesystem id if it exists or will create a partition on an empty block device and use that partition id for unique identification. This feature is not yet ready for production use cases and can be enabled via a feature gate flag. The feature gate can be enabled by adding an additional arg (`--feature-gates=`) to NDM DaemonSet or via Helm flag `featureGates.GPTBasedUUID.featureGateFlag=GPTBasedUUID`
+- **[NDM]** Continuing to make progress on the NDM feature added in OpenEBS v1.10.0 to help with discovering partitions and virtual drives that don't have any uniquely identifiable attributes like a serial number or wwn. [openebs/node-disk-manager#386](https://github.com/openebs/node-disk-manager/pull/386). This feature makes use of the partition/filesystem id if it exists or will create a partition on an empty block device and use that partition id for unique identification. This feature is not yet ready for production use cases and can be enabled via a feature gate flag. The feature gate can be enabled by adding an additional arg (`--feature-gates=`) to NDM DaemonSet or via Helm flag `featureGates.GPTBasedUUID.featureGateFlag=GPTBasedUUID`
 
-- **[Support for ARM images]** We have a lot of new users trying out the ARM images and reporting feedback. We need more support in helping build multi-arch support and running tests on different flavors of ARM. Please join our active contributor and user community on [Slack](#support)
-  - Fixed the `openebs-operator-arm-dev.yaml` to point to correct ARM images. (charts#108) (@radicand)
+- **[Support for ARM images]** We have a lot of new users trying out the ARM images, providing feedback, and helping with adding new features. We need more support/help with running tests on different flavors of ARM. Please join our active contributor and user community on [Slack](#support)
+  - Fixed the `openebs-operator-arm-dev.yaml` to point to correct ARM images. [charts#108](https://github.com/openebs/charts/pull/108) (@radicand)
   - Active development on support multi-arch images is in progress. Checkout [node-disk-manager#428](https://github.com/openebs/node-disk-manager/pull/428) (@xUnholy)
-  - Fixed an issue with determining the value CPU_SEQID which was causing a crash on arm64. The fix helps with some optimization on amd64. (cstor#309)(@sgielen)
-  - Fixed an issue with starting cstor target containers on ARM due to a conflict in version of `libjson` between travis build and base image used by the `cstor-istgt` container. (#3037) (cstor#310) (630567a) (@mynktl, @xUnholy)
-
+  - Fixed an issue with determining the value CPU_SEQID which was causing a crash on arm64. The fix helps with some optimization on amd64. [cstor#309](https://github.com/openebs/cstor/pull/309) (@sgielen)
+  - Fixed an issue with starting cstor target containers on ARM due to a conflict in version of `libjson` between Travis build machine and base image used by the `cstor-istgt` container. [openebs#3037](https://gitub.com/openebs/openebs/issues(3037), [cstor#310](https://github.com/openebs/cstor/pull/310) (@mynktl, @xUnholy)
 
 - **[Support for PowerPC images]** We have NDM, Local PV Provisioner images ready to be tested. If you are interested in helping us take this forward, please join our active contributor and user community on [Slack](#support)
-  - Automated the generation of Local PV provisioner and linux-utils image for PowerPC via Travis jobs. [maya 1704]  [linux-utils#4](@Pensu)
+  - Automate the generation of `provisioner-localpv` and `linux-utils` image for PowerPC via Travis jobs. [maya#1704](https://github.com/openebs/maya/pull/1704)  [linux-utils#4](https://github.com/openebs/linux-utils/pull/4) (@Pensu)
 
-- **[RawFile - Local PV]** We are working on a new type of Dynamic Local PV called [RawFile - Local PV](https://github.com/openebs/rawfile-localpv), backed by a single file as the block device, using Linux’s loop. This is aimed at addressing some of the concerns around quota management and metrics with hostpath Local PVs. To learn more about this new PV and to help with contributions, please reach out to [OpenEBS Contributor Community](#support). 
+- **[RawFile - Local PV]** We are working on a new type of Dynamic Local PV called [RawFile - Local PV](https://github.com/openebs/rawfile-localpv), backed by a single file on host filesystem as the block device, using Linux’s loop. This is aimed at addressing some of the concerns around quota management and metrics with hostpath Local PVs. To learn more about this new PV and to help us develop this feature, please reach out to [OpenEBS Contributor Community](#support).
 
 ### Enhancements 
-- [Helm Charts] Enhanced helm charts to make NDM `filterconfigs.state` configurable. (charts#107) (@fukuta-tatsuya-intec)
-- [NDM] Added configuration to exclude rbd devices from being used for creating Block Devices (charts#111) (@GTB3NW)
-- [NDM] Added support to delete any unused deprecated disk CRDs that might be in the cluster. (427) (@akhilerm)
-- [NDM] Added support to display FSType information in Block Devices (#438) (@harshthakur9030)
-- [ZFS Local PV] Enhance the contributor docs and fix go lint warnings. (#138) (#133) (@Icedroid)
-- [ZFS Local PV] Enhance the custom resources like ZFS Volume and set the CRD version to V1. (#128, #140, #150) (@pawanpraka1)
-- [ZFS Local PV] Enhance the way ZFS volumes are mounted (using ZFS legacy mount propertly) to allow for multiple mounts on a single node. (#151) (@pawanpraka1)
-- [Maya - Metrics exporter] Enhance the exporter to handle concurrent scrape requests (maya#1698) (@utkarshmani1997)
-
+- [Helm Charts] Enhanced helm charts to make NDM `filterconfigs.state` configurable. [charts#107](https://github.com/openebs/charts/pull/107) (@fukuta-tatsuya-intec)
+- [NDM] Added configuration to exclude `rbd` devices from being used for creating Block Devices [charts#111](https://github.com/openebs/charts/pull/111) (@GTB3NW)
+- [NDM] Added support to delete unused deprecated disk CRDs that might be in the cluster. [node-disk-manager#427](https://github.com/openebs/node-disk-manager/pull/427) (@akhilerm)
+- [NDM] Added support to display FSType information in Block Devices [node-disk-manager#438](https://github.com/openebs/node-disk-manager/pull/438) (@harshthakur9030)
+- [ZFS Local PV] Enhance the contributor docs and fix go lint warnings. [zfs-localpv#138](https://github.com/openebs/zfs-localpv/pull/138) [zfs-localpv#133](https://github.com/openebs/zfs-localpv/pull/133) (@Icedroid)
+- [ZFS Local PV] Set the API version for Custom Resources of ZFS Local PV to v1. (@pawanpraka1)
+- [ZFS Local PV] Add support to mount ZFS datasets using legacy mount property to allow for multiple mounts on a single node. [zfs-localpv#151](https://github.com/openebs/zfs-localpv/pull/151) (@pawanpraka1)
+- [Control Plane] Enhance the prometheus exporter to handle concurrent scrape requests [maya#1698](https://github.com/openebs/maya/pull/1698) (@utkarshmani1997)
 - [Release] There were several fixes and enhancements to the Travis build files to enable users to build OpenEBS container images from forked GitHub repos and push to custom Dockerhub registry. Please reach out to [OpenEBS Contributor community](#support) for more details. 
-- [Build] Upgrade the Go projects [openebs/maya](https://github.com/openebs/maya), [openebs/zfs-localpv](https://github.com/openebs/zfs-localpv/) and [openebs/node-disk-manager](https://github.com/openebs/node-disk-manager) to use Go modules. - [maya#1711] (@vaniisgh), [node-disk-manager#434] (@harshthakur9030), [zfs-localpv #148](@prateekpandey14)
+- [Build] Upgrade the Go projects [openebs/maya](https://github.com/openebs/maya), [openebs/zfs-localpv](https://github.com/openebs/zfs-localpv/) and [openebs/node-disk-manager](https://github.com/openebs/node-disk-manager) to use Go modules. - [maya#1711](https://github.com/openebs/maya/pull/1711) (@vaniisgh), [node-disk-manager#434](https://github.com/openebs/node-disk-manager/pull/434) (@harshthakur9030), [zfs-localpv#148](https://github.com/openebs/zfs-localpv/pull/148) (@prateekpandey14)
 
 ### Major Bug Fixes
 
-- [ZFS Local PV] Fixes an issue where volumes meant to be filesystem datasets got created as zvols due to misspelt case for StorageClass parameter. The fix makes the StorageClass parameter spelling insensitive to case (#144) (@cruwe)
-- [ZFS Local PV] Fixes an issue read-only option was not being set of ZFS volumes. (#137) (@pawanpraka1)
-- [ZFS Local PV] Fixes an issue where incorrect pool name or other parameters in Storage Class would result in stale ZFS Volume CRs being created. (#121, #145) (@pawanpraka1)
-- [Jiva] Fixes an issue where the user configured ENV variable for MAX_CHAIN_LENGTH was not being read by Jiva. (jiva#309) (@payes)
-- [cStor] Fixes an issue where cStor Pool was being deleted even when volumes existed on it. This can cause data loss in situations where SPCs are incorrectly edited by user. (#1710)(@mittachaitu)
-- [cStor] Fixes an issue where a failure to delete the cStor Pool on first attempt will leave an orphaned cStor custom resource (CSP) in the cluster.  (#1695)(@mittachaitu)
-- [Docs] Fix the ubuntu iSCSI prerequisites steps with usage of `systemctl --now` for `iscsid` service (#809) (bb7a8d5) (@mtmn)
-- [Docs] Fixes the instructions for setting up cStor pools with new schema. (#817) (@ShubhamB99)
+- [ZFS Local PV] Fixes an issue where volumes meant to be filesystem datasets got created as zvols due to misspelled case for StorageClass parameter. The fix makes the StorageClass parameters case insensitive [zfs-localpv#144](https://github.com/openebs/zfs-localpv/pull/144) (@cruwe)
+- [ZFS Local PV] Fixes an issue where the read-only option was not being set of ZFS volumes. [zfs-localpv#137](https://github.com/openebs/zfs-localpv/pull/137) (@pawanpraka1)
+- [ZFS Local PV] Fixes an issue where incorrect pool name or other parameters in Storage Class would result in stale ZFS Volume CRs being created. [zfs-localpv#121](https://github.com/openebs/zfs-localpv/pull/121) [zfs-localpv#145](https://github.com/openebs/zfs-localpv/pull/145) (@pawanpraka1)
+- [Jiva] Fixes an issue where the user configured ENV variable for MAX_CHAIN_LENGTH was not being read by Jiva. [jiva#309](https://github.com/openebs/jiva/pull/309) (@payes)
+- [cStor] Fixes an issue where cStor Pool was being deleted forcefully before the replicas on cStor Pool were deleted. This can cause data loss in situations where SPCs are incorrectly edited by the user, and a cStor Pool deletion is attempted. [maya#1710](https://github.com/openebs/maya/pull/1710) (@mittachaitu)
+- [cStor] Fixes an issue where a failure to delete the cStor Pool on the first attempt will leave an orphaned cStor custom resource (CSP) in the cluster. [maya#1595](https://github.com/openebs/maya/pull/1695) (@mittachaitu)
+- [Docs] Fix the ubuntu iSCSI prerequisites steps with usage of `systemctl --now` for `iscsid` service [openebs-docs#809](https://github.com/openebs/openebs-docs/pull/809) (@mtmn)
+- [Docs] Fixes the instructions for setting up cStor pools with new schema. [openebs-docs#817](https://github.com/openebs/openebs-docs/pull/817) (@ShubhamB99)
 
 
 ### E2E Testing Updates
 
-- [New Test - ZFS Local PV] Validate raw-block-volume support [https://github.com/openebs/e2e-tests/pull/350] (@w3aman)
-- [New Test - ZFS Local PV] Validate custom-topology support [https://github.com/openebs/e2e-tests/pull/364] (@w3aman)
-- [New Test - ZFS Local PV] Validate ZFS PV provisioning by introducing chaos -docker/kubelet restarts.  [https://github.com/openebs/e2e-tests/pull/368](@w3aman)
-- [New Test - cStor CSPC] Validate cStor Provisioning by introducing chaos - restart cstor-pool-mgmt [https://github.com/openebs/e2e-tests/pull/370](@nsathyaseelan)
-- [New Testing - Backup/Restore cStor] Validate restore or remote backup in different namespace. (#372) (ed2a407) (@shashank855)
-- [New Testing - Backup/Restore cStor] Validate Backup/Restore using non-default S3 profile. (#366) (9665085) (@shashank855)
-
+- [New Test - ZFS Local PV] Validate raw-block-volume support [e2e-tests#350](https://github.com/openebs/e2e-tests/pull/350) (@w3aman)
+- [New Test - ZFS Local PV] Validate custom-topology support [e2e-tests$364](https://github.com/openebs/e2e-tests/pull/364) (@w3aman)
+- [New Test - ZFS Local PV] Validate ZFS PV provisioning by introducing chaos -docker/kubelet restarts.  [e2e-tests$368](https://github.com/openebs/e2e-tests/pull/368) (@w3aman)
+- [New Test - cStor CSPC] Validate cStor Provisioning by introducing chaos - restart cstor-pool-mgmt [e2e-tests$370](https://github.com/openebs/e2e-tests/pull/370) (@nsathyaseelan)
+- [New Testing - Backup/Restore cStor] Validate restore or remote backup in different namespace. [e2e-tests$372](https://github.com/openebs/e2e-tests/pull/372)(@shashank855)
+- [New Testing - Backup/Restore cStor] Validate Backup/Restore using non-default S3 profile. [e2e-tests$366](https://github.com/openebs/e2e-tests/pull/366) (@shashank855)
 
 
 ### E2E Platform Updates
@@ -174,7 +159,9 @@ For releases prior to 1.0, please refer to the respective release notes and upgr
 
 * From 1.6.0, 1.7.0: OpenEBS v1.8 includes a critical fix (#2956) for Jiva volumes that are running in version 1.6 and 1.7. You must use these [pre-upgrade steps](https://github.com/openebs/charts/tree/master/scripts/jiva-tools) to check if your jiva volumes are impacted. If they are, please reach out to us on [OpenEBS Community](#support) for helping you with the upgrade.
 
-**Note:** If you are on OpenEBS v1.8 or an earlier release, please be aware of the following changes when upgrading to 1.10. 
+* From 1.8.0, 1.9.0, 1.10.0: None
+
+**Important Notes:** If you are on OpenEBS v1.8 or an earlier release, please be aware of the following changes when upgrading to 1.10. 
 
 - The way Jiva volume-related Kubernetes objects (Jiva Target and Controller Deployment, Jiva Target Service) are deployed. These changes are required to [tighten RBAC policies for OpenEBS Service Account](https://github.com/openebs/openebs/pull/2850) and to better support Jiva volumes in production. For more details refer to the [Jiva Data Engine Enhancements](#enhancements). 
 
@@ -182,7 +169,7 @@ For releases prior to 1.0, please refer to the respective release notes and upgr
   * OpenEBS Velero plugin v1.10 will be available at `openebs/velero-plugin:1.10.0` 
   * OpenEBS Velero plugin earlier versions like v1.8 included the minimum velero version required like `openebs/velero-plugin:1.8.0-velero_1.0.0`. 
 
-**Note:** As part of OpenEBS upgrade or installation, `maya-apiserver` pod will restart if NDM BlockDevice CRDs are not created before the creation of `maya-apiserver`. https://github.com/openebs/maya/pull/1381
+Also, as part of OpenEBS upgrade or installation, `maya-apiserver` pod will restart if NDM BlockDevice CRDs are not created before the creation of `maya-apiserver`. https://github.com/openebs/maya/pull/1381
 
 ### Install
 
@@ -196,24 +183,24 @@ For releases prior to 1.0, please refer to the respective release notes and upgr
 #### Install using kubectl
 
 ```
-kubectl apply -f https://openebs.github.io/charts/openebs-operator-1.10.0.yaml
+kubectl apply -f https://openebs.github.io/charts/1.11.0/openebs-operator.yaml
 ```
 
 #### Install using helm stable charts
 
 ```
 helm repo update
-helm install --namespace openebs --name openebs stable/openebs --version 1.10.0
+helm install --namespace openebs --name openebs stable/openebs --version 1.11.0
 ```
 
 For more details refer to the documentation at https://docs.openebs.io/
 
 ### Upgrade
 
-The steps to upgrade are [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades). Kubernetes Job-based upgrades to version 1.10 are supported only from 1.0 or higher and follow a similar process as earlier releases.
+The steps to upgrade are [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades). Kubernetes Job-based upgrades to version 1.11 are supported only from 1.0 or higher and follow a similar process as earlier releases.
 - Upgrade OpenEBS Control Plane components.
-- Upgrade Jiva PVs to 1.10, either one at a time or multiple volumes. Note that it is recommended to scale down the applications using Jiva volumes prior to upgrading. 
-- Upgrade CStor Pools to 1.10 and its associated Volumes, one at a time or multiple volumes.
+- Upgrade Jiva PVs to 1.11, either one at a time or multiple volumes. Note that it is recommended to scale down the applications using Jiva volumes prior to upgrading. 
+- Upgrade CStor Pools to 1.11 and its associated Volumes, one at a time or multiple volumes.
 
 For upgrading from releases prior to 1.0, please refer to the respective release upgrade [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades).
 
