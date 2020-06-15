@@ -1,6 +1,6 @@
 ---
 
-**Announcement: Community support for OpenEBS via slack is migrated to Kubernetes slack - #openebs channel.**
+**Announcement: Community support for OpenEBS via slack is migrating to Kubernetes slack - #openebs channel.**
 
 In the interest of neutral governance for CNCF project OpenEBS, the OpenEBS community support via slack is being migrated from `openebs-community` slack (which is a free version with limited support for message retention) to the following premium OpenEBS channels on [Kubernetes Slack](https://slack.k8s.io) owned by CNCF.
  
