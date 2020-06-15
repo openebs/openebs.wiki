@@ -2,17 +2,16 @@
 
 **Announcement: Community support for OpenEBS via slack is migrated to Kubernetes slack - #openebs channel.**
 
-In the interest of neutral governance for CNCF project OpenEBS, the OpenEBS community support via slack is being migrated from `openebs-community` slack (which is a free version with limited support for message retention) to the following premium OpenEBS channels on [Kubernetes Slack](https://slack.k8s.io) owned by CNCF. 
-    - [#openebs](https://kubernetes.slack.com/messages/openebs/) channel for user discussions
-    - [#openebs-dev](https://kubernetes.slack.com/messages/openebs-dev/) for contributor discussions
+In the interest of neutral governance for CNCF project OpenEBS, the OpenEBS community support via slack is being migrated from `openebs-community` slack (which is a free version with limited support for message retention) to the following premium OpenEBS channels on [Kubernetes Slack](https://slack.k8s.io) owned by CNCF.
+ 
+- [#openebs](https://kubernetes.slack.com/messages/openebs/) channel for user discussions
+- [#openebs-dev](https://kubernetes.slack.com/messages/openebs-dev/) for contributor discussions
 
-The erstwhile `#openebs-users` channel in the `openebs-community` slack will be marked as read-only by June 30th. 
+The `#openebs-users` channel will be marked as read-only by _June 30th_. More details about this migration can be found [here](https://github.com/openebs/openebs/issues/3053).
 
-More details about the discussion around this migration can be found [here](https://github.com/openebs/openebs/issues/3053).
+The `openebs-community` channel is also home for many vendors that are offering free and commercial support/products on top of OpenEBS. These vendors are requested to create their own public channels and the information about those channels can be communicated via the OpenEBS website by raising an issue/pr to https://github.com/openebs/website. 
 
-The `openebs-community` channel was also home for many vendors that offered free and commercial support on top of OpenEBS. These vendors are requested to create their public channels and the information about those channels can be updated in OpenEBS website. 
-
-For instance, MayaData will continue to support on #kubera channel in this slack.  
+For instance, MayaData has created a `#kubera` channel to provide free support for users on OpenEBS and Director.
 
 ---
  
