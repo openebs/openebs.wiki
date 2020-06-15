@@ -216,6 +216,7 @@ The recommended steps to uninstall are:
 - delete the openebs either via `helm purge` or `kubectl delete`
   
 Uninstalling  OpenEBS doesn't automatically delete the CRDs that were created. If you would like to remove  CRDs and the associated objects completely, run the following commands:
+
     ```
     kubectl delete crd castemplates.openebs.io
     kubectl delete crd cstorpools.openebs.io
@@ -237,6 +238,7 @@ Uninstalling  OpenEBS doesn't automatically delete the CRDs that were created. I
     kubectl delete crd cstorpoolclusters.openebs.io
     kubectl delete crd cstorpoolinstances.openebs.io
     ```
+
 **Note:** As part of deleting the Jiva Volumes - OpenEBS launches scrub jobs for clearing data from the nodes. The completed jobs need to be cleared using the following command: 
     ```
     kubectl delete jobs -l openebs.io/cas-type=jiva -n <namespace>
@@ -292,11 +294,8 @@ For a more comprehensive list of open issues uncovered through e2e and community
 - Sign up for OpenEBS Community Support on [Kubernetes Slack](https://slack.k8s.io)
     - Already signed up? Head to our user discussions at [#openebs](https://kubernetes.slack.com/messages/openebs/)
     - Would you like to contribute to the OpenEBS project? Head to our contributor discussions at [#openebs-dev](https://kubernetes.slack.com/messages/openebs-dev/)
-
 - Raise an [issue](https://github.com/openebs/openebs/issues/new)
-
 - Join our OpenEBS CNCF Mailing lists
   - For OpenEBS project updates, subscribe to [OpenEBS Announcements](https://lists.cncf.io/g/cncf-openebs-announcements)
   - For interacting with other OpenEBS users, subscribe to [OpenEBS Users](https://lists.cncf.io/g/cncf-openebs-users)
-
 - Join [Community Meetings](https://github.com/openebs/openebs/tree/master/community)
