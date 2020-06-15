@@ -27,11 +27,8 @@ Given that `openebs-community` slack has been a neutral home for many vendors th
 
 
 Enhancements
-- [istgt]  refactor(build): download libcstor from forked arg (#336) (c930744) (@kmova)
-- [maya]  changes to support migration to go modules (e5b940c) (@vaniisgh)
-- [maya]  update developer docs to use gomod (c1befaa) (@vaniisgh)
-- [node-disk-manager]  Migrating to go modules (7c86c6d) (@harshthakur9030)
-- [zfs-localpv]  feat(modules): migrate to go modules and bump go version 1.14.4 (fa76b34) (@prateekpandey14)
+
+
 - [maya]  chore(Makefile): remove cspc,cvc,cspi based controllers build target (9ad434f) (@prateekpandey14)
 - [maya]  Enhance(webhook): add skip validations checks via annotations (f8dc554) (@prateekpandey14)
 - [maya]  feat(usage): include pvc name in volume events (1d033a1) (@kmova)
@@ -126,26 +123,6 @@ Releases prior to 1.0 have been deprecated. The steps to upgrade are [here](http
 ### Alpha Feature Updates
 
 Alpha Features
-- [velero-plugin]  feat(restore): add support for restore of csi volumes (#93) (aae7aa7) (@sonasingh46)
-- [velero-plugin]  support for cstor csi volume backup (#91) (722587f) (@mynktl)
-- [cstor-operators]  chore(api-update): add backup and restore api dependencies (#86) (1835de3) (@sonasingh46)
-- [cstor-operators]  feat(backup-controller): add suport for backup controller (#88) (6931d8f) (@mittachaitu)
-- [cstor-operators]  feat(REST, CVC): add a support for rest service in CVC Operator (#83) (0177387) (@mittachaitu)
-- [cstor-operators]  feat(restore-controller): add suport for restore controller (#87) (117c373) (@sonasingh46)
-- [cstor-operators]  fix(restore_controller): use the latest env for cspi uid (#92) (99b897c) (@sonasingh46)
-- [api]  feat(backup, restore): add backup and restore APIs (#51) (522f45d) (@mittachaitu)
-- [api]  fix(backup, restore): add backup and restore resources into known schemas (#52) (2b7d2bd) (@mittachaitu)
-- [cstor-operators]  refact(cspc): add migration support for spc to cspc (#79) (c828979) (@mynktl)
-- [cstor-operators]  refact(cvc-operator): update cvc controller for migration (#89) (e910338) (@mynktl)
-- [api]  feat(migrate): add migration related keys (#50) (e5ad188) (@mynktl)
-- [upgrade]  feat(migrate): add support for cstor volume migration (#9) (09aa7fc) (@mynktl)
-- [upgrade]  feat(migrate): add support for spc to cspc migration (#4) (cac3155) (@mynktl)
-- [upgrade]  feat(migration): add snapshot migration support for cstor (#10) (407cabe) (@mynktl)
-- [upgrade]  feat(upgrade): add cstor csi volume upgrade (#3) (0e1ea04) (@mynktl)
-- [upgrade]  refact(upgrade): add control plane checks in pre-upgrade (#8) (5bc11fa) (@mynktl)
-- [maya]  feat(build): Automating localpv provisioner build for ppc64le (7160256) (@Pensu)
-- [linux-utils]  feat(build): Adding ppc64le build for linux-utils (0ca31bd) (@Pensu)
-
 
 - **[Mayastor]** 
 
@@ -159,26 +136,19 @@ Alpha Features
 - **[Support for ARM images]** We have a lot of new users trying out the ARM images and reporting feedback. We need more support in helping build multi-arch support and running tests on different flavors of ARM. Please join our active contributor and user community on [Slack](#support)
 
 - **[Support for PowerPC images]** We have NDM, Local PV Provisioner images ready to be tested. If you are interested in helping us take this forward, please join our active contributor and user community on [Slack](#support)
+  - Automated the generation of Local PV provisioner and linux-utils image for PowerPC via Travis jobs. [maya 1704]  [linux-utils#4](@Pensu)
 
-- [rawfile-localpv]  chore(docs): add contributor guidelines (fd7db09) (@kmova)
-- [rawfile-localpv]  Expose inode-related metrics (be2cd1b) (@SeMeKh)
-- [rawfile-localpv]  Fix typo (0ab1e39) (@SeMeKh)
-- [rawfile-localpv]  Implement `STAGE_UNSTAGE_VOLUME` capability (b2c4b77) (@SeMeKh)
-- [rawfile-localpv]  Pin base image version (f557aef) (@SeMeKh)
-- [rawfile-localpv]  Publish under Apache License 2.0 (5397774) (@SeMeKh)
-- [rawfile-localpv]  Push official images to dockerhub (a51305e) (@SeMeKh)
-- [rawfile-localpv]  Rewrite: Change the way we're exposing volume metrics (8e5cb5d) (@SeMeKh)
-- [rawfile-localpv]  Support online volume expansion (d1c0d49) (@SeMeKh)
-- [rawfile-localpv]  Use immutable tags for running tasks (46bd356) (@SeMeKh)
-- [rawfile-localpv]  Use slim base image to reduce the resulting image size (523ccd5) (@SeMeKh)
-
+- **[RawFile - Local PV]** We are working on a new type of Dynamic Local PV called [RawFile - Local PV](https://github.com/openebs/rawfile-localpv), backed by a single file as the block device, using Linux’s loop. This is aimed at addressing some of the concerns around quota management and metrics with hostpath Local PVs. To learn more about this new PV and to help with contributions, please reach out to [OpenEBS Contributor Community](https://github.com/openebs/openebs/tree/master/community). 
 
 ### Enhancements
 
 - [ZFS Local PV] Enhance the contributor docs and fix go lint warnings. (#138) (#133) (@Icedroid)
 - [ZFS Local PV] Enhance the custom resources like ZFS Volume and set the CRD version to V1. (#128, #140, #150) (@pawanpraka1)
 - [ZFS Local PV] Enhance the way ZFS volumes are mounted (using ZFS legacy mount propertly) to allow for multiple mounts on a single node. (#151) (@pawanpraka1)
-- [Release] There were several fixes and enhancements to the build and contributor docs to help with further customizations of the builds generated from the forked repository as well as automating the release of container images across different repositories. Travis scripts have been enhanced to automatically trigger the build on the dependent repositories. 
+- [Release] There were several fixes and enhancements to the Travis build files to enable users to build OpenEBS container images from forked GitHub repos and push to custom Dockerhub registry. Please reach out to [OpenEBS Contributor community](https://github.com/openebs/openebs/tree/master/community) for more details. 
+- [Build] Upgrade the Go projects [openebs/maya](https://github.com/openebs/maya), [openebs/zfs-localpv](https://github.com/openebs/zfs-localpv/) and [openebs/node-disk-manager](https://github.com/openebs/node-disk-manager) to use Go modules. - [maya#1711] (@vaniisgh), [node-disk-manager#434] (@harshthakur9030), [zfs-localpv #148](@prateekpandey14)
+
+
 
 ### Major Bug Fixes
 
