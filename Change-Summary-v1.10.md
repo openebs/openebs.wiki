@@ -302,10 +302,8 @@ For a more comprehensive list of open issues uncovered through e2e and community
 
 ### Support
 
-- [CNCF Slack community](https://slack.cncf.io)
-    - Already signed up? Head to our discussions at [#openebs](https://cloud-native.slack.com/messages/openebs/)
-
-- [Kubernetes Slack community](https://slack.k8s.io)
-    - Already signed up? Head to our discussions at [#openebs](https://kubernetes.slack.com/messages/openebs/)
+- Sign up for OpenEBS Community Support on [Kubernetes Slack](https://slack.k8s.io)
+    - Already signed up? Head to our user discussions at [#openebs](https://kubernetes.slack.com/messages/openebs/)
+    - Would you like to contribute to the OpenEBS project? Head to our contributor discussions at [#openebs-dev](https://kubernetes.slack.com/messages/openebs-dev/)
 
 - Raise an [issue](https://github.com/openebs/openebs/issues/new)
