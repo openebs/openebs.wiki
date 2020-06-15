@@ -9,7 +9,7 @@ In the interest of neutral governance for CNCF project OpenEBS, the OpenEBS comm
 
 The `#openebs-users` channel will be marked as read-only by _June 30th_. More details about this migration can be found [here](https://github.com/openebs/openebs/issues/3053).
 
-The `openebs-community` channel is also home for many vendors that are offering free and commercial support/products on top of OpenEBS. These vendors are requested to create their own public channels and the information about those channels can be communicated via the OpenEBS website by raising an issue/pr to https://github.com/openebs/website. 
+The `openebs-community` slack is also home for many vendors that are offering free and commercial support/products on top of OpenEBS. These vendors are requested to create their own public channels and the information about those channels can be communicated via the OpenEBS website by raising an issue/pr to https://github.com/openebs/website. 
 
 For instance, MayaData has created a `#kubera` channel to provide free support for users on OpenEBS and Director.
 
