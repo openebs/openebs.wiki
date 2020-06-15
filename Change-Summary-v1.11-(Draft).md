@@ -2,15 +2,17 @@
 
 **Announcement: Community support for OpenEBS via slack is migrated to Kubernetes slack - #openebs channel.**
 
-In the interest of neutral governance for CNCF Sandbox project OpenEBS, the OpenEBS community support via slack is being migrated from MayaData created slack (earlier known as `openebs-community`) to the following OpenEBS channels on CNCF owned [Kubernetes Slack](https://slack.k8s.io)
+In the interest of neutral governance for CNCF project OpenEBS, the OpenEBS community support via slack is being migrated from `openebs-community` slack (which is a free version with limited support for message retention) to the following premium OpenEBS channels on [Kubernetes Slack](https://slack.k8s.io) owned by CNCF. 
     - [#openebs](https://kubernetes.slack.com/messages/openebs/) channel for user discussions
     - [#openebs-dev](https://kubernetes.slack.com/messages/openebs-dev/) for contributor discussions
 
-The erstwhile `#openebs-users` channel in the MayaData slack will be marked as read-only by June 30th. 
+The erstwhile `#openebs-users` channel in the `openebs-community` slack will be marked as read-only by June 30th. 
 
-MayaData slack will continue to live on to provide support for MayaData projects built around OpenEBS like Director, Kubera, and so forth. The new users joining the MayaData slack will be added to the channel called "#kubera". To avoid confusion with OpenEBS community channels on Kubernetes slack, the MayaData slack is being renamed as `kubera-community`. 
+More details about the discussion around this migration can be found [here](https://github.com/openebs/openebs/issues/3053).
 
-More details about the need for this migration can be found [here](https://github.com/openebs/openebs/issues/3053).
+The `openebs-community` channel was also home for many vendors that offered free and commercial support on top of OpenEBS. These vendors are requested to create their public channels and the information about those channels can be updated in OpenEBS website. 
+
+For instance, MayaData will continue to support on #kubera channel in this slack.  
 
 ---
  
