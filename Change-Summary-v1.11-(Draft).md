@@ -103,6 +103,8 @@ Alpha Features
 - **[Support for ARM images]** We have a lot of new users trying out the ARM images and reporting feedback. We need more support in helping build multi-arch support and running tests on different flavors of ARM. Please join our active contributor and user community on [Slack](#support)
   - Fixed the `openebs-operator-arm-dev.yaml` to point to correct ARM images. (charts#108) (@radicand)
   - Active development on support multi-arch images is in progress. Checkout [node-disk-manager#428](https://github.com/openebs/node-disk-manager/pull/428) (@xUnholy)
+  - Fixed an issue with determining the value CPU_SEQID which was causing a crash on arm64. The fix helps with some optimization on amd64. (cstor#309)(@sgielen)
+  - Fixed an issue with starting cstor target containers on ARM due to a conflict in version of `libjson` between travis build and base image used by the `cstor-istgt` container. (#3037) (cstor#310) (630567a) (@mynktl, @xUnholy)
 
 
 - **[Support for PowerPC images]** We have NDM, Local PV Provisioner images ready to be tested. If you are interested in helping us take this forward, please join our active contributor and user community on [Slack](#support)
@@ -118,6 +120,8 @@ Alpha Features
 - [ZFS Local PV] Enhance the contributor docs and fix go lint warnings. (#138) (#133) (@Icedroid)
 - [ZFS Local PV] Enhance the custom resources like ZFS Volume and set the CRD version to V1. (#128, #140, #150) (@pawanpraka1)
 - [ZFS Local PV] Enhance the way ZFS volumes are mounted (using ZFS legacy mount propertly) to allow for multiple mounts on a single node. (#151) (@pawanpraka1)
+- [Maya - Metrics exporter] Enhance the exporter to handle concurrent scrape requests (maya#1698) (@utkarshmani1997)
+
 - [Release] There were several fixes and enhancements to the Travis build files to enable users to build OpenEBS container images from forked GitHub repos and push to custom Dockerhub registry. Please reach out to [OpenEBS Contributor community](#support) for more details. 
 - [Build] Upgrade the Go projects [openebs/maya](https://github.com/openebs/maya), [openebs/zfs-localpv](https://github.com/openebs/zfs-localpv/) and [openebs/node-disk-manager](https://github.com/openebs/node-disk-manager) to use Go modules. - [maya#1711] (@vaniisgh), [node-disk-manager#434] (@harshthakur9030), [zfs-localpv #148](@prateekpandey14)
 
@@ -126,46 +130,21 @@ Alpha Features
 - [ZFS Local PV] Fixes an issue where volumes meant to be filesystem datasets got created as zvols due to misspelt case for StorageClass parameter. The fix makes the StorageClass parameter spelling insensitive to case (#144) (@cruwe)
 - [ZFS Local PV] Fixes an issue read-only option was not being set of ZFS volumes. (#137) (@pawanpraka1)
 - [ZFS Local PV] Fixes an issue where incorrect pool name or other parameters in Storage Class would result in stale ZFS Volume CRs being created. (#121, #145) (@pawanpraka1)
-
-- [cstor]  fix(cstor): Fix the value of CPU_SEQID. Fixes crash on arm64, optimization on amd64. (#309) (565eaeb) (@sgielen)
-- [cstor]  fix(arm,build): changing ubuntu version in ARM cstor-base image (#310) (630567a) (@mynktl)
-- [jiva]  fix(maxChainLen): maxChainLen to 1024, bug fix for MAX_CHAIN_LENGTH env (#309) (685cbdb) (@payes)
-- [maya]  fix(cstor-pool-mgmt): reconcile even after deletion timestamp is set on CSP (#1695) (f07c9b9) (@mittachaitu)
-- [maya]  fix(snapshot): ignore snapshot delete request for CSI volumes (d30965d) (@prateekpandey14)
-- [maya]  fix(spc): validate SPC deletion request (#1710) (7e7df7d) (@mittachaitu)
-- [maya]  fix(webhook): cleanup old resources from 1.0.0 release (#1696) (ae24e88) (@mynktl)
-- [maya]  refact(exporter): handle concurrent scrape requests (#1698) (565dc1a) (@utkarshmani1997)
-- [openebs-docs]  docs/prerequisites: use `systemctl --now` for `iscsid` service (#809) (bb7a8d5) (@mtmn)
-- [openebs-docs]  Updating link for OpenEBS v1.10.0 (b834148) (@ShubhamB99)
+- [Jiva] Fixes an issue where the user configured ENV variable for MAX_CHAIN_LENGTH was not being read by Jiva. (jiva#309) (@payes)
+- [cStor] Fixes an issue where cStor Pool was being deleted even when volumes existed on it. This can cause data loss in situations where SPCs are incorrectly edited by user. (#1710)(@mittachaitu)
+- [cStor] Fixes an issue where a failure to delete the cStor Pool on first attempt will leave an orphaned cStor custom resource (CSP) in the cluster.  (#1695)(@mittachaitu)
+- [Docs] Fix the ubuntu iSCSI prerequisites steps with usage of `systemctl --now` for `iscsid` service (#809) (bb7a8d5) (@mtmn)
+- [Docs] Fixes the instructions for setting up cStor pools with new schema. (#817) (@ShubhamB99)
 
 
 ### E2E Testing Updates
 
-- [New Test] Verify provisioning of Local PV (device) on selected block device via Block Device Tagging [openebs/e2e-tests/310](https://github.com/openebs/e2e-tests/pull/310)
-- [New Test] Verify ZFS Local PV upgrades. [openebs/e2e-tests/306](https://github.com/openebs/e2e-tests/pull/306)
-- [New Test] Verify the high availability aspects of running ZFS Local PV CSI Controller component using multiple replicas. 
-[openebs/e2e-tests/280](https://github.com/openebs/e2e-tests/pull/280)
-- [New Test] Verify bulk volume upgrade functionality. [openebs/e2e-tests/276](https://github.com/openebs/e2e-tests/pull/276)
-- [New Test] Verify that Jiva error logs persistence on replicas. [openebs/e2e-tests/305](https://github.com/openebs/e2e-tests/pull/305)
-- [New Test] Verify that Jiva secondary replica will not cause IO disruptions due to long initialization times. [openebs/e2e-tests/317](https://github.com/openebs/e2e-tests/pull/317)
-- [Enhance Test] Verify new cstor operators disk replacement functionality by introducing chaos during operation. [openebs/e2e-tests/308](https://github.com/openebs/e2e-tests/pull/308)
-- [Enhance Test] Verify that Jiva pods launched to clear data after volume deletion are executed on nodes with tolerations. [openebs/e2e-tests/278](https://github.com/openebs/e2e-tests/pull/278)
-- [Manaully Verified] Support for specifying custom-topology keys for ZFS Local PV
-- [Manaully Verified] Support for volumeMode as Block for ZFS Local PV
-- [Manaully Verified] Provisioning ZFS Local PVs at scale. Testing with 200 volumes+
-
-- [e2e-tests]  add(experiment): Added e2e-test for zfspv-raw-block-volume support (#350) (fa5a65c) (@w3aman)
-- [e2e-tests]  feat(experiment): Include support for backup using diff S3 profile (#372) (ed2a407) (@shashank855)
-- [e2e-tests]  feat(experiment): Restore of remote backup in different namespace (#366) (9665085) (@shashank855)
-- [e2e-tests]  feat(pool-chaos): Included a test case to kill the cspc pool-mgmt container (#370) (b505ea3) (@nsathyaseelan)
-- [e2e-tests]  new(zfs-localpv): Functional/Validation test for custom-topology support for zfs-LocalPV (#364) (d74a0fa) (@w3aman)
-- [e2e-tests]  refact(experiment): Refactored the docker/kubelet service failure test (#368) (1b0e98f) (@w3aman)
-- [e2e-tests]  refact(experiment): refactor the jiva_replica_network_delay experiment (#373) (b527ab1) (@w3aman)
-- [e2e-tests]  Refactor(Backup-Restore): Included util to perform post restore cstor actions (#369) (9fd110f) (@shashank855)
-- [e2e-tests]  refactor(experiment): Added target_affinity_check env in target-failure experiment (#365) (febe01d) (@w3aman)
-- [e2e-tests]  refactor(pool-creation): Modified the tasks to verify the cspi status in pool creation test case (#371) (5a3f2fd) (@nsathyaseelan)
-- [e2e-tests]  refactor(script): Increase the timeout for cluster availability script (#382) (549a7d9) (@shashank855)
-- [e2e-tests]  refactor[test]: Updated the rothreshold limit test case (#384) (a027474) (@nsathyaseelan)
+- [New Test - ZFS Local PV] Validate raw-block-volume support [https://github.com/openebs/e2e-tests/pull/350] (@w3aman)
+- [New Test - ZFS Local PV] Validate custom-topology support [https://github.com/openebs/e2e-tests/pull/364] (@w3aman)
+- [New Test - ZFS Local PV] Validate ZFS PV provisioning by introducing chaos -docker/kubelet restarts.  [https://github.com/openebs/e2e-tests/pull/368](@w3aman)
+- [New Test - cStor CSPC] Validate cStor Provisioning by introducing chaos - restart cstor-pool-mgmt [https://github.com/openebs/e2e-tests/pull/370](@nsathyaseelan)
+- [New Testing - Backup/Restore cStor] Validate restore or remote backup in different namespace. (#372) (ed2a407) (@shashank855)
+- [New Testing - Backup/Restore cStor] Validate Backup/Restore using non-default S3 profile. (#366) (9665085) (@shashank855)
 
 
 
