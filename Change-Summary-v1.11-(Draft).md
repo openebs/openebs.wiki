@@ -2,13 +2,13 @@
 
 **Announcement: Community support for OpenEBS via slack is migrated to Kubernetes slack - #openebs channel.**
 
-In the interest of neutral governance for CNCF Sandbox project OpenEBS, the OpenEBS community support via slack is being migrated from MayaData owned slack (fka `openebs-community`) to the following OpenEBS channels on CNCF owned [Kubernetes Slack](https://slack.k8s.io)
+In the interest of neutral governance for CNCF Sandbox project OpenEBS, the OpenEBS community support via slack is being migrated from MayaData created slack (earlier known as `openebs-community`) to the following OpenEBS channels on CNCF owned [Kubernetes Slack](https://slack.k8s.io)
     - [#openebs](https://kubernetes.slack.com/messages/openebs/) channel for user discussions
     - [#openebs-dev](https://kubernetes.slack.com/messages/openebs-dev/) for contributor discussions
 
 The erstwhile `#openebs-users` channel in the MayaData slack will be marked as read-only by June 30th. 
 
-MayaData slack will continue to live on to provide support for MayaData projects built around OpenEBS like Director, Kubera, and so forth. The new users joining the MayaData slack will be added to channel called "#kubera". To avoid confusion with the naming, the MayaData slack is being renamed as `kubera-community`. 
+MayaData slack will continue to live on to provide support for MayaData projects built around OpenEBS like Director, Kubera, and so forth. The new users joining the MayaData slack will be added to the channel called "#kubera". To avoid confusion with OpenEBS community channels on Kubernetes slack, the MayaData slack is being renamed as `kubera-community`. 
 
 More details about the need for this migration can be found [here](https://github.com/openebs/openebs/issues/3053).
 
