@@ -47,7 +47,7 @@ Releases prior to 1.0 have been deprecated. The steps to upgrade are [here](http
 - **Important Note on Jiva Volume upgrade:** If you are upgrading Jiva volumes from version 1.6 and 1.7. You must use these [pre-upgrade steps](https://github.com/openebs/charts/blob/gh-pages/scripts/jiva-tools/) to check if your jiva volumes are impacted by [openebs/openebs#2956](https://github.com/openebs/openebs/issues/2956). If they are, please reach out to us on [Slack](#support) or create an [GitHub issue](https://github.com/openebs/openebs/issues/new) for helping you with the upgrade.
 
 - **Important Note for contributors:** To help with hosting OpenEBS helm charts using GitHub pages, the contents of the [openebs/charts](https://github.com/openebs/charts) repository have been refactored as follows:
-  - The operator YAMLs, scripts and so forth have been moved to [`gh-pages` branch](https://github.com/openebs/charts/blob/gh-pages/). 
+  - The operator YAMLs, scripts and so forth have been moved to [`gh-pages` branch](https://github.com/openebs/charts/tree/gh-pages/). 
   - The helm chart templates are moved to [openebs/charts](https://github.com/openebs/charts/tree/master/charts/openebs), preparing for the migration from helm/charts to openebs/charts in the upcoming release.
   - Instructions for installing from the openebs helm charts can be found here. http://openebs.github.io/charts/
 
