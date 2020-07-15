@@ -57,7 +57,7 @@ The minimum recommended velero version to be used with OpenEBS is TODO.
 
 ### Alpha Feature Updates
 
-- **[Mayastor]** Active development is underway on [OpenEBS Mayastor](https://github.com/openebs/Mayastor/releases) developed using NVMe based architecture, targetted at addressing performance requirements of IO-intensive workloads is ready for alpha testing. For detailed instructions on how to get started with Mayastor please refer to this [Quickstart guide](https://github.com/openebs/Mayastor/blob/develop/deploy/README.md). Mayastor is currently at version 0.2.0. To learn about the design choices and internals of Mayastor, please refer to this [Webinar from the authors of Mayastor](https://www.youtube.com/watch?v=_5MfGMf8PG4). In the current release,  work has largely been in the areas of research, refactoring and enhancing CI/CD/Test capability.
+- **[Mayastor]** Active development is underway on [OpenEBS Mayastor](https://github.com/openebs/Mayastor/releases) developed using NVMe based architecture, targetted at addressing performance requirements of IO-intensive workloads is ready for alpha testing. For detailed instructions on how to get started with Mayastor please refer to this [Quickstart guide](https://github.com/openebs/Mayastor/blob/develop/deploy/README.md). Mayastor is currently at version 0.2.0. To learn about the design choices and internals of Mayastor, please refer to this [Webinar from the authors of Mayastor](https://www.youtube.com/watch?v=_5MfGMf8PG4). In the current release,  work has largely been in the areas of research, refactoring, and enhancing CI/CD/Test capability.
 
 - **[cStor CSI and Enhanced Operators]** Active development is underway to provide CSI support for cStor. For current status and detailed instructions on how to get started with provisioning cStor with CSI Driver and Enhanced Operators, please refer to the [Quick start guide](https://github.com/openebs/cstor-operators). This project made the following updates since its last release: 
   - Added missing features like setting podAffinity for cStor Target Deployment, configuring zvolworkers on Target Deployment. 
@@ -83,11 +83,11 @@ The minimum recommended velero version to be used with OpenEBS is TODO.
 - [ZFS Local PV] Refactored the code to make use of klog, added additional BDD tests. (@pawanpraka1, @vaniisgh)
 
 ### Major Bug Fixes
-- [NDM] Fixes an issue where NDM would not wipe the filesystem of the released block device, if the block device was partitioned by the consumer. [node-disk-manager#445](https://github.com/openebs/node-disk-manager/pull/445) (@akhilerm)
-- [NDM] Fixes an issue where NDM failed to close a fd open to a block device causing the cStor volume to wait for 30 min to for the fd to be released.[node-disk-manager#450](https://github.com/openebs/node-disk-manager/pull/450) (@akhilerm)
+- [NDM] Fixes an issue where NDM would not wipe the filesystem of the released block device if the block device was partitioned by the consumer. [node-disk-manager#445](https://github.com/openebs/node-disk-manager/pull/445) (@akhilerm)
+- [NDM] Fixes an issue where NDM failed to close a file descriptor(fd), opened to a block device causing the cStor volume to wait for 30 min to for the fd to be released.[node-disk-manager#450](https://github.com/openebs/node-disk-manager/pull/450) (@akhilerm)
 - [Provisioners] Fixes a panic on maya-apiserver caused due to PVC names longer than 63 chars. [maya#1720](https://github.com/openebs/maya/pull/1720) (@kmova @stuartpb)
-- [Upgrade] Fixes an issue where upgrade was failing some pre-flight checks when maya-apiserver was deployed in HA mode. [maya#1720](https://github.com/openebs/maya/pull/1720) (@shubham14bajpai @utkudarilmaz)
-- [Upgrade] Fixes an issue where upgrade was failing if the deployment rollout was taking longer than 5 min. [maya#1719](https://github.com/openebs/maya/pull/1719) (@shubham14bajpai @sgielen)
+- [Upgrade] Fixes an issue where the upgrade was failing some pre-flight checks when maya-apiserver was deployed in HA mode. [maya#1720](https://github.com/openebs/maya/pull/1720) (@shubham14bajpai @utkudarilmaz)
+- [Upgrade] Fixes an issue where the upgrade was failing if the deployment rollout was taking longer than 5 min. [maya#1719](https://github.com/openebs/maya/pull/1719) (@shubham14bajpai @sgielen)
 
 
 ### E2E Testing Updates
