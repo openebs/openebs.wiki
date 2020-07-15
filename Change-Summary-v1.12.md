@@ -38,7 +38,7 @@ None
 
 Releases prior to 1.0 have been deprecated. The steps to upgrade are [here](https://github.com/openebs/openebs/tree/master/k8s/upgrades).
 
-The minimum recommended velero version to be used with OpenEBS is TODO.
+The minimum recommended velero version to be used with OpenEBS is 1.4.0 or higher.
 
 ### Breaking Changes
 
@@ -57,18 +57,22 @@ The minimum recommended velero version to be used with OpenEBS is TODO.
 
 ### Alpha Feature Updates
 
-- **[Mayastor]** Active development is underway on [OpenEBS Mayastor](https://github.com/openebs/Mayastor/releases) developed using NVMe based architecture, targetted at addressing performance requirements of IO-intensive workloads is ready for alpha testing. For detailed instructions on how to get started with Mayastor please refer to this [Quickstart guide](https://github.com/openebs/Mayastor/blob/develop/deploy/README.md). Mayastor is currently at version 0.2.0. To learn about the design choices and internals of Mayastor, please refer to this [Webinar from the authors of Mayastor](https://www.youtube.com/watch?v=_5MfGMf8PG4). In the current release,  work has largely been in the areas of research, refactoring, and enhancing CI/CD/Test capability.
+- **[Mayastor]** Active development is underway on [OpenEBS Mayastor](https://github.com/openebs/Mayastor/releases) developed using NVMe based architecture, targetted at addressing performance requirements of IO-intensive workloads is ready for alpha testing. For detailed instructions on how to get started with Mayastor please refer to this [Quickstart guide](https://github.com/openebs/Mayastor/blob/develop/deploy/README.md). Mayastor is currently at version 0.2.0. To learn about the design choices and internals of Mayastor, please refer to this [Webinar from the authors of Mayastor](https://www.youtube.com/watch?v=_5MfGMf8PG4). In the current release,  work has largely been in the areas of research, refactoring and enhancing CI/CD/Test capability.
 
-- **[cStor CSI and Enhanced Operators]** Active development is underway to provide CSI support for cStor. For current status and detailed instructions on how to get started with provisioning cStor with CSI Driver and Enhanced Operators, please refer to the [Quick start guide](https://github.com/openebs/cstor-operators). This project made the following updates since its last release: 
+- **[cStor CSI and Enhanced Operators]** Active development is underway to provide CSI support for cStor. For current status and detailed instructions on how to get started with provisioning cStor with CSI Driver and Enhanced Operators, please refer to the [Quick start guide](https://github.com/openebs/cstor-operators/blob/master/docs/quick.md). This project made the following updates since its last release: 
   - Added missing features like setting podAffinity for cStor Target Deployment, configuring zvolworkers on Target Deployment. 
   - Enhanced the status reporting of CSPC to display provisioned and healthy replica count
   - Enhance the Upgrade of CSPC and Migration of SPC to CSPC based on additional integration tests. As part of migration automatically create the CVP from SC CAS Config annotations. 
   - Add additional validations for Scale-up/down operations on CSPC pools. 
   - Add additional integration and unit tests. 
 
-- **[NDM]** Continuing to make progress on the NDM feature added in OpenEBS v1.10.0 to help with discovering partitions and virtual drives that don't have any uniquely identifiable attributes like a serial number or wwn. [openebs/node-disk-manager#386](https://github.com/openebs/node-disk-manager/pull/386). This feature makes use of the partition/filesystem id if it exists or will create a partition on an empty block device and use that partition id for unique identification. This feature is not yet ready for production use cases and can be enabled via a feature gate flag. The feature gate can be enabled by adding an additional arg (`--feature-gates=`) to NDM DaemonSet or via Helm flag `featureGates.GPTBasedUUID.featureGateFlag=GPTBasedUUID`. In the current release, we continued working on supporting the migration of older Block Devices to make use of the new UUID feature. 
+- **[NDM]** Continuing to make progress on the NDM feature added in OpenEBS v1.10.0 to help with discovering partitions and virtual drives that don't have any uniquely identifiable attributes like a serial number or wwn. [openebs/node-disk-manager#386](https://github.com/openebs/node-disk-manager/pull/386). This feature makes use of the partition/filesystem id if it exists or will create a partition on an empty block device and use that partition id for unique identification. This feature is not yet ready for production use cases and can be enabled via a feature gate flag. The feature gate can be enabled by:
+  - adding an additional arg (`--feature-gates=GPTBasedUUID`) to NDM DaemonSet, in case of Operator/YAML based install or 
+  - via Helm flags `featureGates.enabled=true` and `featureGates.GPTBasedUUID.featureGateFlag=GPTBasedUUID`. 
 
-- **[Support for ARM images]** In this release added support for Multi-arch images for NDM components. Thanks to @xUnholy. We are in the process of adding the multi-arch support to other repositories in the upcoming release. We have a lot of new users trying out the ARM images, providing feedback, and helping with adding new features. We need more support/help with running tests on different flavors of ARM. If you would like to help out, please join us on [Slack](#support). You can use this [YAML](http://openebs.github.io/charts/openebs-operator-arm-dev.yaml) to install Dynamic Local PV provisioner for your power nodes. 
+  In the current release, we continued working on supporting the migration of older Block Devices to make use of the new UUID feature. 
+
+- **[Support for ARM images]** In this release added support for Multi-arch images for NDM components. Thanks to @xUnholy. We are in the process of adding the multi-arch support to other repositories in the upcoming release. We have a lot of new users trying out the ARM images, providing feedback, and helping with adding new features. We need more support/help with running tests on different flavors of ARM. If you would like to help out, please join us on [Slack](#support). You can use this [YAML](http://openebs.github.io/charts/openebs-operator-arm-dev.yaml) to install Dynamic Local PV provisioner for your ARM64 nodes. 
 
 - **[Support for PowerPC images]** We have NDM, Local PV Provisioner images ready to be tested. If you are interested in helping us take this forward, please join our active contributor and user community on [Slack](#support). You can use this [YAML](http://openebs.github.io/charts/openebs-operator-lite-ppc64le.yaml) to install Dynamic Local PV provisioner for your power nodes. 
 
@@ -77,17 +81,17 @@ The minimum recommended velero version to be used with OpenEBS is TODO.
 ### Enhancements 
 - [Build] Refactor and add multi-arch image generation support on the NDM repo. [node-disk-manager#428](https://github.com/openebs/node-disk-manager/pull/428) (@xUnholy)
 - [Install] Support specifying the webhook validation policy to fail/ignore via ENV (`ADMISSION_WEBHOOK_FAILURE_POLICY`) on admission server deployment. [maya#1726](https://github.com/openebs/maya/pull/1726) (@prateekpandey14)
-- [NDM] Enhanced NDM Operator to attach events to BDC CR while processing BDC requests. [node-disk-manager#425](https://github.com/openebs/node-disk-manager/pull/425) (@rahulchheda)
+- [NDM] Enhanced NDM Operator to attach events to BDC CR while processing BDC operations. [node-disk-manager#425](https://github.com/openebs/node-disk-manager/pull/425) (@rahulchheda)
 - [ZFS Local PV] Add support for btrfs as an additional FS Type. [zfs-localpv#170](https://github.com/openebs/zfs-localpv/pull/170) (@pawanpraka1, @mikroskeem)
 - [ZFS Local PV] Add support for shared mount. [zfs-localpv#164](https://github.com/openebs/zfs-localpv/pull/164) (@pawanpraka1, @stevefan1999-personal)
 - [ZFS Local PV] Refactored the code to make use of klog, added additional BDD tests. (@pawanpraka1, @vaniisgh)
 
 ### Major Bug Fixes
-- [NDM] Fixes an issue where NDM would not wipe the filesystem of the released block device if the block device was partitioned by the consumer. [node-disk-manager#445](https://github.com/openebs/node-disk-manager/pull/445) (@akhilerm)
-- [NDM] Fixes an issue where NDM failed to close a file descriptor(fd), opened to a block device causing the cStor volume to wait for 30 min to for the fd to be released.[node-disk-manager#450](https://github.com/openebs/node-disk-manager/pull/450) (@akhilerm)
+- [NDM] Fixes an issue where NDM would not wipe the filesystem of the released block device, if the block device was partitioned by the consumer. [node-disk-manager#445](https://github.com/openebs/node-disk-manager/pull/445) (@akhilerm)
+- [NDM] Fixes an issue where NDM failed to close a fd open to a block device causing the cStor volume to wait for 30 min to for the fd to be released.[node-disk-manager#450](https://github.com/openebs/node-disk-manager/pull/450) (@akhilerm)
 - [Provisioners] Fixes a panic on maya-apiserver caused due to PVC names longer than 63 chars. [maya#1720](https://github.com/openebs/maya/pull/1720) (@kmova @stuartpb)
-- [Upgrade] Fixes an issue where the upgrade was failing some pre-flight checks when maya-apiserver was deployed in HA mode. [maya#1720](https://github.com/openebs/maya/pull/1720) (@shubham14bajpai @utkudarilmaz)
-- [Upgrade] Fixes an issue where the upgrade was failing if the deployment rollout was taking longer than 5 min. [maya#1719](https://github.com/openebs/maya/pull/1719) (@shubham14bajpai @sgielen)
+- [Upgrade] Fixes an issue where upgrade was failing some pre-flight checks when maya-apiserver was deployed in HA mode. [maya#1720](https://github.com/openebs/maya/pull/1720) (@shubham14bajpai @utkudarilmaz)
+- [Upgrade] Fixes an issue where upgrade was failing if the deployment rollout was taking longer than 5 min. [maya#1719](https://github.com/openebs/maya/pull/1719) (@shubham14bajpai @sgielen)
 
 
 ### E2E Testing Updates
@@ -221,11 +225,11 @@ For a more comprehensive list of open issues uncovered through e2e and community
 
 - The current version of OpenEBS cStor is not optimized for performance-sensitive applications.
 
-- Upgrade of alpha features like cStor Pools using new schema (CSPC), cStor CSI Driver, Jiva CSI Driver, MayaStor, and ZFS Local PV are not supported.
+- Upgrade of alpha features like cStor Pools using new schema (CSPC), cStor CSI Driver, Jiva CSI Driver, and Mayastor are not supported.
 
 - A healthy volume(cStor or Jiva) which has a slow replica due to disk slowness or has huge network latency can cause volume read-only. In this case, a write IO to that slow replica takes more than 15-30 seconds to communicate with its controller which might cause disconnection from the initiator.
 
-- Overprovisioning is enabled by default on cStor volumes. In case of application such as ElasticSearch, Postgresql  which uses `ext4` filesystem without unmap support and when a data is written and modified, `ext4` tends to use new blocks of storage without sending any delete (unmap) requests back to the underlying block storage - like cStor. This can be avoided by setting a configuration on storage class based on resource quota to set a limit on the sum of capacity allocated to all the PVCs to be within the available capacity of the underlying cStor Pools. Further details are tracked [here](https://github.com/openebs/openebs/issues/2855).
+- Overprovisioning is enabled by default on cStor volumes. In case of application such as ElasticSearch, Postgresql which uses `ext4` filesystem without unmap support and when a data is written and modified, `ext4` tends to use new blocks of storage without sending any delete (unmap) requests back to the underlying block storage - like cStor. This can be avoided by setting a configuration on storage class based on resource quota to set a limit on the sum of capacity allocated to all the PVCs to be within the available capacity of the underlying cStor Pools. Further details are tracked [here](https://github.com/openebs/openebs/issues/2855).
 
 - cStor volume will be offline when ReplicationFactor is not greater than 50% and then cStor volume will not come online automatically and then reconstructing data to recovered replicas. It requires manual steps to make the volume online and reconstruct the data to the replaced replicas from a healthy replica once the cStor volume is online.
 
