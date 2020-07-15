@@ -54,6 +54,7 @@ The minimum recommended velero version to be used with OpenEBS is 1.4.0 or highe
 
 ### New Capabilities
 
+This was mainly a maintenance release enhancing the existing capabilities and improving the CI/CD aspects for various components. 
 
 ### Alpha Feature Updates
 
@@ -87,11 +88,11 @@ The minimum recommended velero version to be used with OpenEBS is 1.4.0 or highe
 - [ZFS Local PV] Refactored the code to make use of klog, added additional BDD tests. (@pawanpraka1, @vaniisgh)
 
 ### Major Bug Fixes
-- [NDM] Fixes an issue where NDM would not wipe the filesystem of the released block device, if the block device was partitioned by the consumer. [node-disk-manager#445](https://github.com/openebs/node-disk-manager/pull/445) (@akhilerm)
-- [NDM] Fixes an issue where NDM failed to close a fd open to a block device causing the cStor volume to wait for 30 min to for the fd to be released.[node-disk-manager#450](https://github.com/openebs/node-disk-manager/pull/450) (@akhilerm)
+- [NDM] Fixes an issue where NDM would not wipe the filesystem of the released block device if the consumer partitioned the block device. [node-disk-manager#445](https://github.com/openebs/node-disk-manager/pull/445) (@akhilerm)
+- [NDM] Fixes an issue where NDM failed to close an fd open to a block device causing the cStor volume to wait for 30 min to for the fd to be released.[node-disk-manager#450](https://github.com/openebs/node-disk-manager/pull/450) (@akhilerm)
 - [Provisioners] Fixes a panic on maya-apiserver caused due to PVC names longer than 63 chars. [maya#1720](https://github.com/openebs/maya/pull/1720) (@kmova @stuartpb)
-- [Upgrade] Fixes an issue where upgrade was failing some pre-flight checks when maya-apiserver was deployed in HA mode. [maya#1720](https://github.com/openebs/maya/pull/1720) (@shubham14bajpai @utkudarilmaz)
-- [Upgrade] Fixes an issue where upgrade was failing if the deployment rollout was taking longer than 5 min. [maya#1719](https://github.com/openebs/maya/pull/1719) (@shubham14bajpai @sgielen)
+- [Upgrade] Fixes an issue where the upgrade was failing some pre-flight checks when the maya-apiserver was deployed in HA mode. [maya#1720](https://github.com/openebs/maya/pull/1720) (@shubham14bajpai @utkudarilmaz)
+- [Upgrade] Fixes an issue where the upgrade was failing if the deployment rollout was taking longer than 5 min. [maya#1719](https://github.com/openebs/maya/pull/1719) (@shubham14bajpai @sgielen)
 
 
 ### E2E Testing Updates
