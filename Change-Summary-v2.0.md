@@ -218,7 +218,7 @@ For a more comprehensive list of open issues uncovered through e2e and community
 
 - The current version of OpenEBS cStor is not optimized for performance-sensitive applications.
 
-- Upgrade of alpha features like cStor Pools using new schema (CSPC), cStor CSI Driver, Jiva CSI Driver, and Mayastor are not supported.
+- Upgrade of alpha features like Jiva CSI Driver and Mayastor are not supported.
 
 - A healthy volume(cStor or Jiva) which has a slow replica due to disk slowness or has huge network latency can cause volume read-only. In this case, a write IO to that slow replica takes more than 15-30 seconds to communicate with its controller which might cause disconnection from the initiator.
 
