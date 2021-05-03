@@ -1,0 +1,1 @@
+Moved to: https://github.com/openebs/openebs/wiki/BugBash-Contributing-to-OpenEBS-Go-Projects
