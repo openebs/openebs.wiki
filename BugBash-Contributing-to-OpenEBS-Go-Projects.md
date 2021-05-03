@@ -10,7 +10,7 @@ OpenEBS uses the standard GitHub pull requests process to review and accept cont
 
 ## Steps to Contribute
 
-OpenEBS is an Apache 2.0 Licensed project and all your commits should be signed with Developer Certificate of Origin. See [Sign your work](#sign-your-work).
+OpenEBS is an Apache 2.0 Licensed project and all your commits should be signed with the Developer Certificate of Origin. See [Sign your work](#sign-your-work).
 
 * Find an issue to work on from the [BugBash](https://bugbash.muse.dev/bug-list) tagged issue. The issues are available across multiple repos: 
   - Node Disk Manager: https://console.muse.dev/result/openebs/node-disk-manager/01F4SAV7CP1Z8MPSPSX2DTX4TV
